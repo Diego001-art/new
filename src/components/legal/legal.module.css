@@ -1,5 +1,6 @@
 .page{padding-top:var(--space-3)}
-.page h1{font-size:var(--fs-display);margin-top:var(--space-4)}
+.page h1{font-size:var(--fs-display);margin-top:var(--space-4);overflow-wrap:break-word;hyphens:auto}
+@media (max-width:420px){.page h1{font-size:clamp(1.5rem,7.2vw,var(--fs-display))}}
 .draft{background:var(--color-yellow-soft);color:var(--color-navy);font-weight:700;border-left:4px solid var(--color-yellow);border-radius:var(--radius-sm);padding:10px 16px}
 .meta{margin-top:12px;color:var(--color-text-muted);font-size:var(--fs-small)}
 .prose{margin-top:var(--space-4);max-width:820px}

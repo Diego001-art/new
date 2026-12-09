@@ -23,7 +23,7 @@ export async function BlogView({ page }: { page: number }) {
     id: p.id,
     keys: [p.category],
     page: Math.floor(i / PAGE_SIZE) + 1,
-    node: <PostCard post={p} />,
+    node: <PostCard post={p} level={2} />,
   }))
   const used = new Set(posts.map((p) => p.category))
   const chips = POST_CATEGORIES.filter((x) => used.has(x.value)).map((x) => ({ key: x.value, title: x.label }))

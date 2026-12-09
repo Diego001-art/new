@@ -1,6 +1,6 @@
 'use client'
 
-import { useId, useMemo, useState } from 'react'
+import { useMemo, useState } from 'react'
 import { ChevronDown, Search } from 'lucide-react'
 import { Todo } from '../Todo'
 import f from './faq.module.css'
@@ -15,7 +15,6 @@ const norm = (s: string) => s.toLowerCase().replace(/ё/g, 'е')
 /** Поиск по вопросам на клиенте; без JS страница показывает все вопросы. */
 export function FaqExplorer({ groups }: { groups: FaqGroup[] }) {
   const [q, setQ] = useState('')
-  const id = useId()
   const query = norm(q.trim())
   const shown = useMemo(
     () =>
@@ -28,10 +27,10 @@ export function FaqExplorer({ groups }: { groups: FaqGroup[] }) {
   return (
     <>
       <div className={f.tools}>
-        <label className={f.search} htmlFor={id}>
+        <label className={f.search}>
           <Search size={20} strokeWidth={1.75} aria-hidden="true" />
           <span className={u.sr}>Поиск по вопросам</span>
-          <input id={id} type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Найти вопрос, например «оплата»" autoComplete="off" />
+          <input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Найти вопрос, например «оплата»" autoComplete="off" />
         </label>
         {!query && groups.length > 1 && (
           <nav className={f.jump} aria-label="Рубрики вопросов">

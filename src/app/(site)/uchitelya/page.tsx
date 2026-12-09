@@ -69,7 +69,7 @@ export default async function TeachersIndex() {
             <TeacherFilter
               chips={chips}
               cls={t.grid}
-              items={teachers.map((x) => ({ id: x.id, subjects: slugsOf(x), node: <TeacherCard teacher={x} /> }))}
+              items={teachers.map((x) => ({ id: x.id, subjects: slugsOf(x), node: <TeacherCard teacher={x} level={2} /> }))}
             />
           )}
         </div>

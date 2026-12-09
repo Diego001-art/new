@@ -6,7 +6,8 @@ import { Photo } from '../Photo'
 import { Todo } from '../Todo'
 import b from './blog.module.css'
 
-export function PostCard({ post: p }: { post: Post }) {
+export function PostCard({ post: p, level = 3 }: { post: Post; level?: 2 | 3 }) {
+  const H = `h${level}` as 'h2' | 'h3'
   const href = `/blog/${p.slug}`
   const author = p.author && typeof p.author === 'object' ? p.author : null
   return (
@@ -16,9 +17,9 @@ export function PostCard({ post: p }: { post: Post }) {
       </Link>
       <div className={b.body}>
         <span className={b.cat}>{postCategoryLabel(p.category)}</span>
-        <h3>
+        <H>
           <Link href={href}>{p.title}</Link>
-        </h3>
+        </H>
         <p className={b.excerpt}>{p.excerpt}</p>
         <p className={b.meta}>
           <time dateTime={p.publishedAt}>{formatDate(p.publishedAt)}</time>

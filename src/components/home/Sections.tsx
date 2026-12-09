@@ -178,18 +178,19 @@ export function Stats({ settings }: { settings: SiteSetting }) {
   )
 }
 
-export function TeacherCard({ teacher: t }: { teacher: Teacher }) {
+export function TeacherCard({ teacher: t, level = 3 }: { teacher: Teacher; level?: 2 | 3 }) {
+  const H = `h${level}` as 'h2' | 'h3'
   const subjects = (t.subjects ?? []).map((x) => (typeof x === 'object' ? x.title : '')).filter(Boolean).join(', ')
   const role = [t.position, subjects].filter(Boolean).join(' · ')
   return (
     <article className={s.teacher}>
       <Photo media={t.photo} label="Фото учителя" ratio="1/1" sizes="(min-width:768px) 30vw, 100vw" radius="0" />
       <div className={s.teacherBody}>
-        <h3>
+        <H>
           <Link href={`/uchitelya/${t.slug}`}>
             <Todo text={t.fullName} />
           </Link>
-        </h3>
+        </H>
         {role && <p className={s.role}>{role}</p>}
         <p className={s.exp}>
           <Award size={20} {...ico} />

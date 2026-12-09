@@ -7,13 +7,20 @@ import s from './cookie.module.css'
 import u from './ui.module.css'
 
 
+const HIDE_IF_CHOSEN = `try{var c=localStorage.getItem(${JSON.stringify(CONSENT_KEY)});if(c==='all'||c==='necessary')document.documentElement.setAttribute('data-consent','1')}catch(e){}`
+
 export function CookieBanner() {
-  const [open, setOpen] = useState(false)
+  // Баннер есть уже в серверном HTML (иначе он появляется только после гидрации и становится поздним LCP);
+  // тем, кто уже выбрал, его прячет inline-скрипт ниже до первой отрисовки, а эффект закрывает после гидрации.
+  const [open, setOpen] = useState(true)
 
   useEffect(() => {
-    if (!readConsent()) setOpen(true)
+    if (readConsent()) setOpen(false)
     // ссылка «Изменить выбор» на странице политики cookie
-    const reopen = () => setOpen(true)
+    const reopen = () => {
+      document.documentElement.removeAttribute('data-consent')
+      setOpen(true)
+    }
     window.addEventListener(CONSENT_OPEN_EVENT, reopen)
     return () => window.removeEventListener(CONSENT_OPEN_EVENT, reopen)
   }, [])
@@ -37,6 +44,7 @@ export function CookieBanner() {
   if (!open) return null
   return (
     <div className={s.cookie} role="region" aria-label="Использование cookie">
+      <script dangerouslySetInnerHTML={{ __html: HIDE_IF_CHOSEN }} />
       <p>
         Мы используем необходимые cookie, а с вашего согласия ещё и Яндекс Метрику для статистики посещений. Подробнее в{' '}
         <Link href="/politika-cookie">политике cookie</Link>.

@@ -23,7 +23,7 @@ export async function NotFoundView() {
         <p className={u.eyebrow}>Ошибка 404</p>
         <h1 id="nf-h">Страница не найдена</h1>
         <p className={s.lead}>Возможно, адрес изменился или в нём опечатка. Найдите нужное в разделах сайта.</p>
-        <nav aria-label="Разделы сайта" className={s.grid}>
+        <nav aria-label="Популярные разделы" className={s.grid}>
           {SECTIONS.map((x) => (
             <Link key={x.href} href={x.href}>
               <strong>{x.label}</strong>

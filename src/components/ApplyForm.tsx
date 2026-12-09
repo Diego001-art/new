@@ -87,7 +87,9 @@ export function ApplyForm({ courses, whatsappHref, telegramHref, preselect, cons
     setErrors(next)
     setServerError('')
     if (Object.keys(next).length) {
-      form.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus()
+      // порядок полей в форме; фокус сразу на первое с ошибкой (aria-invalid ещё не перерисован)
+      const first = (['name', 'phone', 'course', 'consent'] as const).find((k) => next[k])
+      if (first) form.querySelector<HTMLElement>(`[name="${first}"]`)?.focus()
       return
     }
     fd.set('phone', phoneValue)
@@ -102,6 +104,8 @@ export function ApplyForm({ courses, whatsappHref, telegramHref, preselect, cons
           setDone(true)
         } else {
           setErrors(res.fieldErrors ?? {})
+          const k = (['name', 'phone', 'course', 'consent'] as const).find((x) => res.fieldErrors?.[x])
+          if (k) form.querySelector<HTMLElement>(`[name="${k}"]`)?.focus()
           setServerError(res.error ?? (res.fieldErrors ? '' : 'Не удалось отправить заявку. Позвоните нам.'))
         }
       } catch {
