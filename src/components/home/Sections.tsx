@@ -2,7 +2,7 @@ import Link from 'next/link'
 import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone, Send } from 'lucide-react'
 import type { Course, Faq, Review, SiteSetting, Teacher } from '../../payload-types'
 import { lexicalToText } from '../../lib/lexical'
-import { isTodo, telHref, visibleStats, telegramHref, whatsappHref } from '../../lib/site'
+import { consentNote, isTodo, telHref, visibleStats, telegramHref, whatsappHref } from '../../lib/site'
 import { subjectOf } from '../../lib/home-data'
 import { Todo } from '../Todo'
 import { Photo } from '../Photo'
@@ -300,6 +300,7 @@ export function Apply({ settings, courses, preselect, alt }: { settings: SiteSet
         </div>
         <ApplyForm
           preselect={preselect}
+          consentNote={consentNote(settings)}
           courses={courses.map((c) => {
             const subj = subjectOf(c)
             return { key: subj ? `${subj.slug}/${c.slug}` : c.slug, title: c.title }
@@ -336,11 +337,54 @@ export function FaqList({ faq, openFirst = true }: { faq: Faq[]; openFirst?: boo
   )
 }
 
-export function FaqBlock({ faq, settings }: { faq: Faq[]; settings: SiteSetting }) {
-  if (faq.length === 0) return null
+/** Карточка «Не нашли ответ?»: на десктопе липкая справа от списка вопросов. */
+export function HelpCard({ settings }: { settings: SiteSetting }) {
   const tel = !isTodo(settings.phone) ? telHref(settings.phone) : null
   const wa = whatsappHref(settings.whatsapp)
   const tg = telegramHref(settings.telegram)
+  return (
+  <aside className={s.faqHelp} aria-labelledby="help-h">
+            <h3 id="help-h">Не нашли ответ?</h3>
+            <p>Позвоните или напишите, администратор ответит в рабочее время.</p>
+            {tel ? (
+              <a className={s.tel} href={tel} data-goal="click_phone">
+                <Phone size={24} {...ico} />
+                {settings.phone}
+              </a>
+            ) : (
+              <span className={s.tel}>
+                <Phone size={24} {...ico} />
+                <Todo text={settings.phone} />
+              </span>
+            )}
+            {wa && (
+              <a className={`${u.btn} ${u.outline}`} href={wa} rel="noopener" data-goal="click_whatsapp">
+                <MessageCircle size={20} {...ico} />
+                WhatsApp
+              </a>
+            )}
+            {tg && (
+              <a className={`${u.btn} ${u.outline}`} href={tg} rel="noopener" data-goal="click_telegram">
+                <Send size={20} {...ico} />
+                Telegram
+              </a>
+            )}
+  </aside>
+  )
+}
+
+/** Двухколоночная раскладка: контент слева, HelpCard справа. */
+export function WithHelp({ settings, children }: { settings: SiteSetting; children: React.ReactNode }) {
+  return (
+    <div className={s.faqWrap}>
+      <div>{children}</div>
+      <HelpCard settings={settings} />
+    </div>
+  )
+}
+
+export function FaqBlock({ faq, settings }: { faq: Faq[]; settings: SiteSetting }) {
+  if (faq.length === 0) return null
   return (
     <section className={`${u.section} ${u.sectionAlt}`} id="faq" aria-labelledby="faq-h">
       <div className={u.container}>
@@ -371,33 +415,7 @@ export function FaqBlock({ faq, settings }: { faq: Faq[]; settings: SiteSetting 
               <Link href="/faq">Все вопросы и ответы</Link>
             </p>
           </div>
-          <aside className={s.faqHelp} aria-labelledby="help-h">
-            <h3 id="help-h">Не нашли ответ?</h3>
-            <p>Позвоните или напишите, администратор ответит в рабочее время.</p>
-            {tel ? (
-              <a className={s.tel} href={tel}>
-                <Phone size={24} {...ico} />
-                {settings.phone}
-              </a>
-            ) : (
-              <span className={s.tel}>
-                <Phone size={24} {...ico} />
-                <Todo text={settings.phone} />
-              </span>
-            )}
-            {wa && (
-              <a className={`${u.btn} ${u.outline}`} href={wa} rel="noopener">
-                <MessageCircle size={20} {...ico} />
-                WhatsApp
-              </a>
-            )}
-            {tg && (
-              <a className={`${u.btn} ${u.outline}`} href={tg} rel="noopener">
-                <Send size={20} {...ico} />
-                Telegram
-              </a>
-            )}
-          </aside>
+          <HelpCard settings={settings} />
         </div>
       </div>
     </section>

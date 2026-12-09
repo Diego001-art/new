@@ -2,6 +2,7 @@ import Image from 'next/image'
 import type { ReactNode } from 'react'
 import { RichText, defaultJSXConverters, LinkJSXConverter, type JSXConverters } from '@payloadcms/richtext-lexical/react'
 import type { Media } from '../../payload-types'
+import { isDev } from '../../lib/site'
 import { lexicalToText } from '../../lib/lexical'
 import b from './blog.module.css'
 
@@ -50,6 +51,23 @@ function converters(): JSXConverters {
         return '#'
       },
     }),
+    // заглушки вида [..] в тексте: в dev подсвечиваем как .todo (форматирование сохраняется)
+    text: (args) => {
+      const base = defaultJSXConverters.text as (a: typeof args) => ReactNode
+      const t = String((args.node as { text?: string }).text ?? '')
+      if (!isDev || !/\[[^\]]+\]/.test(t)) return base(args)
+      return t.split(/(\[[^\]]+\])/g).map((seg, i) => {
+        if (!seg) return null
+        const out = base({ ...args, node: { ...args.node, text: seg } } as typeof args)
+        return /^\[[^\]]+\]$/.test(seg) ? (
+          <span key={i} className="todo">
+            {out}
+          </span>
+        ) : (
+          <span key={i}>{out}</span>
+        )
+      })
+    },
     heading: ({ node, nodesToJSX }) => {
       const children = nodesToJSX({ nodes: node.children })
       const tag = node.tag === 'h3' ? 'h3' : 'h2'

@@ -23,7 +23,7 @@ export function organizationJsonLd(s: SiteSetting) {
     opens: h.open,
     closes: h.close,
   }))
-  const sameAs = (s.socials ?? []).map((x) => x.url).filter(ok)
+  const sameAs = [...(s.socials ?? []).map((x) => x.url), s.yandexMapsUrl, s.twoGisUrl].filter(ok)
   return {
     '@context': 'https://schema.org',
     '@type': ['EducationalOrganization', 'LocalBusiness'],
@@ -38,6 +38,7 @@ export function organizationJsonLd(s: SiteSetting) {
     ...(s.geo?.lat != null && s.geo?.lng != null && {
       geo: { '@type': 'GeoCoordinates', latitude: s.geo.lat, longitude: s.geo.lng },
     }),
+    ...(ok(s.yandexMapUrl) && { hasMap: s.yandexMapUrl }),
     ...(hours.length > 0 && { openingHoursSpecification: hours }),
     ...(sameAs.length > 0 && { sameAs }),
   }

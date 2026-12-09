@@ -89,7 +89,7 @@ export default async function PricingPage() {
 
   const phone = settings.phone
   const tel = telHref(phone)
-  const phoneNode = isTodo(phone) ? <Todo text={phone || '[Телефон]'} /> : <a href={tel ?? undefined}>{phone}</a>
+  const phoneNode = isTodo(phone) ? <Todo text={phone || '[Телефон]'} /> : <a href={tel ?? undefined} data-goal="click_phone">{phone}</a>
 
   let alt = false
   const next = (present: boolean) => {

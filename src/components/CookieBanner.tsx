@@ -2,20 +2,20 @@
 
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
+import { CONSENT_EVENT, CONSENT_KEY, CONSENT_OPEN_EVENT, readConsent } from '../lib/consent'
 import s from './cookie.module.css'
 import u from './ui.module.css'
 
-const KEY = 'cookie-consent'
 
 export function CookieBanner() {
   const [open, setOpen] = useState(false)
 
   useEffect(() => {
-    let saved: string | null = null
-    try {
-      saved = localStorage.getItem(KEY)
-    } catch {}
-    if (!saved) setOpen(true)
+    if (!readConsent()) setOpen(true)
+    // ссылка «Изменить выбор» на странице политики cookie
+    const reopen = () => setOpen(true)
+    window.addEventListener(CONSENT_OPEN_EVENT, reopen)
+    return () => window.removeEventListener(CONSENT_OPEN_EVENT, reopen)
   }, [])
 
   useEffect(() => {
@@ -28,8 +28,9 @@ export function CookieBanner() {
 
   const choose = (value: 'all' | 'necessary') => {
     try {
-      localStorage.setItem(KEY, value)
+      localStorage.setItem(CONSENT_KEY, value)
     } catch {}
+    window.dispatchEvent(new Event(CONSENT_EVENT))
     setOpen(false)
   }
 
@@ -37,7 +38,7 @@ export function CookieBanner() {
   return (
     <div className={s.cookie} role="region" aria-label="Использование cookie">
       <p>
-        Мы используем cookie и сервисы аналитики, чтобы сайт работал корректно. Подробнее в{' '}
+        Мы используем необходимые cookie, а с вашего согласия ещё и Яндекс Метрику для статистики посещений. Подробнее в{' '}
         <Link href="/politika-cookie">политике cookie</Link>.
       </p>
       <div className={s.actions}>

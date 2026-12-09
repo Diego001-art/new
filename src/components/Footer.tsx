@@ -48,7 +48,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               )}
               <li>
                 <Phone {...ico} />
-                {tel ? <a href={tel}>{settings.phone}</a> : <Todo text={settings.phone} />}
+                {tel ? <a href={tel} data-goal="click_phone">{settings.phone}</a> : <Todo text={settings.phone} />}
               </li>
               {settings.email && (
                 <li>
@@ -59,13 +59,13 @@ export function Footer({ settings }: { settings: SiteSetting }) {
               {wa && (
                 <li>
                   <MessageCircle {...ico} />
-                  <a href={wa}>WhatsApp</a>
+                  <a href={wa} data-goal="click_whatsapp">WhatsApp</a>
                 </li>
               )}
               {tg && (
                 <li>
                   <Send {...ico} />
-                  <a href={tg}>Telegram</a>
+                  <a href={tg} data-goal="click_telegram">Telegram</a>
                 </li>
               )}
               {hours.length > 0 && (

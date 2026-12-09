@@ -23,7 +23,7 @@ export function Header({ settings }: { settings: SiteSetting }) {
           ))}
         </nav>
         {tel ? (
-          <a className={s.phone} href={tel}>
+          <a className={s.phone} href={tel} data-goal="click_phone">
             <Phone size={20} strokeWidth={1.75} aria-hidden="true" />
             {settings.phone}
           </a>

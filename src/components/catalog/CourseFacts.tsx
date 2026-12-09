@@ -72,7 +72,7 @@ export function CourseFacts({
         <Link href={`/raspisanie?course=${courseKey}`}>Расписание</Link>
       </p>
       {wa && (
-        <a className={c.factWa} href={wa} target="_blank" rel="noopener noreferrer">
+        <a className={c.factWa} data-goal="click_whatsapp" href={wa} target="_blank" rel="noopener noreferrer">
           Написать в WhatsApp
         </a>
       )}

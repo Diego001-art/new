@@ -28,6 +28,7 @@ export const SiteSettings: GlobalConfig = {
       fields: [
         { name: 'inn', type: 'text', label: 'ИНН' },
         { name: 'ogrn', type: 'text', label: 'ОГРН' },
+        { name: 'legalAddress', type: 'text', label: 'Юридический адрес оператора' },
       ],
     },
     {
@@ -94,7 +95,22 @@ export const SiteSettings: GlobalConfig = {
         { name: 'url', type: 'text', label: 'URL', required: true },
       ],
     },
+    {
+      name: 'howToGet',
+      type: 'textarea',
+      label: 'Как добраться (текст для /kontakty)',
+      admin: { description: 'Ориентиры, остановки, парковка. Районы пишем текстом вручную, не списком-шаблоном.' },
+    },
+    { name: 'nearbyDistricts', type: 'text', label: 'Ближайшие районы и ориентиры (одной строкой)' },
     { name: 'yandexMapUrl', type: 'text', label: 'Ссылка на карту' },
+    {
+      name: 'yandexMapWidgetUrl',
+      type: 'text',
+      label: 'Яндекс Карты: URL виджета конструктора (iframe src)',
+      admin: { description: 'https://yandex.ru/map-widget/v1/?um=constructor%3A…' },
+      validate: (v: string | null | undefined) =>
+        !v || /^https:\/\/(yandex\.(ru|com)|api-maps\.yandex\.ru)\/\S+$/.test(v) ? true : 'Нужен https-URL виджета Яндекса',
+    },
     {
       name: 'yandexMapsUrl',
       type: 'text',
@@ -139,6 +155,24 @@ export const SiteSettings: GlobalConfig = {
         },
       ],
     },
-    { name: 'ymCounterId', type: 'text', label: 'ID счётчика Яндекс.Метрики' },
+    { name: 'ymCounterId', type: 'text', label: 'ID счётчика Яндекс.Метрики (если не задан NEXT_PUBLIC_YM_ID)' },
+    {
+      name: 'consentDocVersion',
+      type: 'text',
+      label: 'Версия документов (политика, согласие)',
+      defaultValue: '1.0',
+      required: true,
+      admin: { description: 'Сохраняется в каждой заявке как версия согласия. Меняйте при изменении текста.' },
+    },
+    { name: 'consentDocDate', type: 'date', label: 'Дата редакции документов', admin: { date: { pickerAppearance: 'dayOnly' } } },
+    {
+      name: 'leadsRetentionDays',
+      type: 'number',
+      label: 'Срок хранения заявок, дней',
+      defaultValue: 365,
+      min: 30,
+      required: true,
+      admin: { description: 'После этого срока заявки удаляются командой npm run leads:cleanup.' },
+    },
   ],
 }

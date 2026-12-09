@@ -51,3 +51,18 @@ export const fullAddress = (s: SiteSetting): string =>
 /** Цифры, которые можно показывать: не заглушка, есть источник и дата проверки. */
 export const visibleStats = (s: SiteSetting) =>
   (s.stats ?? []).filter((x) => !x.isPlaceholder && x.source && x.checkedAt && !isTodo(x.value))
+
+/** «редакция 1.0 от 9 декабря 2026» для текста согласия в форме. */
+export const consentNote = (s: SiteSetting): string => {
+  const v = s.consentDocVersion
+  if (!v) return ''
+  const d = s.consentDocDate ? new Date(s.consentDocDate).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow' }) : ''
+  return `редакция ${v}${d ? ` от ${d}` : ''}`
+}
+
+/** Атрибуты для целей Метрики: ловит один делегированный обработчик (YandexMetrika). */
+export const GOAL = {
+  phone: { 'data-goal': 'click_phone' },
+  whatsapp: { 'data-goal': 'click_whatsapp' },
+  telegram: { 'data-goal': 'click_telegram' },
+} as const

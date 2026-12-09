@@ -7,7 +7,7 @@ import { buildMetadata, faqJsonLd } from '../../../lib/seo'
 import { getSettings } from '../../../lib/site'
 import { Breadcrumbs } from '../../../components/Breadcrumbs'
 import { JsonLd } from '../../../components/JsonLd'
-import { Apply } from '../../../components/home/Sections'
+import { Apply, WithHelp } from '../../../components/home/Sections'
 import { FaqExplorer, type FaqGroup } from '../../../components/faq/FaqExplorer'
 import c from '../../../components/catalog/catalog.module.css'
 import u from '../../../components/ui.module.css'
@@ -53,7 +53,11 @@ export default async function FaqPage() {
       </section>
       <section className={`${u.section} ${u.sectionAlt}`} id="questions" aria-label="Вопросы и ответы">
         <div className={u.container}>
-          {groups.length === 0 ? <p>Вопросы скоро появятся.</p> : <FaqExplorer groups={groups} />}
+          {groups.length === 0 ? <p>Вопросы скоро появятся.</p> : (
+            <WithHelp settings={settings}>
+              <FaqExplorer groups={groups} />
+            </WithHelp>
+          )}
         </div>
       </section>
       <Apply settings={settings} courses={courses} />

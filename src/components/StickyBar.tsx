@@ -13,13 +13,13 @@ export function StickyBar({ settings }: { settings: SiteSetting }) {
   return (
     <nav className={s.bar} aria-label="Быстрая связь">
       {telOk && (
-        <a className={`${u.btn} ${u.outline}`} href={tel}>
+        <a className={`${u.btn} ${u.outline}`} href={tel} data-goal="click_phone">
           <Phone size={20} strokeWidth={1.75} aria-hidden="true" />
           Позвонить
         </a>
       )}
       {wa && (
-        <a className={`${u.btn} ${u.outline}`} href={wa} rel="noopener">
+        <a className={`${u.btn} ${u.outline}`} href={wa} rel="noopener" data-goal="click_whatsapp">
           <MessageCircle size={20} strokeWidth={1.75} aria-hidden="true" />
           WhatsApp
         </a>

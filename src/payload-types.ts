@@ -646,6 +646,10 @@ export interface Lead {
   notifications?: {
     telegramSent?: boolean | null;
     emailSent?: boolean | null;
+    deliveryTelegram?: ('pending' | 'ok' | 'failed' | 'skipped') | null;
+    deliveryTelegramError?: string | null;
+    deliveryEmail?: ('pending' | 'ok' | 'failed' | 'skipped') | null;
+    deliveryEmailError?: string | null;
     lastError?: string | null;
   };
   managerNote?: string | null;
@@ -1128,6 +1132,10 @@ export interface LeadsSelect<T extends boolean = true> {
     | {
         telegramSent?: T;
         emailSent?: T;
+        deliveryTelegram?: T;
+        deliveryTelegramError?: T;
+        deliveryEmail?: T;
+        deliveryEmailError?: T;
         lastError?: T;
       };
   managerNote?: T;
@@ -1292,6 +1300,7 @@ export interface SiteSetting {
   legal?: {
     inn?: string | null;
     ogrn?: string | null;
+    legalAddress?: string | null;
   };
   foundedYear?: number | null;
   address: {
@@ -1323,7 +1332,16 @@ export interface SiteSetting {
         id?: string | null;
       }[]
     | null;
+  /**
+   * Ориентиры, остановки, парковка. Районы пишем текстом вручную, не списком-шаблоном.
+   */
+  howToGet?: string | null;
+  nearbyDistricts?: string | null;
   yandexMapUrl?: string | null;
+  /**
+   * https://yandex.ru/map-widget/v1/?um=constructor%3A…
+   */
+  yandexMapWidgetUrl?: string | null;
   yandexMapsUrl?: string | null;
   twoGisUrl?: string | null;
   /**
@@ -1346,6 +1364,15 @@ export interface SiteSetting {
     registryUrl?: string | null;
   };
   ymCounterId?: string | null;
+  /**
+   * Сохраняется в каждой заявке как версия согласия. Меняйте при изменении текста.
+   */
+  consentDocVersion: string;
+  consentDocDate?: string | null;
+  /**
+   * После этого срока заявки удаляются командой npm run leads:cleanup.
+   */
+  leadsRetentionDays: number;
   updatedAt?: string | null;
   createdAt?: string | null;
 }
@@ -1514,6 +1541,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | {
         inn?: T;
         ogrn?: T;
+        legalAddress?: T;
       };
   foundedYear?: T;
   address?:
@@ -1549,7 +1577,10 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         url?: T;
         id?: T;
       };
+  howToGet?: T;
+  nearbyDistricts?: T;
   yandexMapUrl?: T;
+  yandexMapWidgetUrl?: T;
   yandexMapsUrl?: T;
   twoGisUrl?: T;
   stats?:
@@ -1570,6 +1601,9 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         registryUrl?: T;
       };
   ymCounterId?: T;
+  consentDocVersion?: T;
+  consentDocDate?: T;
+  leadsRetentionDays?: T;
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

@@ -5,6 +5,13 @@ import { PHONE_RE } from '../lib/constants'
 const short = (name: string, label: string, max = 200) =>
   ({ name, type: 'text', label, maxLength: max }) as const
 
+const DELIVERY = [
+  { label: 'Ожидает', value: 'pending' },
+  { label: 'Отправлено', value: 'ok' },
+  { label: 'Ошибка', value: 'failed' },
+  { label: 'Пропущено (нет настроек)', value: 'skipped' },
+]
+
 export const Leads: CollectionConfig = {
   slug: 'leads',
   labels: { singular: 'Заявка', plural: 'Заявки' },
@@ -112,6 +119,10 @@ export const Leads: CollectionConfig = {
       fields: [
         { name: 'telegramSent', type: 'checkbox', label: 'Telegram отправлен' },
         { name: 'emailSent', type: 'checkbox', label: 'Email отправлен' },
+        { name: 'deliveryTelegram', type: 'select', label: 'Доставка в Telegram', defaultValue: 'pending', options: DELIVERY },
+        { name: 'deliveryTelegramError', type: 'text', label: 'Ошибка Telegram' },
+        { name: 'deliveryEmail', type: 'select', label: 'Доставка по email', defaultValue: 'pending', options: DELIVERY },
+        { name: 'deliveryEmailError', type: 'text', label: 'Ошибка email' },
         { name: 'lastError', type: 'text', label: 'Последняя ошибка' },
       ],
     },
