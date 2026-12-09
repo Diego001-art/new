@@ -27,7 +27,7 @@ export const Teachers: CollectionConfig = {
   fields: [
     { name: 'fullName', type: 'text', label: 'ФИО', required: true, minLength: 5, maxLength: 120 },
     slugField('fullName'),
-    { name: 'photo', type: 'upload', relationTo: 'media', label: 'Фото', required: true },
+    { name: 'photo', type: 'upload', relationTo: 'media', label: 'Фото', admin: { description: 'Необязательно до фотосессии: на сайте показывается заглушка.' } },
     { name: 'position', type: 'text', label: 'Должность' },
     {
       name: 'subjects',
