@@ -1,0 +1,351 @@
+import Link from 'next/link'
+import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone } from 'lucide-react'
+import { RichText } from '@payloadcms/richtext-lexical/react'
+import type { Course, Faq, Review, SiteSetting, Teacher } from '../../payload-types'
+import { lexicalToText } from '../../lib/lexical'
+import { isTodo, telHref, visibleStats, telegramHref, whatsappHref } from '../../lib/site'
+import { subjectOf } from '../../lib/home-data'
+import { Todo } from '../Todo'
+import { Photo } from '../Photo'
+import { ApplyForm } from '../ApplyForm'
+import { HOME } from './content'
+import s from './home.module.css'
+import u from '../ui.module.css'
+
+const ico = { strokeWidth: 1.75, 'aria-hidden': true } as const
+const whyIcons = [Users, Calendar, MapPin, FileText]
+const stepIcons = [Clock, Check, MessageCircle]
+
+export function Hero({ settings }: { settings: SiteSetting }) {
+  return (
+    <section className={s.hero} aria-labelledby="h1">
+      <div className={`${u.container} ${s.heroGrid}`}>
+        <div>
+          <p className={u.eyebrow}>{HOME.eyebrow}</p>
+          <h1 id="h1">{HOME.h1}</h1>
+          <p className={s.lead}>
+            <Todo text={HOME.lead} />
+          </p>
+          <div className={s.heroActions}>
+            <Link className={`${u.btn} ${u.primary}`} href="#apply">
+              Записаться на пробное
+            </Link>
+            <Link className={`${u.btn} ${u.outline}`} href="#courses">
+              Выбрать курс
+            </Link>
+          </div>
+        </div>
+        <div className={s.heroPhoto}>
+          <Photo label="Фото кабинета" ratio="var(--hero-ratio)" sizes="(min-width:1024px) 40vw, 100vw" priority top />
+          {settings.foundedYear ? (
+            <div className={s.since}>
+              <small>Работаем</small>
+              <strong>
+                С <span>{settings.foundedYear}</span> года
+              </strong>
+            </div>
+          ) : null}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Advantages() {
+  return (
+    <section className={s.adv} aria-label="Преимущества школы" data-on-navy>
+      <div className={u.container}>
+        <ul className={s.advList}>
+          {HOME.why.map((w, i) => {
+            const Icon = whyIcons[i]
+            return (
+              <li key={w.title} className={s.advItem}>
+                <Icon size={32} {...ico} />
+                <div>
+                  <h3>
+                    <Todo text={w.title} />
+                  </h3>
+                  <p>
+                    <Todo text={w.text} />
+                  </p>
+                </div>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+export function About({ settings }: { settings: SiteSetting }) {
+  const text = HOME.about
+    .replace('[Название школы]', !isTodo(settings.name) ? settings.name : '[Название школы]')
+  return (
+    <section className={u.section} id="about" aria-labelledby="about-h">
+      <div className={`${u.container} ${s.aboutGrid}`}>
+        <div className={s.aboutText}>
+          <p className={u.eyebrow}>О школе</p>
+          <h2 id="about-h">Занимаемся со школьниками Краснодара</h2>
+          <p>
+            <Todo text={text} />
+          </p>
+          <Link className={`${u.btn} ${u.secondary}`} href="/uchitelya">
+            Наши учителя <ArrowRight size={20} {...ico} />
+          </Link>
+        </div>
+        <div className={s.aboutPhoto}>
+          <Photo label="Фото помещения школы" ratio="4/3" sizes="(min-width:1024px) 45vw, 100vw" />
+        </div>
+      </div>
+    </section>
+  )
+}
+
+const levelBadge = (c: Course) =>
+  c.levelKind === 'class' ? 'Школьная программа' : c.level === 'oge' ? 'Экзамен 9 класс' : 'Экзамен 11 класс'
+
+const PRICE_UNIT: Record<string, string> = { 'per-lesson': 'за занятие', 'per-month': 'в месяц', 'per-course': 'за курс' }
+
+export function Courses({ courses }: { courses: Course[] }) {
+  if (courses.length === 0) return null
+  return (
+    <section className={`${u.section} ${u.sectionAlt}`} id="courses" aria-labelledby="courses-h">
+      <div className={u.container}>
+        <div className={u.sectionHead}>
+          <p className={u.eyebrow}>Предметы</p>
+          <h2 id="courses-h">Курсы по математике и русскому языку</h2>
+          <p>Выберите класс или экзамен. На каждый курс можно записаться на пробное занятие.</p>
+        </div>
+        <div className={s.cards}>
+          {courses.map((c) => {
+            const subj = subjectOf(c)
+            const href = subj ? `/predmety/${subj.slug}/${c.slug}` : '/predmety'
+            const desc = lexicalToText(c.description) || (subj ? HOME.courseDesc[`${subj.slug}/${c.slug}`] : '') || ''
+            const priceKnown = !c.isPlaceholder && c.price
+            return (
+              <article className={s.card} key={c.id}>
+                <Photo media={c.image} label="Фото кабинета" ratio="16/10" sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 100vw" radius="0" />
+                <div className={s.cardBody}>
+                  <span className={s.level}>{levelBadge(c)}</span>
+                  <h3>
+                    <Link href={href}>{c.title}</Link>
+                  </h3>
+                  {desc && <p className={s.desc}>{desc.length > 160 ? desc.slice(0, 157) + '…' : desc}</p>}
+                  <p className={s.price}>
+                    от {priceKnown ? c.price!.toLocaleString('ru-RU') : <span className="todo">[Цена]</span>} ₽{' '}
+                    <small>{PRICE_UNIT[c.priceUnit ?? 'per-lesson']}</small>
+                  </p>
+                  <Link className={`${u.btn} ${u.outline}`} href={href}>
+                    Подробнее
+                  </Link>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+        <div className={u.center}>
+          <Link className={`${u.btn} ${u.secondary}`} href="/predmety">
+            Все предметы и цены <ArrowRight size={20} {...ico} />
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Stats({ settings }: { settings: SiteSetting }) {
+  const stats = visibleStats(settings)
+  if (stats.length === 0) return null
+  return (
+    <section className={s.stats} aria-label="Школа в цифрах" data-on-navy>
+      <div className={u.container}>
+        <ul className={s.statsList}>
+          {stats.map((st) => (
+            <li className={s.stat} key={st.id ?? st.label}>
+              <span className={s.num}>{st.value}</span>
+              <div className={s.lbl}>{st.label}</div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )
+}
+
+export function Teachers({ teachers }: { teachers: Teacher[] }) {
+  if (teachers.length === 0) return null
+  return (
+    <section className={u.section} id="teachers" aria-labelledby="teachers-h">
+      <div className={u.container}>
+        <div className={u.sectionHead}>
+          <p className={u.eyebrow}>Учителя</p>
+          <h2 id="teachers-h">Кто будет заниматься с вашим ребёнком</h2>
+        </div>
+        <div className={s.teachers}>
+          {teachers.map((t) => {
+            const subjects = (t.subjects ?? []).map((x) => (typeof x === 'object' ? x.title : '')).filter(Boolean).join(', ')
+            const role = [t.position, subjects].filter(Boolean).join(' · ')
+            return (
+              <article className={s.teacher} key={t.id}>
+                <Photo media={t.photo} label="Фото учителя" ratio="1/1" sizes="(min-width:768px) 30vw, 100vw" radius="0" />
+                <div className={s.teacherBody}>
+                  <h3>
+                    <Link href={`/uchitelya/${t.slug}`}>
+                      <Todo text={t.fullName} />
+                    </Link>
+                  </h3>
+                  {role && <p className={s.role}>{role}</p>}
+                  <p className={s.exp}>
+                    <Award size={20} {...ico} />
+                    Стаж {t.experienceYears} {yearsWord(t.experienceYears)}
+                  </p>
+                </div>
+              </article>
+            )
+          })}
+        </div>
+        <div className={u.center}>
+          <Link className={`${u.btn} ${u.outline}`} href="/uchitelya">
+            Все учителя
+          </Link>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+function yearsWord(n: number): string {
+  const m10 = n % 10
+  const m100 = n % 100
+  if (m10 === 1 && m100 !== 11) return 'год'
+  if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'года'
+  return 'лет'
+}
+
+export function Reviews({ reviews }: { reviews: Review[] }) {
+  if (reviews.length === 0) return null
+  return (
+    <section className={`${u.section} ${u.sectionAlt}`} id="reviews" aria-labelledby="reviews-h">
+      <div className={u.container}>
+        <div className={u.sectionHead}>
+          <p className={u.eyebrow}>Отзывы</p>
+          <h2 id="reviews-h">Что говорят родители и ученики</h2>
+        </div>
+        <div className={s.reviews}>
+          {reviews.map((r) => {
+            const course = r.course && typeof r.course === 'object' ? r.course.title : ''
+            const role = r.authorRole === 'parent' ? 'Родитель' : 'Ученик'
+            return (
+              <figure className={s.review} key={r.id}>
+                <blockquote>
+                  <Todo text={r.text} />
+                </blockquote>
+                <figcaption>
+                  <strong>
+                    <Todo text={r.authorName} />
+                  </strong>
+                  {[role, course].filter(Boolean).join(', ')}
+                </figcaption>
+              </figure>
+            )
+          })}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export function Apply({ settings, courses }: { settings: SiteSetting; courses: Course[] }) {
+  return (
+    <section className={u.section} id="apply" aria-labelledby="apply-h">
+      <div className={`${u.container} ${s.applyGrid}`}>
+        <div>
+          <p className={u.eyebrow}>Запись</p>
+          <h2 id="apply-h">Запишитесь на пробное занятие</h2>
+          <p className={s.applyLead}>Оставьте телефон. Администратор перезвонит в рабочее время, подберёт группу и время.</p>
+          <ul className={s.applyList}>
+            {HOME.steps.map((t, i) => {
+              const Icon = stepIcons[i]
+              const text = t.replace('[Телефон]', settings.phone || '[Телефон]')
+              return (
+                <li key={t}>
+                  <Icon size={24} {...ico} />
+                  <span>
+                    <Todo text={text} />
+                  </span>
+                </li>
+              )
+            })}
+          </ul>
+        </div>
+        <ApplyForm
+          courses={courses.map((c) => c.title)}
+          whatsappHref={whatsappHref(settings.whatsapp)}
+          telegramHref={telegramHref(settings.telegram)}
+        />
+      </div>
+    </section>
+  )
+}
+
+export function FaqBlock({ faq, settings }: { faq: Faq[]; settings: SiteSetting }) {
+  if (faq.length === 0) return null
+  const tel = !isTodo(settings.phone) ? telHref(settings.phone) : null
+  const wa = whatsappHref(settings.whatsapp)
+  const tg = telegramHref(settings.telegram)
+  return (
+    <section className={`${u.section} ${u.sectionAlt}`} id="faq" aria-labelledby="faq-h">
+      <div className={u.container}>
+        <div className={u.sectionHead}>
+          <p className={u.eyebrow}>Вопросы</p>
+          <h2 id="faq-h">Частые вопросы</h2>
+        </div>
+        <div className={s.faqWrap}>
+          <div className={s.faq}>
+            {faq.map((f, i) => (
+              <details key={f.id} open={i === 0}>
+                <summary>
+                  {f.question}
+                  <ChevronDown size={24} {...ico} />
+                </summary>
+                <div className={s.answer}>
+                  <RichText data={f.answer} />
+                </div>
+              </details>
+            ))}
+            <p>
+              <Link href="/faq">Все вопросы и ответы</Link>
+            </p>
+          </div>
+          <aside className={s.faqHelp} aria-labelledby="help-h">
+            <h3 id="help-h">Не нашли ответ?</h3>
+            <p>Позвоните или напишите, администратор ответит в рабочее время.</p>
+            {tel ? (
+              <a className={s.tel} href={tel}>
+                <Phone size={24} {...ico} />
+                {settings.phone}
+              </a>
+            ) : (
+              <span className={s.tel}>
+                <Phone size={24} {...ico} />
+                <Todo text={settings.phone} />
+              </span>
+            )}
+            {wa && (
+              <a className={`${u.btn} ${u.outline}`} href={wa} rel="noopener">
+                <MessageCircle size={20} {...ico} />
+                WhatsApp
+              </a>
+            )}
+            {tg && (
+              <a className={`${u.btn} ${u.outline}`} href={tg} rel="noopener">
+                Telegram
+              </a>
+            )}
+          </aside>
+        </div>
+      </div>
+    </section>
+  )
+}

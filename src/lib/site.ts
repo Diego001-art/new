@@ -1,0 +1,53 @@
+import { getPayloadClient } from './payload'
+import type { SiteSetting } from '../payload-types'
+
+export const isDev = process.env.NODE_ENV !== 'production'
+
+/** Значение-заглушка вида «[Телефон]». */
+export const isTodo = (v?: string | null): boolean => !v || /\[[^\]]*\]/.test(v)
+
+export const getSettings = async (): Promise<SiteSetting> => {
+  const payload = await getPayloadClient()
+  return payload.findGlobal({ slug: 'site-settings' })
+}
+
+/** Реальные ссылки; для заглушек в dev подставляется фиктивный адрес (чтобы проверить вёрстку), в prod ссылки нет. */
+const devFallback = <T,>(v: T): T | null => (isDev ? v : null)
+
+export const telHref = (phone?: string | null): string | null =>
+  phone && /^\+7\d{10}$/.test(phone) ? `tel:${phone}` : devFallback('tel:+70000000000')
+
+export const whatsappHref = (v?: string | null): string | null => {
+  if (!v || isTodo(v)) return devFallback('https://wa.me/70000000000')
+  if (/^https?:\/\//.test(v)) return v
+  const d = v.replace(/\D/g, '')
+  return d ? `https://wa.me/${d}` : null
+}
+
+export const telegramHref = (v?: string | null): string | null => {
+  if (!v || isTodo(v)) return devFallback('https://t.me/example')
+  if (/^https?:\/\//.test(v)) return v
+  return `https://t.me/${v.replace(/^@/, '')}`
+}
+
+const DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
+const DAY_SHORT: Record<string, string> = { mon: 'Пн', tue: 'Вт', wed: 'Ср', thu: 'Чт', fri: 'Пт', sat: 'Сб', sun: 'Вс' }
+
+/** «Пн–Пт 10:00–20:00» из массива workHours. */
+export const formatHours = (rows: SiteSetting['workHours']): string[] =>
+  (rows ?? []).map((r) => {
+    const days = DAY_ORDER.filter((d) => r.days?.includes(d))
+    let label = days.map((d) => DAY_SHORT[d]).join(', ')
+    if (days.length > 2) {
+      const idx = days.map((d) => DAY_ORDER.indexOf(d))
+      if (idx.every((n, i) => i === 0 || n === idx[i - 1] + 1)) label = `${DAY_SHORT[days[0]]}–${DAY_SHORT[days[days.length - 1]]}`
+    }
+    return `${label} ${r.open}–${r.close}`
+  })
+
+export const fullAddress = (s: SiteSetting): string =>
+  [s.address?.city, s.address?.street].filter(Boolean).join(', ')
+
+/** Цифры, которые можно показывать: не заглушка, есть источник и дата проверки. */
+export const visibleStats = (s: SiteSetting) =>
+  (s.stats ?? []).filter((x) => !x.isPlaceholder && x.source && x.checkedAt && !isTodo(x.value))
