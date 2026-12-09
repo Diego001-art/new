@@ -291,6 +291,23 @@ async function main() {
   })
   await payload.updateGlobal({ slug: 'navigation', context: ctx, data: { ctaLabel: 'Записаться' } })
 
+  // Только для статического экспорта/превью: публикуем все черновики (SEED_PUBLISH_ALL=1)
+  if (process.env.SEED_PUBLISH_ALL === '1') {
+    for (const collection of ['courses', 'posts', 'teachers'] as const) {
+      const all = await payload.find({ collection, draft: true, limit: 1000, pagination: false, depth: 0 })
+      for (const doc of all.docs) {
+        // через адаптер БД: у заглушек нет цен/длительности и валидация публикации их не пропустит
+        await payload.db.updateOne({
+          collection,
+          id: doc.id,
+          data: { _status: 'published', ...(collection === 'teachers' && { isPublished: true }) } as never,
+          returning: false,
+        })
+      }
+      console.log(`[seed] опубликовано ${collection}: ${all.docs.length}`)
+    }
+  }
+
   console.log('[seed] готово')
   process.exit(0)
 }

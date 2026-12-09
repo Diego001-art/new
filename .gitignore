@@ -11,3 +11,4 @@ node_modules
 /public/media
 next-env.d.ts
 *.tsbuildinfo
+/out-static

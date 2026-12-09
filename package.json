@@ -14,7 +14,9 @@
     "test": "vitest run",
     "leads:cleanup": "tsx --env-file-if-exists=.env src/scripts/leads-cleanup.ts",
     "migrate": "payload migrate",
-    "migrate:create": "payload migrate:create"
+    "migrate:create": "payload migrate:create",
+    "export:static": "node scripts/export-static/index.mjs",
+    "export:check": "node scripts/export-static/check.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.95.0",
