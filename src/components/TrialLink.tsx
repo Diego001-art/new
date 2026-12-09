@@ -4,8 +4,8 @@ import type { ReactNode } from 'react'
 import { COURSE_EVENT } from './ApplyForm'
 
 /** Кнопка «Пробное занятие»: прокручивает к форме и предвыбирает курс без перезагрузки; без JS работает как ссылка. */
-export function TrialLink({ courseKey, className, children }: { courseKey: string; className?: string; children: ReactNode }) {
-  const href = `/?course=${courseKey}#apply`
+export function TrialLink({ courseKey, path = '/', className, children }: { courseKey: string; path?: string; className?: string; children: ReactNode }) {
+  const href = `${path}?course=${courseKey}#apply`
   return (
     <a
       className={className}

@@ -33,6 +33,8 @@ export const Courses: CollectionConfig = {
   fields: [
     { name: 'title', type: 'text', label: 'Название', required: true, minLength: 5, maxLength: 100 },
     slugField('level', { unique: false }),
+    { name: 'h1', type: 'text', label: 'Заголовок H1', admin: { description: 'Пусто — берётся название курса' } },
+    { name: 'shortDescription', type: 'textarea', label: 'Краткое описание (карточка)', maxLength: 200 },
     { name: 'subject', type: 'relationship', relationTo: 'subjects', hasMany: false, required: true, label: 'Предмет' },
     { name: 'level', type: 'select', label: 'Уровень', required: true, options: [...LEVELS] },
     {
@@ -103,7 +105,13 @@ export const Courses: CollectionConfig = {
       validate: (v: number | null | undefined) =>
         v == null || (Number.isInteger(v) && v >= 1 && v <= 30) ? true : 'Целое число 1–30',
     },
-    { name: 'description', type: 'richText', label: 'Описание (SEO-текст)', required: true },
+    { name: 'description', type: 'richText', label: 'Описание (вводный SEO-текст)', required: true },
+    {
+      name: 'audience',
+      type: 'array',
+      label: 'Для кого',
+      fields: [{ name: 'text', type: 'text', label: 'Пункт', required: true }],
+    },
     {
       name: 'programme',
       type: 'array',
@@ -112,6 +120,19 @@ export const Courses: CollectionConfig = {
         { name: 'title', type: 'text', label: 'Заголовок', required: true },
         { name: 'text', type: 'textarea', label: 'Текст' },
       ],
+    },
+    {
+      name: 'formatInfo',
+      type: 'array',
+      label: 'Формат и цена (строки)',
+      admin: { description: 'Пока данные не подтверждены, значения в [] выводятся как заглушки.' },
+      fields: [{ name: 'text', type: 'text', label: 'Строка', required: true }],
+    },
+    {
+      name: 'steps',
+      type: 'array',
+      label: 'Как начать (шаги)',
+      fields: [{ name: 'text', type: 'text', label: 'Шаг', required: true }],
     },
     { name: 'result', type: 'textarea', label: 'Результат' },
     { name: 'teachers', type: 'relationship', relationTo: 'teachers', hasMany: true, label: 'Учителя' },

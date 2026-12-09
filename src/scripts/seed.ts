@@ -1,6 +1,9 @@
 import { randomBytes } from 'crypto'
 import { getPayload } from 'payload'
 import config from '../payload.config'
+import { textToLexical } from '../lib/lexical'
+import { HOME } from '../components/home/content'
+import { COURSE_CONTENT, SUBJECT_CONTENT } from './seed-content'
 
 const ctx = { seed: true, disableRevalidate: true }
 
@@ -25,11 +28,26 @@ async function main() {
     { title: 'Русский язык', slug: 'russkij-yazyk', order: 2 },
   ]
   const subjects: Record<string, number | string> = {}
-  for (const s of subjectDefs) {
-    const f = await payload.find({ collection: 'subjects', where: { slug: { equals: s.slug } }, limit: 1, draft: true })
-    subjects[s.slug] = f.docs[0]
-      ? f.docs[0].id
-      : (await payload.create({ collection: 'subjects', data: { ...s, _status: 'published' }, context: ctx })).id
+  const rows = (a: string[]) => a.map((text) => ({ text }))
+  for (const sd of subjectDefs) {
+    const c = SUBJECT_CONTENT[sd.slug]
+    const data = {
+      ...sd,
+      h1: c.h1,
+      shortDescription: c.intro.split(/(?<=\.)\s/)[0],
+      intro: textToLexical([c.intro]),
+      howItWorks: rows(c.howItWorks),
+      benefits: rows(c.benefits),
+      seo: { title: c.seoTitle, description: c.seoDescription },
+      _status: 'published',
+    } as never
+    const f = await payload.find({ collection: 'subjects', where: { slug: { equals: sd.slug } }, limit: 1, draft: true })
+    if (f.docs[0]) {
+      subjects[sd.slug] = f.docs[0].id
+      await payload.update({ collection: 'subjects', id: f.docs[0].id, data, context: ctx })
+    } else {
+      subjects[sd.slug] = (await payload.create({ collection: 'subjects', data, context: ctx })).id
+    }
   }
 
   // Учителя-заглушки (черновики, isPublished=false: фото/биография/стаж неизвестны)
@@ -69,6 +87,7 @@ async function main() {
     ['russkij-yazyk', 'Русский язык', rus, teacherIds.slice(2)],
   ]
   let order = 0
+  const courseIds: Record<string, number | string> = {}
   for (const [subjSlug, subjTitle, levels, tIds] of groups) {
     for (const l of levels) {
       order++
@@ -78,8 +97,17 @@ async function main() {
         limit: 1,
         draft: true,
       })
-      if (f.docs[0]) continue
-      await payload.create({
+      // Опубликованный курс (уже правился редактором) не трогаем; черновик-заглушку пересоздаём с актуальными текстами
+      if (f.docs[0]) {
+        if (f.docs[0]._status === 'published') {
+          courseIds[`${subjSlug}/${l.level}`] = f.docs[0].id
+          continue
+        }
+        await payload.delete({ collection: 'courses', id: f.docs[0].id, context: ctx })
+      }
+      const key = `${subjSlug}/${l.level}`
+      const c = COURSE_CONTENT[key]
+      const created = await payload.create({
         collection: 'courses',
         draft: true,
         data: {
@@ -91,11 +119,42 @@ async function main() {
           teachers: tIds,
           isPlaceholder: true,
           order,
+          h1: c.h1,
+          shortDescription: HOME.courseDesc[key],
+          description: textToLexical([c.intro]),
+          audience: rows(c.audience),
+          programme: c.programme.map((title) => ({ title })),
+          formatInfo: rows(c.formatInfo),
+          steps: rows(c.steps),
+          seo: { title: c.seoTitle, description: c.seoDescription },
           _status: 'draft',
         } as never,
         context: ctx,
       })
+      courseIds[key] = created.id
     }
+  }
+
+  // FAQ предметов и курсов: привязка через scope + subjects/courses. Seed-вопросы пересоздаются целиком (идемпотентно).
+  const seedFaq = [
+    ...Object.entries(SUBJECT_CONTENT).flatMap(([slug, c]) =>
+      c.faq.map((q, i) => ({ q, order: i + 1, scope: 'subject' as const, link: { subjects: [subjects[slug]] } })),
+    ),
+    ...Object.entries(COURSE_CONTENT).flatMap(([key, c]) =>
+      c.faq.map((q, i) => ({ q, order: i + 1, scope: 'course' as const, link: { courses: [courseIds[key]] } })),
+    ),
+  ]
+  await payload.delete({
+    collection: 'faq',
+    where: { and: [{ scope: { in: ['subject', 'course'] } }, { question: { in: seedFaq.map((x) => x.q.question) } }] },
+    context: ctx,
+  })
+  for (const x of seedFaq) {
+    await payload.create({
+      collection: 'faq',
+      data: { question: x.q.question, answer: textToLexical([x.q.answer]), scope: x.scope, ...x.link, showOnFaqPage: false, order: x.order } as never,
+      context: ctx,
+    })
   }
 
   // SiteSettings: только заглушки

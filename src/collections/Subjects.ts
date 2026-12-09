@@ -20,8 +20,21 @@ export const Subjects: CollectionConfig = {
   fields: [
     { name: 'title', type: 'text', label: 'Название', required: true, minLength: 2, maxLength: 80 },
     slugField('title'),
+    { name: 'h1', type: 'text', label: 'Заголовок H1', admin: { description: 'Пусто — «{Предмет} в Краснодаре»' } },
     { name: 'shortDescription', type: 'textarea', label: 'Краткое описание', maxLength: 200 },
     { name: 'intro', type: 'richText', label: 'Вводный текст' },
+    {
+      name: 'howItWorks',
+      type: 'array',
+      label: 'Как проходят занятия (шаги)',
+      fields: [{ name: 'text', type: 'text', label: 'Шаг', required: true }],
+    },
+    {
+      name: 'benefits',
+      type: 'array',
+      label: 'Что вы получите',
+      fields: [{ name: 'text', type: 'text', label: 'Пункт', required: true }],
+    },
     {
       name: 'icon',
       type: 'select',

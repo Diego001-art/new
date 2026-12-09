@@ -108,6 +108,34 @@ const levelBadge = (c: Course) =>
 
 const PRICE_UNIT: Record<string, string> = { 'per-lesson': 'за занятие', 'per-month': 'в месяц', 'per-course': 'за курс' }
 
+export function CourseCard({ course: c, trialPath }: { course: Course; trialPath?: string }) {
+  const subj = subjectOf(c)
+  const href = subj ? `/predmety/${subj.slug}/${c.slug}` : '/predmety'
+  const desc = c.shortDescription || lexicalToText(c.description) || (subj ? HOME.courseDesc[`${subj.slug}/${c.slug}`] : '') || ''
+  const priceKnown = !c.isPlaceholder && c.price
+  return (
+    <article className={s.card}>
+      <Link href={href} tabIndex={-1} aria-hidden="true">
+        <Photo media={c.image} label="Фото кабинета" ratio="16/10" sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 100vw" radius="0" />
+      </Link>
+      <div className={s.cardBody}>
+        <span className={s.level}>{levelBadge(c)}</span>
+        <h3>
+          <Link href={href}>{c.title}</Link>
+        </h3>
+        {desc && <p className={s.desc}>{desc.length > 160 ? desc.slice(0, 157) + '…' : desc}</p>}
+        <p className={s.price}>
+          от {priceKnown ? c.price!.toLocaleString('ru-RU') : <span className="todo">[Цена]</span>} ₽{' '}
+          <small>{PRICE_UNIT[c.priceUnit ?? 'per-lesson']}</small>
+        </p>
+        <TrialLink courseKey={subj ? `${subj.slug}/${c.slug}` : c.slug} path={trialPath} className={`${u.btn} ${u.outline}`}>
+          Пробное занятие
+        </TrialLink>
+      </div>
+    </article>
+  )
+}
+
 export function Courses({ courses }: { courses: Course[] }) {
   if (courses.length === 0) return null
   return (
@@ -119,33 +147,9 @@ export function Courses({ courses }: { courses: Course[] }) {
           <p>Выберите класс или экзамен. На каждый курс можно записаться на пробное занятие.</p>
         </div>
         <div className={s.cards}>
-          {courses.map((c) => {
-            const subj = subjectOf(c)
-            const href = subj ? `/predmety/${subj.slug}/${c.slug}` : '/predmety'
-            const desc = lexicalToText(c.description) || (subj ? HOME.courseDesc[`${subj.slug}/${c.slug}`] : '') || ''
-            const priceKnown = !c.isPlaceholder && c.price
-            return (
-              <article className={s.card} key={c.id}>
-                <Link href={href} tabIndex={-1} aria-hidden="true">
-                  <Photo media={c.image} label="Фото кабинета" ratio="16/10" sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 100vw" radius="0" />
-                </Link>
-                <div className={s.cardBody}>
-                  <span className={s.level}>{levelBadge(c)}</span>
-                  <h3>
-                    <Link href={href}>{c.title}</Link>
-                  </h3>
-                  {desc && <p className={s.desc}>{desc.length > 160 ? desc.slice(0, 157) + '…' : desc}</p>}
-                  <p className={s.price}>
-                    от {priceKnown ? c.price!.toLocaleString('ru-RU') : <span className="todo">[Цена]</span>} ₽{' '}
-                    <small>{PRICE_UNIT[c.priceUnit ?? 'per-lesson']}</small>
-                  </p>
-                  <TrialLink courseKey={subj ? `${subj.slug}/${c.slug}` : c.slug} className={`${u.btn} ${u.primary}`}>
-                    Пробное занятие
-                  </TrialLink>
-                </div>
-              </article>
-            )
-          })}
+          {courses.map((c) => (
+            <CourseCard key={c.id} course={c} />
+          ))}
         </div>
         <div className={u.center}>
           <Link className={`${u.btn} ${u.secondary}`} href="/predmety">
@@ -176,6 +180,34 @@ export function Stats({ settings }: { settings: SiteSetting }) {
   )
 }
 
+export function TeacherCard({ teacher: t }: { teacher: Teacher }) {
+  const subjects = (t.subjects ?? []).map((x) => (typeof x === 'object' ? x.title : '')).filter(Boolean).join(', ')
+  const role = [t.position, subjects].filter(Boolean).join(' · ')
+  return (
+    <article className={s.teacher}>
+      <Photo media={t.photo} label="Фото учителя" ratio="1/1" sizes="(min-width:768px) 30vw, 100vw" radius="0" />
+      <div className={s.teacherBody}>
+        <h3>
+          <Link href={`/uchitelya/${t.slug}`}>
+            <Todo text={t.fullName} />
+          </Link>
+        </h3>
+        {role && <p className={s.role}>{role}</p>}
+        <p className={s.exp}>
+          <Award size={20} {...ico} />
+          {t.experienceYears == null ? (
+            <>
+              Стаж <span className="todo">[N]</span>
+            </>
+          ) : (
+            `Стаж ${t.experienceYears} ${yearsWord(t.experienceYears)}`
+          )}
+        </p>
+      </div>
+    </article>
+  )
+}
+
 export function Teachers({ teachers }: { teachers: Teacher[] }) {
   if (teachers.length === 0) return null
   return (
@@ -186,33 +218,9 @@ export function Teachers({ teachers }: { teachers: Teacher[] }) {
           <h2 id="teachers-h">Кто будет заниматься с вашим ребёнком</h2>
         </div>
         <div className={s.teachers}>
-          {teachers.map((t) => {
-            const subjects = (t.subjects ?? []).map((x) => (typeof x === 'object' ? x.title : '')).filter(Boolean).join(', ')
-            const role = [t.position, subjects].filter(Boolean).join(' · ')
-            return (
-              <article className={s.teacher} key={t.id}>
-                <Photo media={t.photo} label="Фото учителя" ratio="1/1" sizes="(min-width:768px) 30vw, 100vw" radius="0" />
-                <div className={s.teacherBody}>
-                  <h3>
-                    <Link href={`/uchitelya/${t.slug}`}>
-                      <Todo text={t.fullName} />
-                    </Link>
-                  </h3>
-                  {role && <p className={s.role}>{role}</p>}
-                  <p className={s.exp}>
-                    <Award size={20} {...ico} />
-                    {t.experienceYears == null ? (
-                      <>
-                        Стаж <span className="todo">[N]</span>
-                      </>
-                    ) : (
-                      `Стаж ${t.experienceYears} ${yearsWord(t.experienceYears)}`
-                    )}
-                  </p>
-                </div>
-              </article>
-            )
-          })}
+          {teachers.map((t) => (
+            <TeacherCard key={t.id} teacher={t} />
+          ))}
         </div>
         <div className={u.center}>
           <Link className={`${u.btn} ${u.outline}`} href="/uchitelya">
@@ -232,6 +240,24 @@ function yearsWord(n: number): string {
   return 'лет'
 }
 
+export function ReviewCard({ review: r }: { review: Review }) {
+  const course = r.course && typeof r.course === 'object' ? r.course.title : ''
+  const role = r.authorRole === 'parent' ? 'Родитель' : 'Ученик'
+  return (
+    <figure className={s.review}>
+      <blockquote>
+        <Todo text={r.text} />
+      </blockquote>
+      <figcaption>
+        <strong>
+          <Todo text={r.authorName} />
+        </strong>
+        {[role, course].filter(Boolean).join(', ')}
+      </figcaption>
+    </figure>
+  )
+}
+
 export function Reviews({ reviews }: { reviews: Review[] }) {
   if (reviews.length === 0) return null
   return (
@@ -242,32 +268,18 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
           <h2 id="reviews-h">Что говорят родители и ученики</h2>
         </div>
         <div className={s.reviews}>
-          {reviews.map((r) => {
-            const course = r.course && typeof r.course === 'object' ? r.course.title : ''
-            const role = r.authorRole === 'parent' ? 'Родитель' : 'Ученик'
-            return (
-              <figure className={s.review} key={r.id}>
-                <blockquote>
-                  <Todo text={r.text} />
-                </blockquote>
-                <figcaption>
-                  <strong>
-                    <Todo text={r.authorName} />
-                  </strong>
-                  {[role, course].filter(Boolean).join(', ')}
-                </figcaption>
-              </figure>
-            )
-          })}
+          {reviews.map((r) => (
+            <ReviewCard key={r.id} review={r} />
+          ))}
         </div>
       </div>
     </section>
   )
 }
 
-export function Apply({ settings, courses }: { settings: SiteSetting; courses: Course[] }) {
+export function Apply({ settings, courses, preselect, alt }: { settings: SiteSetting; courses: Course[]; preselect?: string; alt?: boolean }) {
   return (
-    <section className={u.section} id="apply" aria-labelledby="apply-h">
+    <section className={`${u.section} ${alt ? u.sectionAlt : ''}`} id="apply" aria-labelledby="apply-h">
       <div className={`${u.container} ${s.applyGrid}`}>
         <div>
           <p className={u.eyebrow}>Запись</p>
@@ -289,6 +301,7 @@ export function Apply({ settings, courses }: { settings: SiteSetting; courses: C
           </ul>
         </div>
         <ApplyForm
+          preselect={preselect}
           courses={courses.map((c) => {
             const subj = subjectOf(c)
             return { key: subj ? `${subj.slug}/${c.slug}` : c.slug, title: c.title }
@@ -298,6 +311,30 @@ export function Apply({ settings, courses }: { settings: SiteSetting; courses: C
         />
       </div>
     </section>
+  )
+}
+
+export function FaqList({ faq, openFirst = true }: { faq: Faq[]; openFirst?: boolean }) {
+  return (
+    <div className={s.faq}>
+      {faq.map((f, i) => (
+        <details key={f.id} open={openFirst && i === 0}>
+          <summary>
+            <Todo text={f.question} />
+            <ChevronDown size={24} {...ico} />
+          </summary>
+          <div className={s.answer}>
+            {lexicalToText(f.answer)
+              .split(/\n+/)
+              .map((t, i) => (
+                <p key={i}>
+                  <Todo text={t} />
+                </p>
+              ))}
+          </div>
+        </details>
+      ))}
+    </div>
   )
 }
 

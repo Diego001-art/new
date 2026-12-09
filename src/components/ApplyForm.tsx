@@ -29,12 +29,14 @@ type Props = {
   courses: { key: string; title: string }[]
   whatsappHref: string | null
   telegramHref: string | null
+  /** Ключ курса (predmet/uroven), выбранный при первой отрисовке */
+  preselect?: string
 }
 
-export function ApplyForm({ courses, whatsappHref, telegramHref }: Props) {
+export function ApplyForm({ courses, whatsappHref, telegramHref, preselect }: Props) {
   const id = useId()
   const [phone, setPhone] = useState('')
-  const [course, setCourse] = useState('')
+  const [course, setCourse] = useState(() => courses.find((c) => c.key === preselect)?.title ?? '')
   const [errors, setErrors] = useState<Errors>({})
   const [done, setDone] = useState(false)
   const [serverError, setServerError] = useState('')

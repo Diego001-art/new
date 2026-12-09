@@ -154,6 +154,10 @@ export interface Subject {
    * Латиница, нижний регистр. После публикации не менять без редиректа.
    */
   slug: string;
+  /**
+   * Пусто — «{Предмет} в Краснодаре»
+   */
+  h1?: string | null;
   shortDescription?: string | null;
   intro?: {
     root: {
@@ -170,6 +174,18 @@ export interface Subject {
     };
     [k: string]: unknown;
   } | null;
+  howItWorks?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  benefits?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   icon?: ('calculator' | 'languages' | 'book-open' | 'flask-conical' | 'atom' | 'globe' | 'landmark' | 'laptop') | null;
   image?: (number | null) | Media;
   order?: number | null;
@@ -262,6 +278,11 @@ export interface Course {
    * Латиница, нижний регистр. После публикации не менять без редиректа.
    */
   slug: string;
+  /**
+   * Пусто — берётся название курса
+   */
+  h1?: string | null;
+  shortDescription?: string | null;
   subject: number | Subject;
   level: '1-4-klass' | '5-9-klass' | '10-11-klass' | 'oge' | 'ege' | 'ege-profil' | 'ege-baza';
   levelKind: 'class' | 'exam';
@@ -300,10 +321,31 @@ export interface Course {
     };
     [k: string]: unknown;
   };
+  audience?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   programme?:
     | {
         title: string;
         text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Пока данные не подтверждены, значения в [] выводятся как заглушки.
+   */
+  formatInfo?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  steps?:
+    | {
+        text: string;
         id?: string | null;
       }[]
     | null;
@@ -356,7 +398,10 @@ export interface Teacher {
    * Латиница, нижний регистр. После публикации не менять без редиректа.
    */
   slug: string;
-  photo: number | Media;
+  /**
+   * Необязательно до фотосессии: на сайте показывается заглушка.
+   */
+  photo?: (number | null) | Media;
   position?: string | null;
   subjects: (number | Subject)[];
   experienceYears: number;
@@ -778,8 +823,21 @@ export interface PayloadMigration {
 export interface SubjectsSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  h1?: T;
   shortDescription?: T;
   intro?: T;
+  howItWorks?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  benefits?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   icon?: T;
   image?: T;
   order?: T;
@@ -803,6 +861,8 @@ export interface SubjectsSelect<T extends boolean = true> {
 export interface CoursesSelect<T extends boolean = true> {
   title?: T;
   slug?: T;
+  h1?: T;
+  shortDescription?: T;
   subject?: T;
   level?: T;
   levelKind?: T;
@@ -826,10 +886,28 @@ export interface CoursesSelect<T extends boolean = true> {
       };
   groupSizeMax?: T;
   description?: T;
+  audience?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   programme?:
     | T
     | {
         title?: T;
+        text?: T;
+        id?: T;
+      };
+  formatInfo?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  steps?:
+    | T
+    | {
         text?: T;
         id?: T;
       };
