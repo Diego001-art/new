@@ -63,3 +63,5 @@
   .heroGrid{grid-template-columns:minmax(0,1fr) 380px;column-gap:var(--space-7);align-items:start}
   .facts2{position:sticky;top:calc(var(--header-h) + 24px);margin-top:var(--space-7)}
 }
+.factLinks{display:flex;justify-content:center;gap:24px;margin:0}
+.factLinks a{color:var(--color-link);font-weight:600;min-height:var(--tap);display:flex;align-items:center}

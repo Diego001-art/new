@@ -19,6 +19,7 @@ import { FAQ } from './collections/FAQ'
 import { Leads } from './collections/Leads'
 import { SiteSettings } from './globals/SiteSettings'
 import { Navigation } from './globals/Navigation'
+import { PricingPage } from './globals/PricingPage'
 import { SeoDefaults } from './globals/SeoDefaults'
 import { isAdmin } from './access'
 
@@ -36,7 +37,7 @@ export default buildConfig({
   },
   routes: { admin: '/admin', api: '/api' },
   collections: [Subjects, Courses, Teachers, Schedule, Reviews, Posts, FAQ, Leads, Media, Users],
-  globals: [SiteSettings, Navigation, SeoDefaults],
+  globals: [SiteSettings, Navigation, SeoDefaults, PricingPage],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: { outputFile: path.resolve(dirname, 'payload-types.ts') },

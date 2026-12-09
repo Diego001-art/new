@@ -1,3 +1,4 @@
+import Link from 'next/link'
 import type { ReactNode } from 'react'
 import type { Course, SiteSetting } from '../../payload-types'
 import { priceUnitLabel } from '../../lib/constants'
@@ -66,6 +67,10 @@ export function CourseFacts({
       <TrialLink courseKey={courseKey} path={path} className={`${u.btn} ${u.primary} ${u.block}`}>
         Записаться на пробное
       </TrialLink>
+      <p className={c.factLinks}>
+        <Link href={`/ceny#predmet-${courseKey.split('/')[0]}`}>Все цены</Link>
+        <Link href={`/raspisanie?course=${courseKey}`}>Расписание</Link>
+      </p>
       {wa && (
         <a className={c.factWa} href={wa} target="_blank" rel="noopener noreferrer">
           Написать в WhatsApp

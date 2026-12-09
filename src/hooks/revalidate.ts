@@ -60,6 +60,16 @@ export const revalidateAfterDelete =
     return doc
   }
 
+/** Глобал PricingPage влияет только на /ceny. */
+export const revalidatePricing: GlobalAfterChangeHook = ({ doc, req: { context } }) => {
+  if (context?.disableRevalidate) return doc
+  try {
+    revalidatePath('/ceny')
+    revalidateTag('pricing-page', 'max')
+  } catch {}
+  return doc
+}
+
 /** Глобалы: SiteSettings влияет на всё сайт целиком. */
 export const revalidateGlobal =
   (slug: string): GlobalAfterChangeHook =>

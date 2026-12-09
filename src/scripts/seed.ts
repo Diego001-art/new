@@ -92,6 +92,7 @@ async function main() {
   ]
   let order = 0
   const courseIds: Record<string, number | string> = {}
+  const courseTeachers: Record<string, (number | string)[]> = {}
   for (const [subjSlug, subjTitle, levels, tIds] of groups) {
     for (const l of levels) {
       order++
@@ -105,11 +106,13 @@ async function main() {
       if (f.docs[0]) {
         if (f.docs[0]._status === 'published') {
           courseIds[`${subjSlug}/${l.level}`] = f.docs[0].id
+          courseTeachers[`${subjSlug}/${l.level}`] = tIds
           continue
         }
         await payload.delete({ collection: 'courses', id: f.docs[0].id, context: ctx })
       }
       const key = `${subjSlug}/${l.level}`
+      courseTeachers[key] = tIds
       const c = COURSE_CONTENT[key]
       const created = await payload.create({
         collection: 'courses',
@@ -138,6 +141,39 @@ async function main() {
       })
       courseIds[key] = created.id
     }
+  }
+
+  // Расписание-заглушки: время/день/места неизвестны, isPlaceholder=true (в prod не показываются, в dev время выводится как [время])
+  await payload.delete({ collection: 'schedule', where: { isPlaceholder: { equals: true } }, context: ctx })
+  const slotDefs: [string, number, string, 'office' | 'online'][] = [
+    ['matematika/5-9-klass', 0, 'mon', 'office'],
+    ['matematika/oge', 0, 'wed', 'office'],
+    ['matematika/ege-profil', 0, 'fri', 'online'],
+    ['matematika/5-9-klass', 1, 'tue', 'online'],
+    ['matematika/oge', 1, 'sat', 'office'],
+    ['russkij-yazyk/5-9-klass', 0, 'tue', 'office'],
+    ['russkij-yazyk/oge', 0, 'thu', 'office'],
+    ['russkij-yazyk/ege', 0, 'sat', 'online'],
+  ]
+  for (const [key, ti, day, place] of slotDefs) {
+    const teacher = courseTeachers[key]?.[ti]
+    if (!teacher) continue
+    await payload.create({
+      collection: 'schedule',
+      data: {
+        course: courseIds[key],
+        teacher,
+        dayOfWeek: day,
+        timeStart: '10:00',
+        timeEnd: '11:00',
+        place,
+        ...(place === 'office' && { room: '[Кабинет]' }),
+        seatsFree: 0,
+        isActive: true,
+        isPlaceholder: true,
+      } as never,
+      context: ctx,
+    })
   }
 
   // FAQ предметов и курсов: привязка через scope + subjects/courses. Seed-вопросы пересоздаются целиком (идемпотентно).
@@ -181,6 +217,15 @@ async function main() {
     slug: 'seo-defaults',
     context: ctx,
     data: { titleTemplate: '%s | [Название школы]', siteName: '[Название школы]', locale: 'ru_RU' },
+  })
+  await payload.updateGlobal({
+    slug: 'pricing-page',
+    context: ctx,
+    data: {
+      included: [{ text: '[Что входит в стоимость]' }, { text: '[Материалы и пособия: входят или нет]' }],
+      howToPay: [{ text: '[Условие оплаты]' }, { text: '[Способы оплаты]' }],
+      discounts: [],
+    } as never,
   })
   await payload.updateGlobal({ slug: 'navigation', context: ctx, data: { ctaLabel: 'Записаться' } })
 

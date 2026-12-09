@@ -1,6 +1,7 @@
 import type { CollectionConfig, Validate } from 'payload'
 import { isAdminOrEditor } from '../access'
 import { DAYS, TIME_RE } from '../lib/constants'
+import { isPlaceholderField } from '../fields/placeholder'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 
 const toMin = (t: string) => Number(t.slice(0, 2)) * 60 + Number(t.slice(3))
@@ -126,5 +127,6 @@ export const Schedule: CollectionConfig = {
     { name: 'groupLabel', type: 'text', label: 'Группа' },
     { name: 'startDate', type: 'date', label: 'Дата старта' },
     { name: 'isActive', type: 'checkbox', label: 'Активно', defaultValue: true },
+    isPlaceholderField,
   ],
 }

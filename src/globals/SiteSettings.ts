@@ -111,6 +111,22 @@ export const SiteSettings: GlobalConfig = {
         { name: 'isPlaceholder', type: 'checkbox', label: 'Заглушка', defaultValue: true },
       ],
     },
+    {
+      name: 'educationLicense',
+      type: 'group',
+      label: 'Лицензия на образовательную деятельность',
+      admin: { description: 'Необязательно. Пока номер не указан, блок про налоговый вычет на странице «Цены» не выводится.' },
+      fields: [
+        { name: 'number', type: 'text', label: 'Номер лицензии' },
+        { name: 'date', type: 'date', label: 'Дата выдачи', admin: { date: { pickerAppearance: 'dayOnly' } } },
+        {
+          name: 'registryUrl',
+          type: 'text',
+          label: 'Ссылка на запись в реестре лицензий',
+          validate: (v: string | null | undefined) => (!v || /^https?:\/\/\S+$/.test(v) ? true : 'Нужен URL'),
+        },
+      ],
+    },
     { name: 'ymCounterId', type: 'text', label: 'ID счётчика Яндекс.Метрики' },
   ],
 }

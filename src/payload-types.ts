@@ -109,11 +109,13 @@ export interface Config {
     'site-settings': SiteSetting;
     navigation: Navigation;
     'seo-defaults': SeoDefault;
+    'pricing-page': PricingPage;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
     navigation: NavigationSelect<false> | NavigationSelect<true>;
     'seo-defaults': SeoDefaultsSelect<false> | SeoDefaultsSelect<true>;
+    'pricing-page': PricingPageSelect<false> | PricingPageSelect<true>;
   };
   locale: null;
   widgets: {
@@ -526,6 +528,10 @@ export interface Schedule {
   groupLabel?: string | null;
   startDate?: string | null;
   isActive?: boolean | null;
+  /**
+   * Если включено, на сайте выводятся плейсхолдеры в []
+   */
+  isPlaceholder?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1015,6 +1021,7 @@ export interface ScheduleSelect<T extends boolean = true> {
   groupLabel?: T;
   startDate?: T;
   isActive?: T;
+  isPlaceholder?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1326,6 +1333,14 @@ export interface SiteSetting {
     isPlaceholder?: boolean | null;
     id?: string | null;
   }[];
+  /**
+   * Необязательно. Пока номер не указан, блок про налоговый вычет на странице «Цены» не выводится.
+   */
+  educationLicense?: {
+    number?: string | null;
+    date?: string | null;
+    registryUrl?: string | null;
+  };
   ymCounterId?: string | null;
   updatedAt?: string | null;
   createdAt?: string | null;
@@ -1449,6 +1464,42 @@ export interface SeoDefault {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-page".
+ */
+export interface PricingPage {
+  id: number;
+  /**
+   * Пункты со скобками [] на сайте не выводятся, пока не заменены реальным текстом.
+   */
+  included?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Способы и порядок оплаты. Пункты со скобками [] на сайте не выводятся.
+   */
+  howToPay?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Блок «Скидки» показывается только если есть хотя бы один заполненный пункт.
+   */
+  discounts?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "site-settings_select".
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
@@ -1504,6 +1555,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         checkedAt?: T;
         isPlaceholder?: T;
         id?: T;
+      };
+  educationLicense?:
+    | T
+    | {
+        number?: T;
+        date?: T;
+        registryUrl?: T;
       };
   ymCounterId?: T;
   updatedAt?: T;
@@ -1577,6 +1635,33 @@ export interface SeoDefaultsSelect<T extends boolean = true> {
         teacherDescription?: T;
       };
   robotsExtra?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pricing-page_select".
+ */
+export interface PricingPageSelect<T extends boolean = true> {
+  included?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  howToPay?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  discounts?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
   updatedAt?: T;
   createdAt?: T;
   globalType?: T;

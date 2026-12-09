@@ -6,7 +6,7 @@ import { FileText } from 'lucide-react'
 import { getAllCourses } from '../../../../lib/catalog'
 import { subjectOf } from '../../../../lib/home-data'
 import { lexicalToText } from '../../../../lib/lexical'
-import { breadcrumbJsonLd, buildMetadata, personJsonLd } from '../../../../lib/seo'
+import { buildMetadata, personJsonLd } from '../../../../lib/seo'
 import { getSettings, isTodo } from '../../../../lib/site'
 import { getAllTeachers, getCoursesOfTeacher, getPostsOfTeacher, getReviewsOfTeacher, getTeacher, yearsWord } from '../../../../lib/teachers'
 import type { Media } from '../../../../payload-types'
@@ -72,7 +72,7 @@ export default async function TeacherPage({ params }: { params: Promise<Params> 
   const crumbs = [
     { name: 'Главная', href: '/' },
     { name: 'Учителя', href: '/uchitelya' },
-    { name: isTodo(teacher.fullName) ? 'Учитель' : teacher.fullName, href: path },
+    { name: teacher.fullName, href: path },
   ]
   const bio = paragraphs(teacher.bio)
   const diplomas = teacher.diplomas ?? []
@@ -98,7 +98,6 @@ export default async function TeacherPage({ params }: { params: Promise<Params> 
   return (
     <div className={c.tightPage}>
       <JsonLd data={personJsonLd(teacher, path)} />
-      <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <section className={c.hero} aria-labelledby="h1">
         <div className={u.container}>
           <Breadcrumbs items={crumbs} />

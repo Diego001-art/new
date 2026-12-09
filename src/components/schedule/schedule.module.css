@@ -1,0 +1,33 @@
+.filters{display:grid;gap:12px;margin-bottom:var(--space-4);align-items:end}
+.field{display:grid;gap:6px;font-size:var(--fs-small);font-weight:600;color:var(--color-navy)}
+.field select{min-height:var(--tap);border:1.5px solid var(--color-border-strong);border-radius:var(--radius-sm,8px);background:var(--color-surface);padding:0 12px;font:inherit;font-weight:500;color:var(--color-text)}
+.reset{min-height:var(--tap);background:none;border:0;color:var(--color-link);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;justify-self:start}
+.week{display:grid;gap:var(--space-3)}
+.day{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-3);display:grid;gap:12px;align-content:start}
+.day h3{font-size:var(--fs-h3,1.25rem);color:var(--color-navy)}
+.short{display:none}
+.dayEmpty{display:none}
+.none{color:var(--color-text-muted);font-size:var(--fs-small)}
+.slot{border:1px solid var(--color-border);border-radius:var(--radius-md);padding:14px;display:grid;gap:6px;background:var(--color-bg)}
+.slot h4{font-size:1rem;line-height:1.3}
+.slot h4 a{color:var(--color-navy);text-decoration:none}
+.slot h4 a:hover{text-decoration:underline}
+.time{display:flex;align-items:center;gap:6px;font-weight:700;color:var(--color-navy)}
+.meta{display:flex;align-items:flex-start;gap:6px;font-size:var(--fs-small);color:var(--color-text-muted)}
+.meta svg,.time svg{flex:none;margin-top:2px}
+.meta a{color:var(--color-link)}
+.slot>a{margin-top:6px;justify-self:start}
+.empty{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:var(--space-4);display:grid;gap:8px;max-width:640px}
+.empty a{color:var(--color-link);font-weight:600}
+@media (min-width:768px){
+  .filters{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
+  .week{grid-template-columns:1fr 1fr}
+}
+@media (min-width:1024px){
+  .week{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+  .week:has(> :nth-child(7)){grid-template-columns:repeat(7,minmax(0,1fr))}
+  .day{padding:12px}
+  .dayEmpty{display:grid}
+  .long{display:none}
+  .short{display:inline}
+}
