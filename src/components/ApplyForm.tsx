@@ -1,11 +1,13 @@
 'use client'
 
 import Link from 'next/link'
-import { useId, useState, useTransition } from 'react'
+import { useEffect, useId, useState, useTransition } from 'react'
 import { MessageCircle, Send } from 'lucide-react'
 import { submitLead } from '../app/(site)/actions'
 import s from './apply.module.css'
 import u from './ui.module.css'
+
+export const COURSE_EVENT = 'apply:course'
 
 type Errors = Partial<Record<'name' | 'phone' | 'consent', string>>
 
@@ -24,7 +26,7 @@ export function maskPhone(raw: string): { text: string; digits: string } {
 }
 
 type Props = {
-  courses: string[]
+  courses: { key: string; title: string }[]
   whatsappHref: string | null
   telegramHref: string | null
 }
@@ -32,10 +34,23 @@ type Props = {
 export function ApplyForm({ courses, whatsappHref, telegramHref }: Props) {
   const id = useId()
   const [phone, setPhone] = useState('')
+  const [course, setCourse] = useState('')
   const [errors, setErrors] = useState<Errors>({})
   const [done, setDone] = useState(false)
   const [serverError, setServerError] = useState('')
   const [pending, startTransition] = useTransition()
+
+  // Предвыбор курса: ?course=predmet/uroven при загрузке и событие от кнопок «Пробное занятие» без перезагрузки
+  useEffect(() => {
+    const pick = (key: string | null) => {
+      const found = courses.find((c) => c.key === key)
+      if (found) setCourse(found.title)
+    }
+    pick(new URLSearchParams(window.location.search).get('course'))
+    const onPick = (e: Event) => pick((e as CustomEvent<string>).detail)
+    window.addEventListener(COURSE_EVENT, onPick)
+    return () => window.removeEventListener(COURSE_EVENT, onPick)
+  }, [courses])
 
   const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
@@ -120,11 +135,11 @@ export function ApplyForm({ courses, whatsappHref, telegramHref }: Props) {
       </div>
       <div className={s.field}>
         <label htmlFor={f('course')}>Курс</label>
-        <select id={f('course')} name="course" defaultValue="">
+        <select id={f('course')} name="course" value={course} onChange={(e) => setCourse(e.target.value)}>
           <option value="">Пока не знаю, нужна консультация</option>
           {courses.map((c) => (
-            <option key={c} value={c}>
-              {c}
+            <option key={c.key} value={c.title}>
+              {c.title}
             </option>
           ))}
         </select>

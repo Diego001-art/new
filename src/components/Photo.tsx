@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import type { Media } from '../payload-types'
+import { PhotoPlaceholder } from './PhotoPlaceholder'
 import s from './ui.module.css'
 
 type Props = {
@@ -18,17 +19,12 @@ type Props = {
 export function Photo({ media, label, ratio, sizes, priority, radius = 'var(--radius-md)', top }: Props) {
   const m = media && typeof media === 'object' ? media : null
   const src = m?.sizes?.card?.url ?? m?.url
-  const style = { aspectRatio: ratio, borderRadius: radius, alignItems: top ? 'flex-start' : undefined }
   if (m && src) {
     return (
-      <div className={s.ph} style={style}>
+      <div className={s.ph} style={{ aspectRatio: ratio, borderRadius: radius }}>
         <Image src={src} alt={m.alt} fill sizes={sizes} priority={priority} />
       </div>
     )
   }
-  return (
-    <div className={s.ph} style={style} role="img" aria-label={`Место для фотографии: ${label}`}>
-      {label}
-    </div>
-  )
+  return <PhotoPlaceholder label={label} ratio={ratio} radius={radius} top={top} />
 }

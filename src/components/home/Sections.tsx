@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone } from 'lucide-react'
+import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone, Send } from 'lucide-react'
 import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Course, Faq, Review, SiteSetting, Teacher } from '../../payload-types'
 import { lexicalToText } from '../../lib/lexical'
@@ -7,6 +7,7 @@ import { isTodo, telHref, visibleStats, telegramHref, whatsappHref } from '../..
 import { subjectOf } from '../../lib/home-data'
 import { Todo } from '../Todo'
 import { Photo } from '../Photo'
+import { TrialLink } from '../TrialLink'
 import { ApplyForm } from '../ApplyForm'
 import { HOME } from './content'
 import s from './home.module.css'
@@ -125,7 +126,9 @@ export function Courses({ courses }: { courses: Course[] }) {
             const priceKnown = !c.isPlaceholder && c.price
             return (
               <article className={s.card} key={c.id}>
-                <Photo media={c.image} label="Фото кабинета" ratio="16/10" sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 100vw" radius="0" />
+                <Link href={href} tabIndex={-1} aria-hidden="true">
+                  <Photo media={c.image} label="Фото кабинета" ratio="16/10" sizes="(min-width:1024px) 30vw, (min-width:768px) 45vw, 100vw" radius="0" />
+                </Link>
                 <div className={s.cardBody}>
                   <span className={s.level}>{levelBadge(c)}</span>
                   <h3>
@@ -136,9 +139,9 @@ export function Courses({ courses }: { courses: Course[] }) {
                     от {priceKnown ? c.price!.toLocaleString('ru-RU') : <span className="todo">[Цена]</span>} ₽{' '}
                     <small>{PRICE_UNIT[c.priceUnit ?? 'per-lesson']}</small>
                   </p>
-                  <Link className={`${u.btn} ${u.outline}`} href={href}>
-                    Подробнее
-                  </Link>
+                  <TrialLink courseKey={subj ? `${subj.slug}/${c.slug}` : c.slug} className={`${u.btn} ${u.primary}`}>
+                    Пробное занятие
+                  </TrialLink>
                 </div>
               </article>
             )
@@ -198,7 +201,13 @@ export function Teachers({ teachers }: { teachers: Teacher[] }) {
                   {role && <p className={s.role}>{role}</p>}
                   <p className={s.exp}>
                     <Award size={20} {...ico} />
-                    Стаж {t.experienceYears} {yearsWord(t.experienceYears)}
+                    {t.experienceYears == null ? (
+                      <>
+                        Стаж <span className="todo">[N]</span>
+                      </>
+                    ) : (
+                      `Стаж ${t.experienceYears} ${yearsWord(t.experienceYears)}`
+                    )}
                   </p>
                 </div>
               </article>
@@ -280,7 +289,10 @@ export function Apply({ settings, courses }: { settings: SiteSetting; courses: C
           </ul>
         </div>
         <ApplyForm
-          courses={courses.map((c) => c.title)}
+          courses={courses.map((c) => {
+            const subj = subjectOf(c)
+            return { key: subj ? `${subj.slug}/${c.slug}` : c.slug, title: c.title }
+          })}
           whatsappHref={whatsappHref(settings.whatsapp)}
           telegramHref={telegramHref(settings.telegram)}
         />
@@ -340,6 +352,7 @@ export function FaqBlock({ faq, settings }: { faq: Faq[]; settings: SiteSetting 
             )}
             {tg && (
               <a className={`${u.btn} ${u.outline}`} href={tg} rel="noopener">
+                <Send size={20} {...ico} />
                 Telegram
               </a>
             )}
