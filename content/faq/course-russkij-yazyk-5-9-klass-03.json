@@ -1,0 +1,12 @@
+{
+  "question": "Как часто пишутся диктанты?",
+  "answer": "Раз в [период]. Учитель проверяет работу и разбирает ошибки с группой.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

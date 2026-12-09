@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли перейти в группу ОГЭ в 9 классе?",
+  "answer": "Да. Учитель переводит ученика после диагностики.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

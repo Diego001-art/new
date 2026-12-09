@@ -1,6 +1,6 @@
 /**
  * Статический экспорт сайта (превью для GitHub Pages): npm run export:static
- * 1) временная sqlite-БД + seed со SEED_PUBLISH_ALL=1; 2) next build (NOINDEX) и next start на свободном порту;
+ * 1) временная sqlite-БД + seed из content/; 2) next build (NOINDEX) и next start на свободном порту;
  * 3) обход страниц (маршруты из Payload + ссылки); 4) пост-обработка; 5) проверка ссылок. Результат: out-static/
  */
 import { spawn, spawnSync } from 'node:child_process'
@@ -27,7 +27,6 @@ const env = {
   MEDIA_DIR: path.join(tmp, 'media'),
   PAYLOAD_SECRET: randomBytes(32).toString('hex'), // превью: секрет одноразовый
   SEED_ADMIN_PASSWORD: randomBytes(18).toString('base64url'),
-  SEED_PUBLISH_ALL: '1',
   NEXT_PUBLIC_SITE_URL: SITE_URL,
   NOINDEX: '1',
   NEXT_TELEMETRY_DISABLED: '1',
@@ -76,7 +75,7 @@ async function waitFor(url, ms = 90_000) {
 
 async function main() {
   // 1. БД и seed
-  run('seed (publish all)', bin('tsx'), ['src/scripts/seed.ts'])
+  run('seed (content/)', bin('tsx'), ['src/scripts/seed.ts'])
   run('routes', bin('tsx'), ['scripts/export-static/routes.ts', path.join(tmp, 'routes.json')])
   const routes = JSON.parse(fs.readFileSync(path.join(tmp, 'routes.json'), 'utf8'))
 
@@ -181,6 +180,11 @@ async function main() {
   if (errors.length) {
     console.error(`[export] FAILED: ${errors.length} problem(s)\n` + errors.slice(0, 100).join('\n'))
     process.exit(1)
+  }
+  // 6. админка (Sveltia CMS): копируется после проверки, т.к. содержит <script> с CDN
+  for (const f of ['index.html', 'config.yml']) {
+    if (!fs.existsSync(path.join(ROOT, 'admin', f))) throw new Error(`admin/${f} not found`)
+    write('admin/' + f, fs.readFileSync(path.join(ROOT, 'admin', f)))
   }
   log(`OK: ${pages} html files in ${path.relative(ROOT, OUT)}/ (${Math.round((Date.now() - t0) / 1000)} s)`)
   process.exit(0) // сервер next start завершится в обработчике exit

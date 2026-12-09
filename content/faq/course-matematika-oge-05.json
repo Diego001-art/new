@@ -1,0 +1,12 @@
+{
+  "question": "Что получит ученик в итоге?",
+  "answer": "Список тем, которые он решает уверенно, и список тем для доработки. Баллы не гарантируем: результат зависит от практики.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 5
+}

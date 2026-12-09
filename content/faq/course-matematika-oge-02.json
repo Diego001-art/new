@@ -1,0 +1,12 @@
+{
+  "question": "Что будет на пробном варианте?",
+  "answer": "Полный вариант в бланках. Учитель проверяет работу и разбирает ошибки.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

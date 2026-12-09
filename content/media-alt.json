@@ -1,0 +1,44 @@
+{
+  "photos": [
+    {
+      "file": "/content/media/hero-class.webp",
+      "alt": "Ученики за партами в светлом кабинете, учительница пишет на доске"
+    },
+    {
+      "file": "/content/media/about-room.webp",
+      "alt": "Светлый учебный кабинет: парты, стулья, доска и книжный шкаф"
+    },
+    {
+      "file": "/content/media/course-math-5-9.webp",
+      "alt": "Рука с карандашом записывает примеры с дробями в тетради в клетку"
+    },
+    {
+      "file": "/content/media/course-math-oge.webp",
+      "alt": "Ученик решает геометрическую задачу в тетради за партой у окна"
+    },
+    {
+      "file": "/content/media/course-math-ege-profil.webp",
+      "alt": "Тетрадь в клетку с чертежами куба, конуса и треугольников, рядом циркуль и линейка"
+    },
+    {
+      "file": "/content/media/course-russian-5-9.webp",
+      "alt": "Школьник пишет ручкой в тетради рядом с открытым учебником"
+    },
+    {
+      "file": "/content/media/course-russian-oge.webp",
+      "alt": "Проверенная рукописная работа с исправлениями и открытая книга на столе"
+    },
+    {
+      "file": "/content/media/course-russian-ege.webp",
+      "alt": "Старшеклассник пишет за столом у окна, рядом стопка книг и лампа"
+    },
+    {
+      "file": "/content/media/post-ege-math-profil.webp",
+      "alt": "Листы с решением, тетрадь в клетку и кухонный таймер на столе"
+    },
+    {
+      "file": "/content/media/post-oge-russian.webp",
+      "alt": "Раскрытый словарь, стопка книг и блокнот с ручкой у окна"
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "question": "Что делать, если до экзамена мало времени?",
+  "answer": "Учитель составит план на [срок]. Набор идёт до [дата].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

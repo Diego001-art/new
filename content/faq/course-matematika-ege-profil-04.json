@@ -1,0 +1,12 @@
+{
+  "question": "Что делать, если слабее в алгебре?",
+  "answer": "На диагностике видно пробелы. Учитель предлагает план с повторением за 9 класс.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-ege-profil"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

@@ -1,0 +1,12 @@
+{
+  "question": "Что нужно купить для занятий?",
+  "answer": "Тетрадь для диктантов и словарь орфографии. Точный список: [уточнить].",
+  "scope": "subject",
+  "subjects": [
+    "russkij-yazyk"
+  ],
+  "courses": [],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

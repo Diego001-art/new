@@ -1,0 +1,12 @@
+{
+  "question": "С какого класса можно начать?",
+  "answer": "С 5-го. Если пробелов много, учитель подскажет, стоит ли начать с повторения прошлого года.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

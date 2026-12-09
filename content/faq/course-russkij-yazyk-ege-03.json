@@ -1,0 +1,12 @@
+{
+  "question": "Что проверяется на пробном экзамене?",
+  "answer": "Полный вариант в условиях экзамена с таймером, затем разбор по критериям.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

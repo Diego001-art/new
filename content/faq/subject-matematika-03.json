@@ -1,0 +1,12 @@
+{
+  "question": "Какой уровень выбрать?",
+  "answer": "Ориентируйтесь на экзамен, который ребёнок будет сдавать. Если не уверены, учитель подскажет на пробном занятии.",
+  "scope": "subject",
+  "subjects": [
+    "matematika"
+  ],
+  "courses": [],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

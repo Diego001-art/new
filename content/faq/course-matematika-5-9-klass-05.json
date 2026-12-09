@@ -1,0 +1,12 @@
+{
+  "question": "Как узнать, что ребёнок стал лучше?",
+  "answer": "Учитель пишет родителям после контрольных работ. Формат отчёта: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 5
+}

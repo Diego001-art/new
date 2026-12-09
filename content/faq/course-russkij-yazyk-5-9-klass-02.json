@@ -1,0 +1,12 @@
+{
+  "question": "Нужны ли тетради?",
+  "answer": "Тетрадь для диктантов и словарь орфографии. Точный список: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

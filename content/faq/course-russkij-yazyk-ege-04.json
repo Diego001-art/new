@@ -1,0 +1,12 @@
+{
+  "question": "Есть ли гарантия результата?",
+  "answer": "Нет. Мы даём тренировку и разбор ошибок, результат зависит от домашних работ и участия ученика.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

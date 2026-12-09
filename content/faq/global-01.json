@@ -1,0 +1,10 @@
+{
+  "question": "Как записаться?",
+  "answer": "Оставьте заявку на сайте или позвоните: [Телефон]. Администратор подберёт группу и время пробного занятия.",
+  "scope": "global",
+  "subjects": [],
+  "courses": [],
+  "category": "booking",
+  "showOnFaqPage": true,
+  "order": 1
+}

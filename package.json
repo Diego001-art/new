@@ -16,7 +16,8 @@
     "migrate": "payload migrate",
     "migrate:create": "payload migrate:create",
     "export:static": "node scripts/export-static/index.mjs",
-    "export:check": "node scripts/export-static/check.mjs"
+    "export:check": "node scripts/export-static/check.mjs",
+    "check:cms": "node scripts/check-cms-config.mjs"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.95.0",
@@ -33,6 +34,7 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "0.35.6",
+    "yaml": "2.9.1",
     "zod": "^4.6.7"
   },
   "devDependencies": {

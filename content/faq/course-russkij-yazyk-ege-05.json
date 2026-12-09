@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли заниматься онлайн?",
+  "answer": "Да. Занятия проходят по видеосвязи, платформа: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 5
+}

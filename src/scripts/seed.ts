@@ -1,18 +1,32 @@
 import { randomBytes } from 'crypto'
 import path from 'node:path'
-import { PHOTOS, COURSE_PHOTO } from './seed-photos'
-import { getPayload } from 'payload'
+import fs from 'node:fs'
+import { getPayload, type CollectionSlug, type Payload } from 'payload'
+import { convertMarkdownToLexical, editorConfigFactory } from '@payloadcms/richtext-lexical'
 import config from '../payload.config'
-import { blocksToLexical, textToLexical } from '../lib/lexical'
-import { HOME } from '../components/home/content'
-import { COURSE_CONTENT, SUBJECT_CONTENT } from './seed-content'
-import { GLOBAL_FAQ } from './seed-faq'
-import { POSTS } from './seed-posts'
+import { readEntries, readJson, type Entry } from '../lib/cms-files'
 
+/**
+ * Seed читает все данные из content/ (файлы правятся админкой /admin на GitHub Pages).
+ * Записи с published: false создаются как черновики. SEED_PUBLISH_ALL=1 публикует все черновики (только для локального превью).
+ */
 const ctx = { seed: true, disableRevalidate: true }
+type Id = number | string
+type Obj = Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+
+const str = (v: unknown): string | undefined => (typeof v === 'string' && v.trim() !== '' ? v : undefined)
+const arr = <T = unknown>(v: unknown): T[] => (Array.isArray(v) ? (v as T[]) : [])
+const rows = (v: unknown, key = 'text') => arr<string>(v).filter(Boolean).map((x) => ({ [key]: x }))
+const orUndef = <T,>(v: T | null | undefined) => (v === null || v === '' ? undefined : v)
 
 async function main() {
   const payload = await getPayload({ config })
+  const editor = await editorConfigFactory.default({ config: payload.config })
+  const md = (markdown: string) => convertMarkdownToLexical({ editorConfig: editor, markdown }) as never
+  const fail = (e: Entry | { file: string }, err: unknown) => {
+    const detail = (err as { data?: { errors?: { path: string; message: string }[] } }).data?.errors
+    throw new Error(`${e.file}: ${(err as Error).message}${detail ? ' ' + detail.map((x) => `${x.path}: ${x.message}`).join('; ') : ''}`)
+  }
 
   // Админ
   const email = 'admin@example.local'
@@ -22,294 +36,300 @@ async function main() {
     const password = process.env.SEED_ADMIN_PASSWORD || randomBytes(12).toString('base64url')
     await payload.create({ collection: 'users', data: { email, password, name: 'Администратор', role: 'admin' }, context: ctx })
     console.log(`[seed] admin: ${email} / ${generated ? password + '  (сгенерирован)' : '(пароль из SEED_ADMIN_PASSWORD)'}`)
-  } else {
-    console.log('[seed] admin уже существует')
   }
 
-  // Фото: оптимизированные WebP из src/assets/photos загружаются в Media (идемпотентно по имени файла)
-  const photoIds: Record<string, number | string> = {}
-  for (const ph of PHOTOS) {
-    const filename = `${ph.key}.webp`
-    const ex = await payload.find({ collection: 'media', where: { filename: { equals: filename } }, limit: 1 })
-    if (ex.docs[0]) {
-      photoIds[ph.key] = ex.docs[0].id
-      continue
-    }
-    const created = await payload.create({
-      collection: 'media',
-      data: { alt: ph.alt, kind: 'photo' },
-      filePath: path.resolve(process.cwd(), 'src/assets/photos', filename),
-      context: ctx,
-    })
-    photoIds[ph.key] = created.id
+  // Фото: файлы из content/media загружаются в Media (alt берётся из content/media-alt.json)
+  const altMap = new Map(arr<{ file: string; alt: string }>(readJson<Obj>('media-alt.json').photos).map((p) => [normalize(p.file), p.alt]))
+  const mediaCache = new Map<string, Id | undefined>()
+  function normalize(p: string) {
+    return '/' + p.replace(/^\/+/, '')
   }
+  async function media(value: unknown, fallbackAlt: string): Promise<Id | undefined> {
+    const p = str(value)
+    if (!p) return undefined
+    const key = normalize(p)
+    if (mediaCache.has(key)) return mediaCache.get(key)
+    const abs = path.join(process.cwd(), key)
+    if (!fs.existsSync(abs)) {
+      console.warn(`[seed] файл картинки не найден: ${key}`)
+      mediaCache.set(key, undefined)
+      return undefined
+    }
+    const base = path.basename(key)
+    const names = [base, base.replace(/\.[^.]+$/, '.webp')]
+    const ex = await payload.find({ collection: 'media', where: { filename: { in: names } }, limit: 1 })
+    let id = ex.docs[0]?.id
+    if (id === undefined) {
+      const alt = (altMap.get(key) ?? fallbackAlt).slice(0, 150).padEnd(3, '.')
+      id = (await payload.create({ collection: 'media', data: { alt, kind: 'photo' }, filePath: abs, context: ctx })).id
+    }
+    mediaCache.set(key, id)
+    return id
+  }
+
+  const publishAll = process.env.SEED_PUBLISH_ALL === '1'
+  const toPublish: { collection: CollectionSlug; id: Id; extra?: Obj }[] = []
+
+  /** Пересоздаёт запись по slug (файл в content/ — единственный источник истины). Черновик + публикация через адаптер БД: у заглушек нет цен/длительности. */
+  async function upsert(collection: 'subjects' | 'teachers' | 'courses' | 'posts', e: Entry, where: Obj, data: Obj, extra?: Obj) {
+    try {
+      const f = await payload.find({ collection, where: where as never, limit: 1, draft: true, depth: 0 })
+      if (f.docs[0]) await payload.delete({ collection, id: f.docs[0].id, context: ctx })
+      const created = await payload.create({ collection, draft: true, data: { ...data, _status: 'draft' } as never, context: ctx })
+      if (e.data.published === true || publishAll) toPublish.push({ collection, id: created.id, extra })
+      return created.id
+    } catch (err) {
+      return fail(e, err)
+    }
+  }
+
+  // Зависимые записи сначала удаляем целиком: FAQ, расписание и отзывы живут только в файлах
+  for (const collection of ['schedule', 'faq', 'reviews'] as const) await payload.delete({ collection, where: { id: { exists: true } }, context: ctx })
 
   // Предметы
-  const subjectDefs = [
-    { title: 'Математика', slug: 'matematika', order: 1 },
-    { title: 'Русский язык', slug: 'russkij-yazyk', order: 2 },
-  ]
-  const subjects: Record<string, number | string> = {}
-  const rows = (a: string[]) => a.map((text) => ({ text }))
-  for (const sd of subjectDefs) {
-    const c = SUBJECT_CONTENT[sd.slug]
-    const data = {
-      ...sd,
-      h1: c.h1,
-      shortDescription: c.intro.split(/(?<=\.)\s/)[0],
-      intro: textToLexical([c.intro]),
-      howItWorks: rows(c.howItWorks),
-      benefits: rows(c.benefits),
-      seo: { title: c.seoTitle, description: c.seoDescription },
-      _status: 'published',
-    } as never
-    const f = await payload.find({ collection: 'subjects', where: { slug: { equals: sd.slug } }, limit: 1, draft: true })
-    if (f.docs[0]) {
-      subjects[sd.slug] = f.docs[0].id
-      await payload.update({ collection: 'subjects', id: f.docs[0].id, data, context: ctx })
-    } else {
-      subjects[sd.slug] = (await payload.create({ collection: 'subjects', data, context: ctx })).id
-    }
+  const subjects = new Map<string, Id>()
+  for (const e of readEntries<Obj>('subjects')) {
+    const d = e.data
+    const id = await upsert('subjects', e, { slug: { equals: e.slug } }, {
+      title: d.title,
+      slug: e.slug,
+      order: d.order ?? 0,
+      h1: str(d.h1),
+      shortDescription: str(d.shortDescription),
+      intro: str(d.intro) ? md(d.intro) : undefined,
+      howItWorks: rows(d.howItWorks),
+      benefits: rows(d.benefits),
+      image: await media(d.image, String(d.title)),
+      seo: { title: str(d.seo?.title), description: str(d.seo?.description) },
+    })
+    subjects.set(e.slug, id as Id)
+  }
+  const subj = (slug: unknown, e: Entry) => {
+    const id = subjects.get(String(slug))
+    if (id === undefined) throw new Error(`${e.file}: предмет «${slug}» не найден в content/subjects`)
+    return id
   }
 
-  // Учителя-заглушки (черновики, isPublished=false: фото/биография/стаж неизвестны)
-  const teacherIds: (number | string)[] = []
-  for (let i = 1; i <= 3; i++) {
-    const slug = `uchitel-${i}`
-    const f = await payload.find({ collection: 'teachers', where: { slug: { equals: slug } }, limit: 1, draft: true })
-    const subj = i === 3 ? subjects['russkij-yazyk'] : subjects['matematika']
-    const education = [{ institution: '[Вуз, год]' }]
-    if (f.docs[0] && !f.docs[0].education?.length) {
-      await payload.update({ collection: 'teachers', id: f.docs[0].id, draft: true, data: { education } as never, context: ctx })
-    }
-    teacherIds.push(
-      f.docs[0]
-        ? f.docs[0].id
-        : (
-            await payload.create({
-              collection: 'teachers',
-              draft: true,
-              data: { fullName: '[Имя Фамилия]', slug, subjects: [subj] as never, education, isPublished: false, _status: 'draft' } as never,
-              context: ctx,
-            })
-          ).id,
-    )
+  // Учителя (создаём до курсов: курс ссылается на учителей)
+  const teachers = new Map<string, Id>()
+  for (const e of readEntries<Obj>('teachers')) {
+    const d = e.data
+    const id = await upsert('teachers', e, { slug: { equals: e.slug } }, {
+      fullName: d.fullName,
+      slug: e.slug,
+      photo: await media(d.photo, String(d.fullName)),
+      position: str(d.position),
+      subjects: arr(d.subjects).map((s) => subj(s, e)),
+      experienceYears: orUndef(d.experienceYears),
+      education: arr<Obj>(d.education).map((x) => ({ institution: x.institution, speciality: str(x.speciality), yearTo: orUndef(x.yearTo) })),
+      achievements: arr<Obj>(d.achievements).map((x) => ({ text: x.text, year: orUndef(x.year), sourceUrl: str(x.sourceUrl) })),
+      socialLinks: arr<Obj>(d.socialLinks),
+      quote: str(d.quote),
+      bio: e.body ? md(e.body) : undefined,
+      isPublished: d.published === true || publishAll,
+      seo: { title: str(d.seo?.title), description: str(d.seo?.description) },
+    }, { isPublished: true })
+    teachers.set(e.slug, id as Id)
+  }
+  const teacher = (slug: unknown, e: Entry) => {
+    const id = teachers.get(String(slug))
+    if (id === undefined) throw new Error(`${e.file}: учитель «${slug}» не найден в content/teachers`)
+    return id
   }
 
-  // Курсы (черновики: цены/длительность неизвестны, isPlaceholder=true)
-  type L = { level: string; label: string; kind: 'class' | 'exam' }
-  const math: L[] = [
-    { level: '5-9-klass', label: '5–9 класс', kind: 'class' },
-    { level: 'oge', label: 'ОГЭ', kind: 'exam' },
-    { level: 'ege-profil', label: 'ЕГЭ (профильный уровень)', kind: 'exam' },
-  ]
-  const rus: L[] = [
-    { level: '5-9-klass', label: '5–9 класс', kind: 'class' },
-    { level: 'oge', label: 'ОГЭ', kind: 'exam' },
-    { level: 'ege', label: 'ЕГЭ', kind: 'exam' },
-  ]
-  const groups: [string, string, L[], (number | string)[]][] = [
-    ['matematika', 'Математика', math, teacherIds.slice(0, 2)],
-    ['russkij-yazyk', 'Русский язык', rus, teacherIds.slice(2)],
-  ]
-  // слоты расписания ссылаются на курсы: убираем до пересоздания курсов
-  await payload.delete({ collection: 'schedule', where: { isPlaceholder: { equals: true } }, context: ctx })
-  let order = 0
-  const courseIds: Record<string, number | string> = {}
-  const courseTeachers: Record<string, (number | string)[]> = {}
-  for (const [subjSlug, subjTitle, levels, tIds] of groups) {
-    for (const l of levels) {
-      order++
-      const f = await payload.find({
-        collection: 'courses',
-        where: { and: [{ subject: { equals: subjects[subjSlug] } }, { slug: { equals: l.level } }] },
-        limit: 1,
-        draft: true,
-      })
-      // Опубликованный курс (уже правился редактором) не трогаем; черновик-заглушку пересоздаём с актуальными текстами
-      if (f.docs[0]) {
-        if (f.docs[0]._status === 'published') {
-          courseIds[`${subjSlug}/${l.level}`] = f.docs[0].id
-          courseTeachers[`${subjSlug}/${l.level}`] = tIds
-          continue
-        }
-        await payload.delete({ collection: 'courses', id: f.docs[0].id, context: ctx })
-      }
-      const key = `${subjSlug}/${l.level}`
-      courseTeachers[key] = tIds
-      const c = COURSE_CONTENT[key]
-      const created = await payload.create({
-        collection: 'courses',
-        draft: true,
+  // Курсы: имя файла = <предмет>-<уровень>, адрес курса = /predmety/<предмет>/<уровень>
+  const courses = new Map<string, Id>()
+  for (const e of readEntries<Obj>('courses')) {
+    const d = e.data
+    const duration = {
+      lessonMinutes: orUndef(d.lessonMinutes),
+      lessonsPerWeek: orUndef(d.lessonsPerWeek),
+      courseMonths: orUndef(d.courseMonths),
+    }
+    const id = await upsert('courses', e, { and: [{ subject: { equals: subj(d.subject, e) } }, { slug: { equals: d.level } }] }, {
+      title: d.title,
+      slug: d.level,
+      subject: subj(d.subject, e),
+      level: d.level,
+      levelKind: d.levelKind,
+      h1: str(d.h1),
+      shortDescription: str(d.shortDescription),
+      image: await media(d.image, String(d.title)),
+      teachers: arr(d.teachers).map((t) => teacher(t, e)),
+      formats: arr(d.formats),
+      price: orUndef(d.price),
+      priceUnit: d.priceUnit || 'lesson',
+      trialAvailable: d.trialAvailable !== false,
+      ...(Object.values(duration).some((v) => v != null) && { duration }),
+      groupSizeMax: orUndef(d.groupSizeMax),
+      result: str(d.result),
+      description: e.body ? md(e.body) : undefined,
+      audience: rows(d.audience),
+      programme: arr<Obj>(d.programme).map((p) => (typeof p === 'string' ? { title: p } : { title: p.title, text: str(p.text) })),
+      formatInfo: rows(d.formatInfo),
+      steps: rows(d.steps),
+      isPlaceholder: d.isPlaceholder === true,
+      order: d.order ?? 0,
+      seo: { title: str(d.seo?.title), description: str(d.seo?.description) },
+    })
+    courses.set(e.slug, id as Id)
+  }
+  const course = (slug: unknown, e: Entry) => {
+    const id = courses.get(String(slug))
+    if (id === undefined) throw new Error(`${e.file}: курс «${slug}» не найден в content/courses`)
+    return id
+  }
+
+  // Расписание
+  for (const e of readEntries<Obj>('schedule')) {
+    const d = e.data
+    try {
+      await payload.create({
+        collection: 'schedule',
         data: {
-          title: `${subjTitle} ${l.label}`,
-          slug: l.level,
-          subject: subjects[subjSlug],
-          level: l.level,
-          levelKind: l.kind,
-          teachers: tIds,
-          image: photoIds[COURSE_PHOTO[key]],
-          isPlaceholder: true,
-          priceUnit: 'lesson',
-          order,
-          h1: c.h1,
-          shortDescription: HOME.courseDesc[key],
-          description: textToLexical([c.intro]),
-          audience: rows(c.audience),
-          programme: c.programme.map((title) => ({ title })),
-          formatInfo: rows(c.formatInfo),
-          steps: rows(c.steps),
-          seo: { title: c.seoTitle, description: c.seoDescription },
-          _status: 'draft',
+          course: course(d.course, e),
+          teacher: teacher(d.teacher, e),
+          dayOfWeek: d.dayOfWeek,
+          timeStart: d.timeStart,
+          timeEnd: d.timeEnd,
+          place: d.place,
+          room: str(d.room),
+          onlineLink: str(d.onlineLink),
+          seatsTotal: orUndef(d.seatsTotal),
+          seatsFree: d.seatsFree ?? 0,
+          groupLabel: str(d.groupLabel),
+          startDate: str(d.startDate),
+          isActive: d.isActive !== false,
+          isPlaceholder: d.isPlaceholder === true,
         } as never,
         context: ctx,
       })
-      courseIds[key] = created.id
+    } catch (err) {
+      fail(e, err)
     }
   }
 
-  // Расписание-заглушки: время/день/места неизвестны, isPlaceholder=true (в prod не показываются, в dev время выводится как [время])
-  const slotDefs: [string, number, string, 'office' | 'online'][] = [
-    ['matematika/5-9-klass', 0, 'mon', 'office'],
-    ['matematika/oge', 0, 'wed', 'office'],
-    ['matematika/ege-profil', 0, 'fri', 'online'],
-    ['matematika/5-9-klass', 1, 'tue', 'online'],
-    ['matematika/oge', 1, 'sat', 'office'],
-    ['russkij-yazyk/5-9-klass', 0, 'tue', 'office'],
-    ['russkij-yazyk/oge', 0, 'thu', 'office'],
-    ['russkij-yazyk/ege', 0, 'sat', 'online'],
-  ]
-  for (const [key, ti, day, place] of slotDefs) {
-    const teacher = courseTeachers[key]?.[ti]
-    if (!teacher) continue
-    await payload.create({
-      collection: 'schedule',
-      data: {
-        course: courseIds[key],
-        teacher,
-        dayOfWeek: day,
-        timeStart: '10:00',
-        timeEnd: '11:00',
-        place,
-        ...(place === 'office' && { room: '[Кабинет]' }),
-        seatsFree: 0,
-        isActive: true,
-        isPlaceholder: true,
-      } as never,
-      context: ctx,
+  // FAQ
+  for (const e of readEntries<Obj>('faq')) {
+    const d = e.data
+    try {
+      await payload.create({
+        collection: 'faq',
+        data: {
+          question: d.question,
+          answer: md(String(d.answer ?? '')),
+          scope: d.scope || 'global',
+          subjects: arr(d.subjects).map((s) => subj(s, e)),
+          courses: arr(d.courses).map((c) => course(c, e)),
+          category: d.category || 'other',
+          showOnFaqPage: d.showOnFaqPage !== false,
+          order: d.order ?? 0,
+        } as never,
+        context: ctx,
+      })
+    } catch (err) {
+      fail(e, err)
+    }
+  }
+
+  // Отзывы: published: true -> status published, иначе на модерации
+  for (const e of readEntries<Obj>('reviews')) {
+    const d = e.data
+    try {
+      await payload.create({
+        collection: 'reviews',
+        data: {
+          authorName: d.authorName,
+          authorRole: d.authorRole,
+          course: d.course ? course(d.course, e) : undefined,
+          teacher: d.teacher ? teacher(d.teacher, e) : undefined,
+          text: d.text,
+          rating: d.rating,
+          reviewDate: d.reviewDate,
+          source: str(d.source),
+          sourceUrl: str(d.sourceUrl),
+          status: d.published === true || publishAll ? 'published' : 'pending',
+          consent: d.consent === true,
+        } as never,
+        context: ctx,
+      })
+    } catch (err) {
+      fail(e, err)
+    }
+  }
+
+  // Статьи блога
+  for (const e of readEntries<Obj>('posts')) {
+    const d = e.data
+    await upsert('posts', e, { slug: { equals: e.slug } }, {
+      title: d.title,
+      slug: e.slug,
+      excerpt: d.excerpt,
+      category: d.category,
+      author: teacher(d.author, e),
+      cover: await media(d.cover, String(d.title)),
+      content: md(e.body),
+      relatedCourses: arr(d.relatedCourses).map((c) => course(c, e)),
+      relatedSubjects: arr(d.relatedSubjects).map((s) => subj(s, e)),
+      publishedAt: d.publishedAt,
+      seo: { title: str(d.seo?.title), description: str(d.seo?.description) },
     })
   }
 
-  // FAQ предметов и курсов: привязка через scope + subjects/courses. Seed-вопросы пересоздаются целиком (идемпотентно).
-  const seedFaq = [
-    ...Object.entries(SUBJECT_CONTENT).flatMap(([slug, c]) =>
-      c.faq.map((q, i) => ({ q, order: i + 1, scope: 'subject' as const, link: { subjects: [subjects[slug]] } })),
-    ),
-    ...Object.entries(COURSE_CONTENT).flatMap(([key, c]) =>
-      c.faq.map((q, i) => ({ q, order: i + 1, scope: 'course' as const, link: { courses: [courseIds[key]] } })),
-    ),
-  ]
-  await payload.delete({
-    collection: 'faq',
-    where: { and: [{ scope: { in: ['subject', 'course'] } }, { question: { in: seedFaq.map((x) => x.q.question) } }] },
-    context: ctx,
-  })
-  for (const x of seedFaq) {
-    await payload.create({
-      collection: 'faq',
-      data: { question: x.q.question, answer: textToLexical([x.q.answer]), scope: x.scope, ...x.link, showOnFaqPage: false, order: x.order } as never,
-      context: ctx,
-    })
+  // Публикация: через адаптер БД (у заглушек нет цен/длительности, валидация публикации их не пропустит)
+  for (const p of toPublish) {
+    await payload.db.updateOne({ collection: p.collection, id: p.id, data: { _status: 'published', ...p.extra } as never, returning: false })
   }
+  if (toPublish.length) console.log(`[seed] опубликовано: ${toPublish.length}`)
 
-  // Общие вопросы из content/faq.md (scope=global, показываются на /faq); пересоздаются целиком
-  await payload.delete({
-    collection: 'faq',
-    where: { and: [{ scope: { equals: 'global' } }, { question: { in: GLOBAL_FAQ.map((x) => x.question) } }] },
-    context: ctx,
-  })
-  for (const [i, x] of GLOBAL_FAQ.entries()) {
-    await payload.create({
-      collection: 'faq',
-      data: { question: x.question, answer: textToLexical([x.answer]), scope: 'global', category: x.category, showOnFaqPage: true, order: i + 1 } as never,
-      context: ctx,
-    })
-  }
+  await globals(payload, media)
+  console.log('[seed] готово')
+  process.exit(0)
+}
 
-  // Статьи блога: черновики с автором-заглушкой (в prod скрыты, в dev видны)
-  for (const ps of POSTS) {
-    const data = {
-      title: ps.title,
-      slug: ps.slug,
-      excerpt: ps.excerpt,
-      category: ps.category,
-      author: teacherIds[0],
-      cover: photoIds[ps.cover],
-      content: blocksToLexical(ps.blocks),
-      relatedCourses: ps.courses.map((k) => courseIds[k]),
-      relatedSubjects: ps.subjects.map((k) => subjects[k]),
-      publishedAt: new Date().toISOString(),
-      _status: 'draft',
-    } as never
-    const f = await payload.find({ collection: 'posts', where: { slug: { equals: ps.slug } }, limit: 1, draft: true })
-    if (f.docs[0]) await payload.update({ collection: 'posts', id: f.docs[0].id, draft: true, data, context: ctx })
-    else await payload.create({ collection: 'posts', draft: true, data, context: ctx })
-  }
-
-  // SiteSettings: только заглушки
+async function globals(payload: Payload, media: (v: unknown, alt: string) => Promise<Id | undefined>) {
+  const s = readJson<Obj>('settings.json')
+  const keep = (o: Obj | undefined) => Object.fromEntries(Object.entries(o ?? {}).filter(([, v]) => v !== '' && v != null))
   await payload.updateGlobal({
     slug: 'site-settings',
     context: ctx,
     data: {
-      name: '[Название школы]',
-      legalName: '[Юридическое лицо]',
-      legal: { inn: '[ИНН]', ogrn: '[ОГРН]' },
-      address: { street: '[Улица, дом]', city: 'Краснодар', district: '[Район]', postalCode: '[Индекс]' },
-      phone: '[Телефон]',
-      email: '[Email]',
-      yandexMapUrl: '',
-      yandexMapsUrl: '',
-      twoGisUrl: '',
-      stats: [],
-      heroImage: photoIds['hero-class'],
-      aboutImage: photoIds['about-room'],
+      name: s.name,
+      legalName: s.legalName,
+      legal: keep(s.legal),
+      address: { street: s.address?.street, city: s.address?.city || 'Краснодар', ...keep({ district: s.address?.district, postalCode: s.address?.postalCode }) },
+      foundedYear: orUndef(s.foundedYear),
+      phone: s.phone,
+      whatsapp: str(s.whatsapp),
+      telegram: str(s.telegram),
+      email: s.email,
+      geo: keep(s.geo),
+      workHours: arr<Obj>(s.workHours).map((w) => ({ days: arr(w.days), open: w.open, close: w.close })),
+      socials: arr(s.socials),
+      howToGet: str(s.howToGet),
+      nearbyDistricts: str(s.nearbyDistricts),
+      yandexMapUrl: s.yandexMapUrl ?? '',
+      yandexMapWidgetUrl: str(s.yandexMapWidgetUrl),
+      yandexMapsUrl: s.yandexMapsUrl ?? '',
+      twoGisUrl: s.twoGisUrl ?? '',
+      stats: arr<Obj>(s.stats).map((x) => ({ ...x, isPlaceholder: x.isPlaceholder === true })),
+      educationLicense: keep(s.educationLicense),
+      heroImage: await media(s.heroImage, 'Фото в первом экране главной'),
+      aboutImage: await media(s.aboutImage, 'Фото помещения школы'),
     } as never,
   })
   await payload.updateGlobal({
     slug: 'seo-defaults',
     context: ctx,
-    data: { titleTemplate: '%s | [Название школы]', siteName: '[Название школы]', locale: 'ru_RU' },
+    data: { titleTemplate: s.seo?.titleTemplate || '%s', siteName: s.seo?.siteName || s.name, locale: 'ru_RU' },
   })
+  const p = readJson<Obj>('pricing.json')
   await payload.updateGlobal({
     slug: 'pricing-page',
     context: ctx,
-    data: {
-      included: [{ text: '[Что входит в стоимость]' }, { text: '[Материалы и пособия: входят или нет]' }],
-      howToPay: [{ text: '[Условие оплаты]' }, { text: '[Способы оплаты]' }],
-      discounts: [],
-    } as never,
+    data: { included: rows(p.included), howToPay: rows(p.howToPay), discounts: rows(p.discounts) } as never,
   })
-  await payload.updateGlobal({ slug: 'navigation', context: ctx, data: { ctaLabel: 'Записаться' } })
-
-  // Только для статического экспорта/превью: публикуем все черновики (SEED_PUBLISH_ALL=1)
-  if (process.env.SEED_PUBLISH_ALL === '1') {
-    for (const collection of ['courses', 'posts', 'teachers'] as const) {
-      const all = await payload.find({ collection, draft: true, limit: 1000, pagination: false, depth: 0 })
-      for (const doc of all.docs) {
-        // через адаптер БД: у заглушек нет цен/длительности и валидация публикации их не пропустит
-        await payload.db.updateOne({
-          collection,
-          id: doc.id,
-          data: { _status: 'published', ...(collection === 'teachers' && { isPublished: true }) } as never,
-          returning: false,
-        })
-      }
-      console.log(`[seed] опубликовано ${collection}: ${all.docs.length}`)
-    }
-  }
-
-  console.log('[seed] готово')
-  process.exit(0)
+  await payload.updateGlobal({ slug: 'navigation', context: ctx, data: { ctaLabel: s.ctaLabel || 'Записаться' } })
 }
 
 main().catch((e) => {

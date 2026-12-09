@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли начать в 10 классе?",
+  "answer": "Да, если цель — профильная математика для вуза. План подберёт учитель на диагностике.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-ege-profil"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

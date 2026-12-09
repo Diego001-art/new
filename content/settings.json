@@ -1,0 +1,27 @@
+{
+  "name": "[Название школы]",
+  "legalName": "[Юридическое лицо]",
+  "legal": {
+    "inn": "[ИНН]",
+    "ogrn": "[ОГРН]"
+  },
+  "address": {
+    "street": "[Улица, дом]",
+    "city": "Краснодар",
+    "district": "[Район]",
+    "postalCode": "[Индекс]"
+  },
+  "phone": "[Телефон]",
+  "email": "[Email]",
+  "yandexMapUrl": "",
+  "yandexMapsUrl": "",
+  "twoGisUrl": "",
+  "stats": [],
+  "heroImage": "/content/media/hero-class.webp",
+  "aboutImage": "/content/media/about-room.webp",
+  "seo": {
+    "siteName": "[Название школы]",
+    "titleTemplate": "%s | [Название школы]"
+  },
+  "ctaLabel": "Записаться"
+}

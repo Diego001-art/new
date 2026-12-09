@@ -1,0 +1,12 @@
+{
+  "question": "Как часто проверяются диктанты?",
+  "answer": "Раз в [период]. Учитель проверяет работу и разбирает ошибки с группой.",
+  "scope": "subject",
+  "subjects": [
+    "russkij-yazyk"
+  ],
+  "courses": [],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

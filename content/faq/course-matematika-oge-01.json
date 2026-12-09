@@ -1,0 +1,12 @@
+{
+  "question": "Когда лучше начинать?",
+  "answer": "Чем раньше, тем больше практики получит ученик. Ближайший набор: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

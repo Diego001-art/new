@@ -1,0 +1,12 @@
+{
+  "question": "Нужно ли читать книги?",
+  "answer": "Для сочинения нужны аргументы из литературы. Список произведений для повторения учитель даёт на первом занятии.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

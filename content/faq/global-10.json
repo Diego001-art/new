@@ -1,0 +1,10 @@
+{
+  "question": "С какого возраста принимаете?",
+  "answer": "С [возраст, уточнить] лет. Группы формируем по классу.",
+  "scope": "global",
+  "subjects": [],
+  "courses": [],
+  "category": "booking",
+  "showOnFaqPage": true,
+  "order": 10
+}

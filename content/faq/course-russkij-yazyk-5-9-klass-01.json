@@ -1,0 +1,12 @@
+{
+  "question": "Занятия помогают с домашними заданиями?",
+  "answer": "Да. Если ребёнок приносит домашнюю работу, разбираем её на занятии.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

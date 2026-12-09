@@ -1,0 +1,12 @@
+{
+  "question": "Что, если группа сложная или слишком лёгкая?",
+  "answer": "После пробного занятия учитель подскажет другую группу по уровню.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 5
+}

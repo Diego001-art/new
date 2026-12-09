@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли начать в середине учебного года?",
+  "answer": "Да. Группы набираются [периодичность]. Если пропущено много тем, учитель составит план догонки.",
+  "scope": "subject",
+  "subjects": [
+    "matematika"
+  ],
+  "courses": [],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

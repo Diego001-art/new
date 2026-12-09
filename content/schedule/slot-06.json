@@ -1,0 +1,12 @@
+{
+  "course": "russkij-yazyk-5-9-klass",
+  "teacher": "uchitel-3",
+  "dayOfWeek": "tue",
+  "timeStart": "10:00",
+  "timeEnd": "11:00",
+  "place": "office",
+  "room": "[Кабинет]",
+  "seatsFree": 0,
+  "isActive": true,
+  "isPlaceholder": true
+}

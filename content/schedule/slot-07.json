@@ -1,0 +1,12 @@
+{
+  "course": "russkij-yazyk-oge",
+  "teacher": "uchitel-3",
+  "dayOfWeek": "thu",
+  "timeStart": "10:00",
+  "timeEnd": "11:00",
+  "place": "office",
+  "room": "[Кабинет]",
+  "seatsFree": 0,
+  "isActive": true,
+  "isPlaceholder": true
+}

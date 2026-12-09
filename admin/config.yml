@@ -1,0 +1,1371 @@
+# Конфиг админки (Sveltia CMS). Поля должны совпадать с файлами content/: проверка `npm run check:cms`.
+backend:
+  name: github
+  repo: Diego001-art/new
+  branch: main
+  commit_messages:
+    create: Add {{collection}} «{{slug}}» via CMS
+    update: Update {{collection}} «{{slug}}» via CMS
+    delete: Delete {{collection}} «{{slug}}» via CMS
+    uploadMedia: Upload «{{path}}» via CMS
+    deleteMedia: Delete «{{path}}» via CMS
+site_url: https://diego001-art.github.io/new/
+display_url: https://diego001-art.github.io/new/
+media_folder: content/media
+public_folder: /content/media
+collections:
+  - name: settings
+    label: Настройки школы
+    label_singular: Настройки
+    icon: settings
+    description: Название, телефон, адрес, реквизиты, ссылки на карты, главные фото.
+    editor:
+      preview: false
+    files:
+      - name: settings
+        label: Настройки школы
+        file: content/settings.json
+        format: json
+        fields:
+          - label: Название школы
+            name: name
+            widget: string
+            hint: "Как школа называется на сайте и в заголовках. Пока не придумали: оставьте [Название школы]."
+            required: true
+          - label: Юридическое лицо
+            name: legalName
+            widget: string
+            hint: Полное название организации или ИП из документов. Нужно для политики конфиденциальности.
+            required: true
+          - label: Реквизиты
+            name: legal
+            widget: object
+            hint: Данные из свидетельства о регистрации. Выводятся в подвале и в политике конфиденциальности.
+            required: false
+            collapsed: false
+            fields:
+              - label: ИНН
+                name: inn
+                widget: string
+                hint: 10 цифр для организации, 12 для ИП.
+                required: false
+              - label: ОГРН
+                name: ogrn
+                widget: string
+                hint: "13 цифр (ОГРНИП для ИП: 15)."
+                required: false
+              - label: Юридический адрес
+                name: legalAddress
+                widget: string
+                hint: Адрес регистрации организации.
+                required: false
+          - label: Год основания
+            name: foundedYear
+            widget: number
+            hint: "Например, 2015. На главной выводится «Работаем с 2015 года». Пока пусто: надпись не показывается."
+            required: false
+            value_type: int
+            min: 1990
+          - label: Адрес
+            name: address
+            widget: object
+            hint: Адрес школы. Показывается в контактах, подвале и на карте.
+            required: true
+            collapsed: false
+            fields:
+              - label: Улица, дом
+                name: street
+                widget: string
+                hint: "Например: ул. Красная, 100, оф. 5."
+                required: true
+              - label: Город
+                name: city
+                widget: string
+                hint: Обычно Краснодар.
+                required: true
+                default: Краснодар
+              - label: Район
+                name: district
+                widget: string
+                hint: "Например: Центральный. Можно оставить пустым."
+                required: false
+              - label: Индекс
+                name: postalCode
+                widget: string
+                hint: Шесть цифр, например 350000.
+                required: false
+          - label: Телефон
+            name: phone
+            widget: string
+            hint: "В формате +7XXXXXXXXXX без пробелов и скобок, например +79181234567. Пока нет номера: [Телефон]."
+            required: true
+          - label: WhatsApp
+            name: whatsapp
+            widget: string
+            hint: "Номер в формате +7XXXXXXXXXX или ссылка wa.me. Пусто: кнопки WhatsApp не будет."
+            required: false
+          - label: Telegram
+            name: telegram
+            widget: string
+            hint: "Имя пользователя (например @school_kr) или ссылка t.me. Пусто: кнопки Telegram не будет."
+            required: false
+          - label: Email
+            name: email
+            widget: string
+            hint: "Почта для связи и политики конфиденциальности. Пока нет: [Email]."
+            required: true
+          - label: Координаты на карте
+            name: geo
+            widget: object
+            hint: Необязательно. Широта и долгота школы (скопируйте из Яндекс Карт).
+            required: false
+            collapsed: true
+            fields:
+              - label: Широта
+                name: lat
+                widget: number
+                hint: Например 45.0355
+                required: false
+                value_type: float
+              - label: Долгота
+                name: lng
+                widget: number
+                hint: Например 38.9753
+                required: false
+                value_type: float
+          - label: Часы работы
+            name: workHours
+            widget: list
+            hint: "Добавьте строку для каждой группы дней: например «Пн–Пт 10:00–20:00»."
+            required: false
+            fields:
+              - label: Дни
+                name: days
+                widget: select
+                hint: Выберите один или несколько дней.
+                required: true
+                options: &a4
+                  - label: Понедельник
+                    value: mon
+                  - label: Вторник
+                    value: tue
+                  - label: Среда
+                    value: wed
+                  - label: Четверг
+                    value: thu
+                  - label: Пятница
+                    value: fri
+                  - label: Суббота
+                    value: sat
+                  - label: Воскресенье
+                    value: sun
+                multiple: true
+              - label: Открытие
+                name: open
+                widget: string
+                hint: Время в формате ЧЧ:ММ, например 10:00.
+                required: true
+                pattern:
+                  - ^([01]\d|2[0-3]):[0-5]\d$
+                  - Формат ЧЧ:ММ, например 09:30
+              - label: Закрытие
+                name: close
+                widget: string
+                hint: Время в формате ЧЧ:ММ, например 20:00.
+                required: true
+                pattern:
+                  - ^([01]\d|2[0-3]):[0-5]\d$
+                  - Формат ЧЧ:ММ, например 20:00
+            summary: "{{open}}–{{close}}"
+          - label: Соцсети
+            name: socials
+            widget: list
+            hint: Ссылки на страницы школы в соцсетях.
+            required: false
+            fields:
+              - label: Название
+                name: type
+                widget: string
+                hint: "Например: ВКонтакте, Telegram, YouTube."
+                required: true
+              - label: Ссылка
+                name: url
+                widget: string
+                hint: Полный адрес страницы, начинается с https://
+                required: true
+            summary: "{{type}}"
+          - label: Как добраться
+            name: howToGet
+            widget: text
+            hint: Ориентиры, остановки, парковка. Выводится на странице «Контакты».
+            required: false
+          - label: Ближайшие районы и ориентиры
+            name: nearbyDistricts
+            widget: string
+            hint: "Одной строкой, например: «Центр, ФМР, Гидростроителей»."
+            required: false
+          - label: Ссылка на карту
+            name: yandexMapUrl
+            widget: string
+            hint: Ссылка на школу в Яндекс Картах или 2ГИС для кнопки «Построить маршрут».
+            required: false
+          - label: "Яндекс Карты: ссылка конструктора"
+            name: yandexMapWidgetUrl
+            widget: string
+            hint: "Адрес виджета карты из «Конструктора карт Яндекса» (src у iframe). Пусто: карта не выводится."
+            required: false
+          - label: "Яндекс Карты: страница организации"
+            name: yandexMapsUrl
+            widget: string
+            hint: Ссылка на карточку школы в Яндекс Картах, куда ведут за отзывами.
+            required: false
+          - label: "2ГИС: страница организации"
+            name: twoGisUrl
+            widget: string
+            hint: Ссылка на карточку школы в 2ГИС, куда ведут за отзывами.
+            required: false
+          - label: Цифры школы
+            name: stats
+            widget: list
+            hint: "Например: «Учеников — 300». На сайт попадают только цифры без отметки «заглушка» и с указанным источником."
+            required: false
+            fields:
+              - label: Подпись
+                name: label
+                widget: string
+                hint: "Например: Учеников."
+                required: true
+              - label: Значение
+                name: value
+                widget: string
+                hint: "Например: 300+ или 12 лет."
+                required: true
+              - label: Источник
+                name: source
+                widget: string
+                hint: "Откуда цифра: журнал, договоры, отчёт. Нужен, чтобы не писать непроверенное."
+                required: true
+              - label: Дата проверки
+                name: checkedAt
+                widget: datetime
+                hint: Когда вы проверили цифру.
+                required: true
+                date_format: YYYY-MM-DD
+                time_format: false
+                format: YYYY-MM-DD
+                picker_utc: true
+              - label: Заглушка
+                name: isPlaceholder
+                widget: boolean
+                hint: "Включено: цифра на сайте не показывается."
+                required: false
+                default: false
+            summary: "{{label}}: {{value}}"
+          - label: Лицензия на образовательную деятельность
+            name: educationLicense
+            widget: object
+            hint: Необязательно. Пока номер не указан, блок про налоговый вычет на странице «Цены» не выводится.
+            required: false
+            collapsed: true
+            fields:
+              - label: Номер лицензии
+                name: number
+                widget: string
+                hint: "Например: Л035-01234-23/00123456."
+                required: false
+              - label: Дата выдачи
+                name: date
+                widget: datetime
+                hint: Дата из лицензии.
+                required: false
+                date_format: YYYY-MM-DD
+                time_format: false
+                format: YYYY-MM-DD
+                picker_utc: true
+              - label: Ссылка на реестр лицензий
+                name: registryUrl
+                widget: string
+                hint: Адрес записи в реестре лицензий (https://...).
+                required: false
+          - label: Название в поиске
+            name: seo
+            widget: object
+            hint: Как школа подписывается в заголовках страниц.
+            required: true
+            collapsed: false
+            fields:
+              - label: Название сайта
+                name: siteName
+                widget: string
+                hint: Короткое название для поисковиков.
+                required: true
+              - label: Шаблон заголовка
+                name: titleTemplate
+                widget: string
+                hint: "Например: «%s | Школа Знание». Символ %s заменяется названием страницы."
+                required: true
+          - label: Текст кнопки записи в меню
+            name: ctaLabel
+            widget: string
+            hint: "Например: Записаться."
+            required: true
+          - label: Фото на первом экране главной
+            name: heroImage
+            widget: image
+            hint: Фото кабинета или занятия. Лучше горизонтальное, настоящее, без нейросетевых артефактов.
+            required: false
+          - label: Фото в блоке «О школе»
+            name: aboutImage
+            widget: image
+            hint: Фото помещения школы, 4:3.
+            required: false
+      - name: media_alt
+        label: Описания фото (alt)
+        file: content/media-alt.json
+        format: json
+        fields:
+          - label: Фото и их описания
+            name: photos
+            widget: list
+            hint: "Описание нужно слабовидящим и поисковикам: что на фото, одной фразой. Для новых фото без описания берётся название страницы."
+            required: true
+            fields:
+              - label: Фото
+                name: file
+                widget: image
+                hint: Выберите фото из библиотеки.
+                required: true
+              - label: Что на фото
+                name: alt
+                widget: string
+                hint: "Например: Ученик решает задачу за партой у окна. Без слов «фото» и «картинка»."
+                required: true
+            summary: "{{alt}}"
+  - name: home
+    label: Главная
+    icon: home
+    description: Тексты главной страницы.
+    editor:
+      preview: false
+    files:
+      - name: home
+        label: Главная страница
+        file: content/home.json
+        format: json
+        fields:
+          - label: Заголовок вкладки главной (SEO)
+            name: title
+            widget: string
+            hint: "Текст во вкладке браузера и в поиске. Можно писать [Школа], [Адрес], [Телефон]: подставятся из настроек."
+            required: true
+          - label: Описание главной (SEO)
+            name: description
+            widget: text
+            hint: Одно-два предложения для поисковика, до 160 символов.
+            required: true
+          - label: Надпись над заголовком
+            name: eyebrow
+            widget: string
+            hint: Короткая строка над главным заголовком.
+            required: true
+          - label: Главный заголовок
+            name: h1
+            widget: string
+            hint: Самая крупная надпись на сайте.
+            required: true
+          - label: Подзаголовок
+            name: lead
+            widget: text
+            hint: Одно-два предложения под главным заголовком.
+            required: true
+          - label: Преимущества
+            name: why
+            widget: list
+            hint: Четыре карточки под первым экраном. Иконки меняются автоматически.
+            required: true
+            fields:
+              - label: Заголовок
+                name: title
+                widget: string
+                hint: "Например: Группы до 8 человек."
+                required: true
+              - label: Текст
+                name: text
+                widget: text
+                hint: Одно-два предложения.
+                required: true
+            min: 1
+            max: 4
+            summary: "{{title}}"
+          - label: Текст «О школе»
+            name: about
+            widget: text
+            hint: Абзац о школе. Можно писать [Название школы] и [Адрес].
+            required: true
+          - label: Шаги записи
+            name: steps
+            widget: list
+            hint: "Три коротких шага: как записаться."
+            required: true
+            field:
+              label: Шаг
+              name: text
+              widget: string
+          - label: Заголовки разделов
+            name: sections
+            widget: object
+            hint: Крупные заголовки блоков на главной.
+            required: true
+            collapsed: false
+            fields:
+              - label: Блок «О школе»
+                name: aboutTitle
+                widget: string
+                hint: Заголовок блока про школу.
+                required: true
+              - label: Блок «Курсы»
+                name: coursesTitle
+                widget: string
+                hint: Заголовок списка курсов.
+                required: true
+              - label: Блок «Учителя»
+                name: teachersTitle
+                widget: string
+                hint: Заголовок блока про учителей.
+                required: true
+              - label: Блок «Отзывы»
+                name: reviewsTitle
+                widget: string
+                hint: Заголовок блока с отзывами.
+                required: true
+              - label: Блок «Запись»
+                name: applyTitle
+                widget: string
+                hint: Заголовок над формой заявки.
+                required: true
+              - label: Блок «Вопросы»
+                name: faqTitle
+                widget: string
+                hint: Заголовок блока частых вопросов.
+                required: true
+  - name: pricing
+    label: Цены
+    icon: payments
+    description: Что входит в стоимость, как оплатить, скидки. Сами цены правятся в «Курсах».
+    editor:
+      preview: false
+    files:
+      - name: pricing
+        label: Страница «Цены»
+        file: content/pricing.json
+        format: json
+        fields:
+          - label: Что входит в стоимость
+            name: included
+            widget: list
+            hint: Пункты со скобками [] на сайте не выводятся, пока не заменены реальным текстом.
+            required: false
+            field:
+              label: Пункт
+              name: text
+              widget: string
+            allow_add: true
+          - label: Как оплатить
+            name: howToPay
+            widget: list
+            hint: Способы и порядок оплаты. Пункты со скобками [] на сайте не выводятся.
+            required: false
+            field:
+              label: Пункт
+              name: text
+              widget: string
+            allow_add: true
+          - label: Скидки
+            name: discounts
+            widget: list
+            hint: Блок «Скидки» появится на сайте, только если здесь есть хотя бы один пункт.
+            required: false
+            field:
+              label: Пункт
+              name: text
+              widget: string
+            allow_add: true
+  - name: subjects
+    label: Предметы
+    label_singular: Предмет
+    icon: menu_book
+    description: Математика, русский язык и другие предметы.
+    folder: content/subjects
+    extension: json
+    format: json
+    create: true
+    delete: true
+    editor: &a1
+      preview: false
+    slug: "{{title}}"
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields:
+      - order
+      - title
+    fields:
+      - &a2
+        label: Показывать на сайте
+        name: published
+        widget: boolean
+        hint: "Включено: страница появится на сайте. Выключено: черновик, на сайте её не будет."
+        required: false
+        default: true
+      - label: Название предмета
+        name: title
+        widget: string
+        hint: "Например: Математика. Из него получится адрес страницы /predmety/matematika."
+        required: true
+      - label: Порядок
+        name: order
+        widget: number
+        hint: Чем меньше число, тем выше предмет в списке.
+        required: false
+        value_type: int
+        default: 1
+        min: 0
+      - label: Заголовок страницы
+        name: h1
+        widget: string
+        hint: "Например: Курсы математики для школьников в Краснодаре. Пусто: «{Предмет} в Краснодаре»."
+        required: false
+      - label: Краткое описание
+        name: shortDescription
+        widget: text
+        hint: Одно предложение для карточки предмета, до 200 символов.
+        required: false
+      - label: Вводный текст
+        name: intro
+        widget: markdown
+        hint: Несколько абзацев о том, как устроены курсы по предмету.
+        required: false
+      - label: Как проходят занятия
+        name: howItWorks
+        widget: list
+        hint: Шаги, один пункт на строку.
+        required: false
+        field:
+          label: Шаг
+          name: text
+          widget: string
+        allow_add: true
+      - label: Что вы получите
+        name: benefits
+        widget: list
+        hint: Список результатов для ученика и родителей.
+        required: false
+        field:
+          label: Пункт
+          name: text
+          widget: string
+        allow_add: true
+      - &a3
+        label: SEO (для поисковиков)
+        name: seo
+        widget: object
+        hint: Необязательно. Если пусто, сайт подставит заголовок и описание автоматически.
+        required: false
+        collapsed: true
+        fields:
+          - label: SEO-заголовок
+            name: title
+            widget: string
+            hint: "Заголовок во вкладке браузера и в поиске, до 60 символов. Пример: «Математика 5–9 класс в Краснодаре»."
+            required: false
+          - label: SEO-описание
+            name: description
+            widget: text
+            hint: "Краткое описание для поиска, 70–160 символов: чем курс полезен и сколько стоит."
+            required: false
+  - name: courses
+    label: Курсы
+    label_singular: Курс
+    icon: school
+    description: Курсы с ценой, форматом, длительностью, фото и программой.
+    folder: content/courses
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    editor: *a1
+    slug: "{{subject}}-{{level}}"
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields:
+      - order
+      - title
+    fields:
+      - *a2
+      - label: Данные не подтверждены (заглушка)
+        name: isPlaceholder
+        widget: boolean
+        hint: "Включено: вместо цены на сайте показывается [Цена]. Когда впишете реальные данные, выключите."
+        required: false
+        default: false
+      - label: Название курса
+        name: title
+        widget: string
+        hint: "Например: Математика ОГЭ. От 5 до 100 символов."
+        required: true
+      - label: Предмет
+        name: subject
+        widget: relation
+        hint: К какому предмету относится курс.
+        required: true
+        collection: subjects
+        value_field: "{{slug}}"
+        search_fields:
+          - title
+        display_fields:
+          - title
+      - label: Уровень
+        name: level
+        widget: select
+        hint: Класс или экзамен. Попадает в адрес страницы курса.
+        required: true
+        options:
+          - label: Начальная школа (1–4 класс)
+            value: 1-4-klass
+          - label: Школьная программа 5–9
+            value: 5-9-klass
+          - label: Школьная программа 10–11
+            value: 10-11-klass
+          - label: ОГЭ
+            value: oge
+          - label: ЕГЭ
+            value: ege
+          - label: ЕГЭ профильный
+            value: ege-profil
+          - label: ЕГЭ базовый
+            value: ege-baza
+      - label: Тип уровня
+        name: levelKind
+        widget: select
+        hint: "Класс или экзамен: от этого зависит надпись на карточке."
+        required: true
+        options:
+          - label: Класс
+            value: class
+          - label: Экзамен
+            value: exam
+      - label: Заголовок страницы
+        name: h1
+        widget: string
+        hint: "Пусто: берётся название курса."
+        required: false
+      - label: Краткое описание (карточка)
+        name: shortDescription
+        widget: text
+        hint: Одно предложение для карточки на главной, до 200 символов.
+        required: false
+      - label: Обложка курса
+        name: image
+        widget: image
+        hint: "Горизонтальное фото 3:2, реальное, без нейросетевых артефактов. Загрузите фото: оно сожмётся автоматически при публикации сайта."
+        required: false
+      - label: Учителя курса
+        name: teachers
+        widget: relation
+        hint: Выберите учителей, которые ведут этот курс.
+        required: false
+        collection: teachers
+        value_field: "{{slug}}"
+        search_fields:
+          - fullName
+        display_fields:
+          - fullName
+        multiple: true
+      - label: Форматы
+        name: formats
+        widget: select
+        hint: "Как проходят занятия: можно выбрать несколько."
+        required: false
+        options:
+          - label: Группа
+            value: group
+          - label: Индивидуально
+            value: individual
+          - label: Онлайн
+            value: online
+        multiple: true
+        default: []
+      - label: Цена, руб.
+        name: price
+        widget: number
+        hint: "Целое число без пробелов, например 1500. Пока не подтверждена: оставьте пустым и включите «заглушку»."
+        required: false
+        value_type: int
+        min: 1
+      - label: За что цена
+        name: priceUnit
+        widget: select
+        hint: Цена за одно занятие, за месяц или за весь курс.
+        required: false
+        options:
+          - label: За занятие
+            value: lesson
+          - label: В месяц
+            value: month
+          - label: За курс
+            value: course
+        default: lesson
+      - label: Длительность занятия, минут
+        name: lessonMinutes
+        widget: number
+        hint: От 30 до 180, например 90.
+        required: false
+        value_type: int
+        min: 30
+        max: 180
+      - label: Занятий в неделю
+        name: lessonsPerWeek
+        widget: number
+        hint: От 1 до 7.
+        required: false
+        value_type: int
+        min: 1
+        max: 7
+      - label: Длительность курса, месяцев
+        name: courseMonths
+        widget: number
+        hint: От 1 до 12.
+        required: false
+        value_type: int
+        min: 1
+        max: 12
+      - label: Максимум человек в группе
+        name: groupSizeMax
+        widget: number
+        hint: От 1 до 30.
+        required: false
+        value_type: int
+        min: 1
+        max: 30
+      - label: Есть пробное занятие
+        name: trialAvailable
+        widget: boolean
+        hint: Показывать, что можно прийти на пробное.
+        required: false
+        default: true
+      - label: Результат курса
+        name: result
+        widget: text
+        hint: Что получит ученик в конце. Не обещайте баллов, которых не можете гарантировать.
+        required: false
+      - label: Порядок
+        name: order
+        widget: number
+        hint: Чем меньше число, тем выше курс в списке.
+        required: false
+        value_type: int
+        default: 1
+      - label: Для кого курс
+        name: audience
+        widget: list
+        hint: "Один пункт на строку: кому подойдёт курс."
+        required: false
+        field:
+          label: Пункт
+          name: text
+          widget: string
+        allow_add: true
+      - label: Программа
+        name: programme
+        widget: list
+        hint: Темы курса по порядку.
+        required: false
+        fields:
+          - label: Тема
+            name: title
+            widget: string
+            hint: Короткий заголовок темы.
+            required: true
+          - label: Пояснение
+            name: text
+            widget: text
+            hint: "Необязательно: одно-два предложения о теме."
+            required: false
+        summary: "{{title}}"
+      - label: Формат и цена (строки)
+        name: formatInfo
+        widget: list
+        hint: "Строки вроде «Группа до 8 человек», «Стоимость: от 1500 ₽ за занятие». Значения в [] на сайте показываются как заглушки."
+        required: false
+        field:
+          label: Строка
+          name: text
+          widget: string
+        allow_add: true
+      - label: Как начать
+        name: steps
+        widget: list
+        hint: Шаги записи на курс.
+        required: false
+        field:
+          label: Шаг
+          name: text
+          widget: string
+        allow_add: true
+      - *a3
+      - label: Описание курса
+        name: body
+        widget: markdown
+        hint: "Вводный текст страницы курса (для поиска): 3–5 предложений о том, кому и чем полезен курс."
+        required: true
+  - name: teachers
+    label: Учителя
+    label_singular: Учитель
+    icon: person
+    description: "Карточки учителей: фото, стаж, образование, биография."
+    folder: content/teachers
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    editor: *a1
+    slug: "{{fullName}}"
+    identifier_field: fullName
+    summary: "{{fullName}}"
+    fields:
+      - label: Данные проверены, показывать на сайте
+        name: published
+        widget: boolean
+        hint: Включайте только когда фото, стаж и биография подтверждены самим учителем.
+        required: false
+        default: false
+      - label: ФИО
+        name: fullName
+        widget: string
+        hint: "Фамилия, имя и отчество. Из них получится адрес страницы. Пока не знаете: [Имя Фамилия]."
+        required: true
+      - label: Фото
+        name: photo
+        widget: image
+        hint: "Необязательно. Портрет или фото на занятии, настоящее. Пока нет: на сайте покажется заглушка."
+        required: false
+      - label: Должность
+        name: position
+        widget: string
+        hint: "Например: Учитель математики высшей категории."
+        required: false
+      - label: Предметы
+        name: subjects
+        widget: relation
+        hint: Какие предметы ведёт учитель.
+        required: true
+        collection: subjects
+        value_field: "{{slug}}"
+        search_fields:
+          - title
+        display_fields:
+          - title
+        multiple: true
+        min: 1
+      - label: Стаж, лет
+        name: experienceYears
+        widget: number
+        hint: Целое число от 0 до 60.
+        required: false
+        value_type: int
+        min: 0
+        max: 60
+      - label: Образование
+        name: education
+        widget: list
+        hint: Вуз, специальность, год окончания.
+        required: false
+        fields:
+          - label: Учебное заведение
+            name: institution
+            widget: string
+            hint: "Например: КубГУ. Пока не знаете: [Вуз, год]."
+            required: true
+          - label: Специальность
+            name: speciality
+            widget: string
+            hint: "Например: Математика."
+            required: false
+          - label: Год окончания
+            name: yearTo
+            widget: number
+            hint: От 1950 до текущего года.
+            required: false
+            value_type: int
+            min: 1950
+        summary: "{{institution}}"
+      - label: Достижения
+        name: achievements
+        widget: list
+        hint: "Только проверяемые: добавьте ссылку на источник."
+        required: false
+        fields:
+          - label: Достижение
+            name: text
+            widget: string
+            hint: "Что именно, например: Эксперт ЕГЭ по математике."
+            required: true
+          - label: Год
+            name: year
+            widget: number
+            hint: Когда получено.
+            required: false
+            value_type: int
+          - label: Ссылка на источник
+            name: sourceUrl
+            widget: string
+            hint: Где можно проверить (https://...).
+            required: false
+        summary: "{{text}}"
+      - label: Цитата
+        name: quote
+        widget: text
+        hint: Короткая фраза от учителя, до 250 символов.
+        required: false
+      - label: Соцсети
+        name: socialLinks
+        widget: list
+        hint: Страницы учителя, если он согласен их показать.
+        required: false
+        fields:
+          - label: Тип
+            name: type
+            widget: select
+            hint: Какая соцсеть.
+            required: true
+            options:
+              - label: ВКонтакте
+                value: vk
+              - label: Telegram
+                value: telegram
+              - label: Другое
+                value: other
+          - label: Ссылка
+            name: url
+            widget: string
+            hint: Начинается с https://
+            required: true
+        summary: "{{type}}"
+      - *a3
+      - label: Биография
+        name: body
+        widget: markdown
+        hint: "Рассказ об учителе: опыт, подход к занятиям. Минимум 300 символов для публикации."
+        required: false
+  - name: reviews
+    label: Отзывы
+    label_singular: Отзыв
+    icon: reviews
+    description: Отзывы родителей и учеников. Публикуйте только с согласия автора.
+    folder: content/reviews
+    extension: json
+    format: json
+    create: true
+    delete: true
+    editor: *a1
+    slug: "{{reviewDate}}-{{authorName}}"
+    identifier_field: authorName
+    summary: "{{authorName}}: {{rating}}"
+    fields:
+      - label: Показывать на сайте
+        name: published
+        widget: boolean
+        hint: Включайте только если автор согласен на публикацию отзыва.
+        required: false
+        default: false
+      - label: Автор
+        name: authorName
+        widget: string
+        hint: "Имя, как оно будет на сайте. Например: Анна, мама ученика 9 класса."
+        required: true
+      - label: Кто автор
+        name: authorRole
+        widget: select
+        hint: Родитель или ученик.
+        required: true
+        options:
+          - label: Ученик
+            value: student
+          - label: Родитель
+            value: parent
+      - label: Курс
+        name: course
+        widget: relation
+        hint: О каком курсе отзыв. Нужно выбрать курс или учителя.
+        required: false
+        collection: courses
+        value_field: "{{slug}}"
+        search_fields:
+          - title
+        display_fields:
+          - title
+      - label: Учитель
+        name: teacher
+        widget: relation
+        hint: О каком учителе отзыв.
+        required: false
+        collection: teachers
+        value_field: "{{slug}}"
+        search_fields:
+          - fullName
+        display_fields:
+          - fullName
+      - label: Текст отзыва
+        name: text
+        widget: text
+        hint: От 30 до 2000 символов. Текст автора без правок смысла.
+        required: true
+      - label: Оценка
+        name: rating
+        widget: number
+        hint: Целое число от 1 до 5.
+        required: true
+        value_type: int
+        min: 1
+        max: 5
+      - label: Дата отзыва
+        name: reviewDate
+        widget: datetime
+        hint: Когда оставлен отзыв. Не из будущего.
+        required: true
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        picker_utc: true
+      - label: Где оставлен
+        name: source
+        widget: select
+        hint: Источник отзыва.
+        required: false
+        options:
+          - label: Сайт
+            value: site
+          - label: Яндекс
+            value: yandex
+          - label: 2ГИС
+            value: 2gis
+          - label: Google
+            value: google
+          - label: ВКонтакте
+            value: vk
+      - label: Ссылка на оригинал
+        name: sourceUrl
+        widget: string
+        hint: "Если отзыв с другой площадки: ссылка на него (https://...)."
+        required: false
+      - label: Есть согласие автора
+        name: consent
+        widget: boolean
+        hint: Подтвердите, что автор разрешил опубликовать отзыв.
+        required: false
+        default: false
+  - name: faq
+    label: Вопросы (FAQ)
+    label_singular: Вопрос
+    icon: help
+    description: "Частые вопросы: общие, по предмету или по курсу."
+    folder: content/faq
+    extension: json
+    format: json
+    create: true
+    delete: true
+    editor: *a1
+    slug: "{{scope}}-{{question}}"
+    identifier_field: question
+    summary: "{{question}}"
+    sortable_fields:
+      - order
+      - question
+    fields:
+      - label: Вопрос
+        name: question
+        widget: string
+        hint: Как спросил бы родитель. От 5 до 250 символов.
+        required: true
+      - label: Ответ
+        name: answer
+        widget: markdown
+        hint: Короткий честный ответ. Условия, которые пока неизвестны, пишите в [] .
+        required: true
+      - label: Где показывать
+        name: scope
+        widget: select
+        hint: "Общий: страница /faq. Предмет или курс: на странице этого предмета или курса."
+        required: true
+        options:
+          - label: Общий
+            value: global
+          - label: Предмет
+            value: subject
+          - label: Курс
+            value: course
+        default: global
+      - label: Предметы
+        name: subjects
+        widget: relation
+        hint: Заполните, если выбрано «Предмет».
+        required: false
+        collection: subjects
+        value_field: "{{slug}}"
+        search_fields:
+          - title
+        display_fields:
+          - title
+        multiple: true
+      - label: Курсы
+        name: courses
+        widget: relation
+        hint: Заполните, если выбрано «Курс».
+        required: false
+        collection: courses
+        value_field: "{{slug}}"
+        search_fields:
+          - title
+        display_fields:
+          - title
+        multiple: true
+      - label: Рубрика на странице /faq
+        name: category
+        widget: select
+        hint: В какой раздел попадёт вопрос.
+        required: false
+        options:
+          - label: Запись и пробное занятие
+            value: booking
+          - label: Оплата и документы
+            value: payment
+          - label: Занятия
+            value: lessons
+          - label: Онлайн-формат
+            value: online
+          - label: Другое
+            value: other
+        default: other
+      - label: Показывать на странице /faq
+        name: showOnFaqPage
+        widget: boolean
+        hint: "Выключено: вопрос виден только на странице предмета или курса."
+        required: false
+        default: true
+      - label: Порядок
+        name: order
+        widget: number
+        hint: Чем меньше число, тем выше вопрос.
+        required: false
+        value_type: int
+        default: 1
+  - name: posts
+    label: Статьи блога
+    label_singular: Статья
+    icon: article
+    description: Полезные статьи для родителей и школьников.
+    folder: content/posts
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    editor: *a1
+    slug: "{{title}}"
+    identifier_field: title
+    summary: "{{title}}"
+    sortable_fields:
+      - publishedAt
+      - title
+    fields:
+      - *a2
+      - label: Заголовок
+        name: title
+        widget: string
+        hint: От 10 до 120 символов. Из него получится адрес статьи.
+        required: true
+      - label: Анонс
+        name: excerpt
+        widget: text
+        hint: "От 50 до 300 символов: о чём статья, показывается в списке."
+        required: true
+      - label: Рубрика
+        name: category
+        widget: select
+        hint: Раздел блога.
+        required: true
+        options:
+          - label: ЕГЭ
+            value: ege
+          - label: ОГЭ
+            value: oge
+          - label: Школа
+            value: school
+          - label: Родителям
+            value: parents
+          - label: Новости
+            value: news
+      - label: Автор
+        name: author
+        widget: relation
+        hint: Учитель, от лица которого публикуется статья.
+        required: true
+        collection: teachers
+        value_field: "{{slug}}"
+        search_fields:
+          - fullName
+        display_fields:
+          - fullName
+      - label: Обложка
+        name: cover
+        widget: image
+        hint: Горизонтальное реальное фото. Тяжёлые файлы сайт сожмёт сам.
+        required: true
+      - label: Связанные предметы
+        name: relatedSubjects
+        widget: relation
+        hint: "Необязательно: предметы, о которых статья."
+        required: false
+        collection: subjects
+        value_field: "{{slug}}"
+        search_fields:
+          - title
+        display_fields:
+          - title
+        multiple: true
+      - label: Связанные курсы
+        name: relatedCourses
+        widget: relation
+        hint: "Необязательно: курсы, которые стоит показать под статьёй."
+        required: false
+        collection: courses
+        value_field: "{{slug}}"
+        search_fields:
+          - title
+        display_fields:
+          - title
+        multiple: true
+      - label: Дата публикации
+        name: publishedAt
+        widget: datetime
+        hint: Статья появится на сайте не раньше этой даты. Можно выбрать будущую.
+        required: true
+      - *a3
+      - label: Текст статьи
+        name: body
+        widget: markdown
+        hint: Заголовки второго и третьего уровня, абзацы, списки. Если указываете факты и даты экзаменов, сверяйте с ФИПИ.
+        required: true
+  - name: schedule
+    label: Расписание
+    label_singular: Занятие
+    icon: event
+    description: "Занятия по дням недели: курс, учитель, время, место."
+    folder: content/schedule
+    extension: json
+    format: json
+    create: true
+    delete: true
+    editor: *a1
+    slug: "{{course}}-{{dayOfWeek}}-{{timeStart}}"
+    identifier_field: course
+    summary: "{{course}} {{dayOfWeek}} {{timeStart}}"
+    fields:
+      - label: Курс
+        name: course
+        widget: relation
+        hint: Какой курс проходит в это время.
+        required: true
+        collection: courses
+        value_field: "{{slug}}"
+        search_fields:
+          - title
+        display_fields:
+          - title
+      - label: Учитель
+        name: teacher
+        widget: relation
+        hint: Учитель должен вести этот курс.
+        required: true
+        collection: teachers
+        value_field: "{{slug}}"
+        search_fields:
+          - fullName
+        display_fields:
+          - fullName
+      - label: День недели
+        name: dayOfWeek
+        widget: select
+        hint: Когда проходит занятие.
+        required: true
+        options: *a4
+      - label: Начало
+        name: timeStart
+        widget: string
+        hint: Формат ЧЧ:ММ, например 16:30.
+        required: true
+        pattern:
+          - ^([01]\d|2[0-3]):[0-5]\d$
+          - Формат ЧЧ:ММ, например 16:30
+      - label: Окончание
+        name: timeEnd
+        widget: string
+        hint: Формат ЧЧ:ММ, позже начала.
+        required: true
+        pattern:
+          - ^([01]\d|2[0-3]):[0-5]\d$
+          - Формат ЧЧ:ММ, например 18:00
+      - label: Место
+        name: place
+        widget: select
+        hint: Очно в школе или онлайн.
+        required: true
+        options:
+          - label: Офис
+            value: office
+          - label: Онлайн
+            value: online
+      - label: Кабинет
+        name: room
+        widget: string
+        hint: Обязателен для очных занятий.
+        required: false
+      - label: Всего мест
+        name: seatsTotal
+        widget: number
+        hint: Размер группы.
+        required: false
+        value_type: int
+        min: 1
+      - label: Свободных мест
+        name: seatsFree
+        widget: number
+        hint: Сколько мест осталось. Не больше, чем всего мест.
+        required: true
+        value_type: int
+        min: 0
+        default: 0
+      - label: Название группы
+        name: groupLabel
+        widget: string
+        hint: "Например: Группа А."
+        required: false
+      - label: Дата старта
+        name: startDate
+        widget: datetime
+        hint: Когда начинается набор или курс.
+        required: false
+        date_format: YYYY-MM-DD
+        time_format: false
+        format: YYYY-MM-DD
+        picker_utc: true
+      - label: Показывать в расписании
+        name: isActive
+        widget: boolean
+        hint: Выключите, если группа закрыта.
+        required: false
+        default: true
+      - label: Заглушка (время не подтверждено)
+        name: isPlaceholder
+        widget: boolean
+        hint: "Включено: расписание на сайте не показывается. Когда впишете реальные данные, выключите."
+        required: false
+        default: false

@@ -1,0 +1,12 @@
+{
+  "question": "Сколько работ пишем за курс?",
+  "answer": "Количество изложений и сочинений за курс: [N]. Точное число уточнить.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

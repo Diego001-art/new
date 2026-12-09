@@ -1,0 +1,12 @@
+{
+  "question": "Нужна ли домашняя работа?",
+  "answer": "Задания небольшие и разбираются на следующем занятии. Объём: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

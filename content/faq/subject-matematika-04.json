@@ -1,0 +1,12 @@
+{
+  "question": "Сколько занятий в неделю?",
+  "answer": "[Частота], длительность занятия [длительность].",
+  "scope": "subject",
+  "subjects": [
+    "matematika"
+  ],
+  "courses": [],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

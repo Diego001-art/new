@@ -1,0 +1,12 @@
+{
+  "question": "Что делать, если ребёнок пишет медленно?",
+  "answer": "Скорость растёт постепенно: сначала короткие работы, потом полные, с таймером.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 5
+}

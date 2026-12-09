@@ -87,7 +87,7 @@ export function About({ settings }: { settings: SiteSetting }) {
       <div className={`${u.container} ${s.aboutGrid}`}>
         <div className={s.aboutText}>
           <p className={u.eyebrow}>О школе</p>
-          <h2 id="about-h">Занимаемся со школьниками Краснодара</h2>
+          <h2 id="about-h">{HOME.sections.aboutTitle}</h2>
           <p>
             <Todo text={text} />
           </p>
@@ -109,7 +109,7 @@ const levelBadge = (c: Course) =>
 export function CourseCard({ course: c, trialPath }: { course: Course; trialPath?: string }) {
   const subj = subjectOf(c)
   const href = subj ? `/predmety/${subj.slug}/${c.slug}` : '/predmety'
-  const desc = c.shortDescription || lexicalToText(c.description) || (subj ? HOME.courseDesc[`${subj.slug}/${c.slug}`] : '') || ''
+  const desc = c.shortDescription || lexicalToText(c.description) || ''
   const priceKnown = !c.isPlaceholder && c.price
   return (
     <article className={s.card}>
@@ -141,7 +141,7 @@ export function Courses({ courses }: { courses: Course[] }) {
       <div className={u.container}>
         <div className={u.sectionHead}>
           <p className={u.eyebrow}>Предметы</p>
-          <h2 id="courses-h">Курсы по математике и русскому языку</h2>
+          <h2 id="courses-h">{HOME.sections.coursesTitle}</h2>
           <p>Выберите класс или экзамен. На каждый курс можно записаться на пробное занятие.</p>
         </div>
         <div className={s.cards}>
@@ -214,7 +214,7 @@ export function Teachers({ teachers }: { teachers: Teacher[] }) {
       <div className={u.container}>
         <div className={u.sectionHead}>
           <p className={u.eyebrow}>Учителя</p>
-          <h2 id="teachers-h">Кто будет заниматься с вашим ребёнком</h2>
+          <h2 id="teachers-h">{HOME.sections.teachersTitle}</h2>
         </div>
         <div className={s.teachers}>
           {teachers.map((t) => (
@@ -264,7 +264,7 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
       <div className={u.container}>
         <div className={u.sectionHead}>
           <p className={u.eyebrow}>Отзывы</p>
-          <h2 id="reviews-h">Что говорят родители и ученики</h2>
+          <h2 id="reviews-h">{HOME.sections.reviewsTitle}</h2>
         </div>
         <div className={s.reviews}>
           {reviews.map((r) => (
@@ -282,7 +282,7 @@ export function Apply({ settings, courses, preselect, alt }: { settings: SiteSet
       <div className={`${u.container} ${s.applyGrid}`}>
         <div>
           <p className={u.eyebrow}>Запись</p>
-          <h2 id="apply-h">Запишитесь на пробное занятие</h2>
+          <h2 id="apply-h">{HOME.sections.applyTitle}</h2>
           <p className={s.applyLead}>Оставьте телефон. Администратор перезвонит в рабочее время, подберёт группу и время.</p>
           <ul className={s.applyList}>
             {HOME.steps.map((t, i) => {
@@ -391,7 +391,7 @@ export function FaqBlock({ faq, settings }: { faq: Faq[]; settings: SiteSetting 
       <div className={u.container}>
         <div className={u.sectionHead}>
           <p className={u.eyebrow}>Вопросы</p>
-          <h2 id="faq-h">Частые вопросы</h2>
+          <h2 id="faq-h">{HOME.sections.faqTitle}</h2>
         </div>
         <div className={s.faqWrap}>
           <div className={s.faq}>

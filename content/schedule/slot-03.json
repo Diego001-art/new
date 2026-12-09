@@ -1,0 +1,11 @@
+{
+  "course": "matematika-ege-profil",
+  "teacher": "uchitel-1",
+  "dayOfWeek": "fri",
+  "timeStart": "10:00",
+  "timeEnd": "11:00",
+  "place": "online",
+  "seatsFree": 0,
+  "isActive": true,
+  "isPlaceholder": true
+}

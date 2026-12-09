@@ -1,0 +1,12 @@
+{
+  "question": "Что делать, если ребёнок отстаёт?",
+  "answer": "На диагностике учитель определит, нужна ли подготовка за прошлый год.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

@@ -1,0 +1,12 @@
+{
+  "question": "Что делать, если ребёнок пропустил занятие?",
+  "answer": "Пропущенную тему разбираем в [формат отработки, уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

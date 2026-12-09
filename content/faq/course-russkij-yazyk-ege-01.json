@@ -1,0 +1,12 @@
+{
+  "question": "Нужен ли список литературы для сочинения?",
+  "answer": "Да. Список аргументов из литературы учитель даёт на первом занятии.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

@@ -1,0 +1,10 @@
+{
+  "question": "Сколько учеников в группе?",
+  "answer": "До [N] человек. Больше в группу не набираем.",
+  "scope": "global",
+  "subjects": [],
+  "courses": [],
+  "category": "lessons",
+  "showOnFaqPage": true,
+  "order": 9
+}

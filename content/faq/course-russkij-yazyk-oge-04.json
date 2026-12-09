@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли записаться в конце 9 класса?",
+  "answer": "Да, если до экзамена остаётся [срок]. Набор в группы идёт до [дата].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

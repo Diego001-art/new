@@ -1,0 +1,12 @@
+{
+  "question": "Сколько заданий и баллов?",
+  "answer": "Число заданий и первичные баллы смотрите в спецификации ФИПИ [год]. Структуру экзамена разбираем на первом занятии.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-ege-profil"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

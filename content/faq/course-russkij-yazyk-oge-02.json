@@ -1,0 +1,12 @@
+{
+  "question": "Как проверяются сочинения?",
+  "answer": "Учитель проверяет по критериям экзамена и отмечает, что нужно исправить.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

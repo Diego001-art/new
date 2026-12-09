@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли пользоваться калькулятором?",
+  "answer": "На ОГЭ по математике калькулятор не используется. Проверить по спецификации ФИПИ [год].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

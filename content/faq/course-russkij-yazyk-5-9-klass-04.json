@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли прийти на пробное, если ребёнок уже занимался с другим репетитором?",
+  "answer": "Да. Учитель попросит короткий диктант и посмотрит, какие правила даются с трудом.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "russkij-yazyk-5-9-klass"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

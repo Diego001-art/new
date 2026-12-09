@@ -1,0 +1,12 @@
+{
+  "question": "Есть ли гарантия баллов?",
+  "answer": "Нет. Курс даёт практику и разбор ошибок, а результат зависит от домашних занятий ученика.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "matematika-ege-profil"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 5
+}
