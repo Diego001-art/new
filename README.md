@@ -111,3 +111,7 @@ import { s3Storage } from '@payloadcms/storage-s3'
 ## Заметки
 - Редирект-плагин подключён; доставка редиректов в middleware — отдельная задача.
 - Файлы загрузок лежат в `./media` (в git не попадают).
+
+## Превью на GitHub Pages
+
+Папка `preview/` содержит статичную копию сайта (без JS, форм и админки, данные-заглушки). Workflow `.github/workflows/pages.yml` публикует её на GitHub Pages при каждом пуше в `main`, который меняет `preview/`. Ссылка: https://diego001-art.github.io/new/
