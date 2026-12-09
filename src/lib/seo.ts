@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { Course, Faq, Subject, Teacher } from '../payload-types'
-import { SITE_URL, priceUnitLabel } from './constants'
+import { NOINDEX_SITE, SITE_URL, priceUnitLabel } from './constants'
 import { lexicalToText } from './lexical'
 import { getSettings, isTodo } from './site'
 
@@ -14,10 +14,32 @@ async function schoolName(): Promise<string | null> {
   return isTodo(s.name) ? null : s.name
 }
 
-export async function buildMetadata(args: { seo: SeoLike; path: string; title: string; description: string }): Promise<Metadata> {
+const TITLE_MAX = 60
+const SUFFIX_RE = /\s+[—–|-]\s+\[Школа\]$/
+
+/** Обрезка по границе слова: без «хвоста» из полуслова, с многоточием. */
+export function truncateWords(text: string, max = TITLE_MAX): string {
+  if (text.length <= max) return text
+  const cut = text.slice(0, max - 1)
+  const at = cut.lastIndexOf(' ')
+  return `${(at > max / 2 ? cut.slice(0, at) : cut).replace(/[\s,;:—–-]+$/, '')}…`
+}
+
+/**
+ * Автозаголовок ≤60 символов: если вместе с « — [Школа]» длиннее, суффикс отбрасывается;
+ * если и без суффикса длинно, режем по слову. Заданный редактором seo.title не трогаем.
+ */
+export function fitTitle(raw: string, school: string | null): string {
+  const sub = (t: string) => (school ? t.replace('[Школа]', school) : t)
+  const full = sub(raw)
+  if (full.length <= TITLE_MAX) return full
+  return truncateWords(raw.replace(SUFFIX_RE, '').replace('[Школа]', school ?? '[Школа]').trim())
+}
+
+export async function buildMetadata(args: { seo: SeoLike; path: string; title: string; description: string; ownOgImage?: boolean }): Promise<Metadata> {
   const school = await schoolName()
   const sub = (t: string) => (school ? t.replace('[Школа]', school) : t)
-  const title = sub(args.seo?.title || args.title)
+  const title = args.seo?.title ? sub(args.seo.title) : fitTitle(args.title, school)
   const description = sub(args.seo?.description || args.description)
   const c = args.seo?.canonical
   const url = c ? (c.startsWith('/') ? `${SITE_URL}${c}` : c) : `${SITE_URL}${args.path}`
@@ -26,7 +48,7 @@ export async function buildMetadata(args: { seo: SeoLike; path: string; title: s
     title: { absolute: title },
     description,
     alternates: { canonical: url },
-    robots: args.seo?.noindex ? { index: false, follow: true } : undefined,
+    robots: NOINDEX_SITE ? { index: false, follow: false } : args.seo?.noindex ? { index: false, follow: true } : undefined,
     openGraph: {
       type: 'website',
       locale: 'ru_RU',
@@ -34,7 +56,8 @@ export async function buildMetadata(args: { seo: SeoLike; path: string; title: s
       title,
       description,
       siteName: school ?? undefined,
-      ...(og && { images: [{ url: og }] }),
+      // у страницы нет своей картинки (opengraph-image рядом с page): общая карточка 1200×630
+      ...((og || !args.ownOgImage) && { images: [{ url: og || '/og/default', width: 1200, height: 630 }] }),
     },
   }
 }
@@ -60,7 +83,10 @@ export function courseFallback(course: Course, subject: Subject): { title: strin
 
 export type Crumb = { name: string; href: string }
 
-export function breadcrumbJsonLd(items: Crumb[]) {
+/** Элементы с заглушкой в [] в разметку не попадают (на странице крошки остаются); меньше двух элементов — разметки нет. */
+export function breadcrumbJsonLd(all: Crumb[]) {
+  const items = all.filter((c) => !hasTodo(c.name))
+  if (items.length < 2) return null
   return {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',

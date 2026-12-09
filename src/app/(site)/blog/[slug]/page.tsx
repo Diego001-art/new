@@ -50,6 +50,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
     path: `/blog/${post.slug}`,
     title: `${post.title} — [Школа]`,
     description: post.excerpt.slice(0, 160),
+    ownOgImage: true,
   })
 }
 

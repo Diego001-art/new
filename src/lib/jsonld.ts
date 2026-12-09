@@ -7,8 +7,10 @@ const DAY_URL: Record<string, string> = {
 }
 
 /** EducationalOrganization + LocalBusiness. Поля-заглушки в [] пропускаются. */
+/** Без названия (заглушка) блок не выводится вовсе: Organization без name невалидна для Google. */
 export function organizationJsonLd(s: SiteSetting) {
   const ok = (v?: string | null): v is string => !!v && !isTodo(v)
+  if (!ok(s.name)) return null
   const a = s.address
   const address = {
     '@type': 'PostalAddress',
@@ -29,12 +31,12 @@ export function organizationJsonLd(s: SiteSetting) {
     '@type': ['EducationalOrganization', 'LocalBusiness'],
     '@id': `${SITE_URL}/#organization`,
     url: SITE_URL,
-    ...(ok(s.name) && { name: s.name }),
+    name: s.name,
     ...(ok(s.legalName) && { legalName: s.legalName }),
     ...(ok(s.phone) && { telephone: s.phone }),
     ...(ok(s.email) && { email: s.email }),
     ...(s.foundedYear && { foundingDate: String(s.foundedYear) }),
-    ...(Object.keys(address).length > 2 && { address }),
+    ...(ok(a?.street) && { address }),
     ...(s.geo?.lat != null && s.geo?.lng != null && {
       geo: { '@type': 'GeoCoordinates', latitude: s.geo.lat, longitude: s.geo.lng },
     }),

@@ -29,6 +29,10 @@ const dirname = path.dirname(filename)
 const uri = process.env.DATABASE_URI || 'file:./dev.db'
 const isPostgres = /^postgres(ql)?:\/\//.test(uri)
 
+const invalidateRedirects = () => {
+  import('next/cache').then((m) => m.revalidateTag('redirects', 'max')).catch(() => {})
+}
+
 export default buildConfig({
   admin: {
     user: Users.slug,
@@ -56,10 +60,13 @@ export default buildConfig({
         hooks: {
           afterChange: [
             ({ doc }) => {
-              try {
-                // eslint-disable-next-line @typescript-eslint/no-require-imports
-                import('next/cache').then((m) => m.revalidateTag('redirects', 'max')).catch(() => {})
-              } catch {}
+              invalidateRedirects()
+              return doc
+            },
+          ],
+          afterDelete: [
+            ({ doc }) => {
+              invalidateRedirects()
               return doc
             },
           ],

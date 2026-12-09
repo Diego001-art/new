@@ -42,7 +42,8 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const teacher = await getTeacher(slug)
   if (!teacher) return {}
   const subjects = (teacher.subjects ?? []).map((s) => (typeof s === 'object' ? s.title.toLowerCase() : '')).filter(Boolean).join(', ')
-  const who = isTodo(teacher.fullName) ? 'Учитель' : teacher.fullName
+  // у заглушки имени различитель — slug, чтобы title/description не дублировались
+  const who = isTodo(teacher.fullName) ? `Учитель ${teacher.slug}` : teacher.fullName
   const years = teacher.experienceYears != null ? ` Стаж ${teacher.experienceYears} ${yearsWord(teacher.experienceYears)}.` : ''
   return buildMetadata({
     seo: { ...teacher.seo, ogImage: teacher.seo?.ogImage || teacher.photo },

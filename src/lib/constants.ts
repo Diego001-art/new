@@ -1,4 +1,7 @@
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000').replace(/\/+$/, '')
+
+/** Не прод-домен (localhost) или задан NOINDEX=1: закрываем сайт от индексации (стейджинг). */
+export const NOINDEX_SITE = /localhost|127\.0\.0\.1/.test(SITE_URL) || process.env.NOINDEX === '1'
 
 export const LEVELS = [
   { label: 'Начальная школа (1–4 класс)', value: '1-4-klass' },

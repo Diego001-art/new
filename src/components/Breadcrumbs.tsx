@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ChevronRight } from 'lucide-react'
 import { breadcrumbJsonLd, type Crumb } from '../lib/seo'
+import { JsonLd } from './JsonLd'
 import s from './breadcrumbs.module.css'
 
 /** Видимые хлебные крошки + JSON-LD BreadcrumbList. Последний элемент — текущая страница без ссылки. */
@@ -20,7 +21,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
           })}
         </ol>
       </nav>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd(items)).replace(/</g, '\\u003c') }} />
+      <JsonLd data={breadcrumbJsonLd(items)} />
     </>
   )
 }

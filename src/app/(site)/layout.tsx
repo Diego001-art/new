@@ -1,11 +1,18 @@
 import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
-import { SITE_URL } from '../../lib/constants'
+import { NOINDEX_SITE, SITE_URL } from '../../lib/constants'
 import { SiteChrome } from '../../components/SiteChrome'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: 'Школа [Название школы]',
+  // стейджинг (localhost или NOINDEX=1): закрыто от индексации на всех страницах
+  ...(NOINDEX_SITE && { robots: { index: false, follow: false } }),
+  // подтверждение прав в Яндекс.Вебмастере и Google Search Console (мета-теги из env)
+  verification: {
+    ...(process.env.NEXT_PUBLIC_YANDEX_VERIFICATION && { yandex: process.env.NEXT_PUBLIC_YANDEX_VERIFICATION }),
+    ...(process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION && { google: process.env.NEXT_PUBLIC_GOOGLE_VERIFICATION }),
+  },
 }
 
 export const viewport: Viewport = { themeColor: '#0F2A5C' }

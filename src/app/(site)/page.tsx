@@ -4,6 +4,7 @@ import { getSettings, isTodo } from '../../lib/site'
 import { getCourses, getFaq, getReviews, getTeachers } from '../../lib/home-data'
 import { HOME } from '../../components/home/content'
 import { Hero, Advantages, About, Courses, Stats, Teachers, Reviews, Apply, FaqBlock } from '../../components/home/Sections'
+import { JsonLd } from '../../components/JsonLd'
 import { organizationJsonLd } from '../../lib/jsonld'
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -36,7 +37,7 @@ export default async function HomePage() {
   const jsonLd = organizationJsonLd(settings)
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }} />
+      <JsonLd data={jsonLd} />
       <Hero settings={settings} />
       <Advantages />
       <About settings={settings} />

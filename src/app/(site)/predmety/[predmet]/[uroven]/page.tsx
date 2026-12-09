@@ -52,6 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({
     seo: found.course.seo,
     path: `/predmety/${found.subject.slug}/${found.course.slug}`,
+    ownOgImage: true,
     ...courseFallback(found.course, found.subject),
   })
 }
