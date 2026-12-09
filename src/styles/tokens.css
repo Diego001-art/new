@@ -1,0 +1,90 @@
+/* Токены дизайн-системы школы. Mobile-first. Значения в [] в тексте — заглушки. */
+:root {
+  /* Цвет: бренд */
+  --color-navy: #0F2A5C;
+  --color-navy-hover: #16397A;
+  --color-navy-deep: #0A1E45;      /* футер, границы на синем */
+  --color-yellow: #E8B024;         /* только акценты и главная CTA */
+  --color-yellow-hover: #F0BC3A;
+  --color-yellow-soft: #F8EBC4;    /* плашки-подложки, не для текста */
+
+  /* Цвет: поверхности */
+  --color-bg: #FBF8F2;             /* тёплый белый, фон страницы */
+  --color-surface: #FFFFFF;        /* карточки, поля */
+  --color-surface-alt: #F1ECE2;    /* чередующиеся секции */
+  --color-placeholder: #E7E1D6;    /* фото-заглушки */
+  --color-border: #E6DFD0;
+  --color-border-strong: #8A8372;  /* границы полей, 3.77:1 на белом */
+
+  /* Цвет: текст */
+  --color-text: #1B2433;
+  --color-text-muted: #4B5565;
+  --color-text-on-navy: #FFFFFF;
+  --color-text-on-navy-muted: #C9D3E8;
+  --color-text-on-yellow: #0F2A5C;
+  --color-link: #1D4E9E;
+  --color-link-on-navy: #F3CB62;
+  --color-placeholder-text: #5C5547;
+
+  /* Цвет: состояния */
+  --color-success: #1E7A4C;
+  --color-error: #B42318;
+  --color-warning: #8A5A00;
+  --color-info: #1D4E9E;
+  --color-focus: #1D4E9E;
+  --color-focus-on-navy: #E8B024;
+
+  /* Типографика */
+  --font-heading: "Lora", Georgia, "Times New Roman", serif;
+  --font-body: "Manrope", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  --fs-display: 2rem;      /* 32, H1 mobile */
+  --fs-h2: 1.625rem;       /* 26 */
+  --fs-h3: 1.25rem;        /* 20 */
+  --fs-h4: 1.0625rem;      /* 17 */
+  --fs-body: 1rem;         /* 16 */
+  --fs-body-lg: 1.0625rem; /* 17 */
+  --fs-small: 0.875rem;    /* 14 */
+  --fs-caption: 0.8125rem; /* 13 */
+  --fs-number: 2.25rem;    /* 36, цифры */
+  --lh-heading: 1.2;
+  --lh-body: 1.6;
+  --lh-tight: 1.35;
+
+  /* Сетка и отступы (8pt) */
+  --container: 1200px;
+  --gutter: 16px;
+  --space-1: 4px;  --space-2: 8px;  --space-3: 16px; --space-4: 24px;
+  --space-5: 32px; --space-6: 48px; --space-7: 64px; --space-8: 96px;
+  --section-y: 56px;       /* вертикальный отступ секции, mobile */
+
+  /* Радиусы */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-pill: 999px;
+
+  /* Тени */
+  --shadow-sm: 0 1px 2px rgba(15, 42, 92, .06), 0 2px 8px rgba(15, 42, 92, .06);
+  --shadow-md: 0 4px 12px rgba(15, 42, 92, .08), 0 12px 32px rgba(15, 42, 92, .10);
+
+  /* Прочее */
+  --header-h: 64px;
+  --tap: 48px;             /* минимальная высота тач-цели */
+  --stroke-icon: 1.75;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --fs-display: 3rem;      /* 48 */
+    --fs-h2: 2.125rem;       /* 34 */
+    --fs-h3: 1.375rem;       /* 22 */
+    --fs-h4: 1.125rem;       /* 18 */
+    --fs-body-lg: 1.125rem;  /* 18 */
+    --fs-number: 2.75rem;    /* 44 */
+    --gutter: 24px;
+    --section-y: 80px;
+    --header-h: 80px;
+  }
+}
+@media (min-width: 1200px) {
+  :root { --fs-display: 3.25rem; /* 52 */ --section-y: 96px; }
+}

@@ -1,0 +1,1 @@
+export { isAdminOrEditor } from './index'

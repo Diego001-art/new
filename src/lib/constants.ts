@@ -1,0 +1,31 @@
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'
+
+export const LEVELS = [
+  { label: 'Начальная школа (1–4 класс)', value: '1-4-klass' },
+  { label: 'Школьная программа 5–9', value: '5-9-klass' },
+  { label: 'Школьная программа 10–11', value: '10-11-klass' },
+  { label: 'ОГЭ', value: 'oge' },
+  { label: 'ЕГЭ', value: 'ege' },
+  { label: 'ЕГЭ профильный', value: 'ege-profil' },
+  { label: 'ЕГЭ базовый', value: 'ege-baza' },
+] as const
+
+export const FORMATS = [
+  { label: 'Группа', value: 'group' },
+  { label: 'Индивидуально', value: 'individual' },
+  { label: 'Онлайн', value: 'online' },
+] as const
+
+export const DAYS = [
+  { label: 'Понедельник', value: 'mon' },
+  { label: 'Вторник', value: 'tue' },
+  { label: 'Среда', value: 'wed' },
+  { label: 'Четверг', value: 'thu' },
+  { label: 'Пятница', value: 'fri' },
+  { label: 'Суббота', value: 'sat' },
+  { label: 'Воскресенье', value: 'sun' },
+] as const
+
+export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
+export const PHONE_RE = /^\+7\d{10}$/
+export const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
