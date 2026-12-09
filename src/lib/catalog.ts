@@ -2,6 +2,7 @@ import { cache } from 'react'
 import type { Course, Faq, Review, Subject, Teacher } from '../payload-types'
 import { getPayloadClient } from './payload'
 import { isDev } from './site'
+import { teacherWhere } from './teachers'
 
 /**
  * Данные страниц предметов и курсов.
@@ -55,13 +56,11 @@ export const getCourse = cache(async (subjectSlug: string, level: string): Promi
   return res.docs[0] ? { subject, course: res.docs[0] } : null
 })
 
-const teacherBase = [{ _status: { equals: 'published' } }, { isPublished: { equals: true } }]
-
 export const getTeachersOfSubject = cache(async (subjectId: number): Promise<Teacher[]> => {
   const payload = await getPayloadClient()
   const res = await payload.find({
     collection: 'teachers',
-    where: { and: [...teacherBase, { subjects: { contains: subjectId } }] } as never,
+    where: teacherWhere({ subjects: { contains: subjectId } }),
     limit: 8,
     depth: 1,
   })
@@ -74,7 +73,7 @@ export const getTeachersOfCourse = cache(async (course: Course): Promise<Teacher
   const payload = await getPayloadClient()
   const res = await payload.find({
     collection: 'teachers',
-    where: { and: [...teacherBase, { id: { in: ids } }] } as never,
+    where: teacherWhere({ id: { in: ids } }),
     limit: 4,
     depth: 1,
   })

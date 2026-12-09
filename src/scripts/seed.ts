@@ -56,6 +56,10 @@ async function main() {
     const slug = `uchitel-${i}`
     const f = await payload.find({ collection: 'teachers', where: { slug: { equals: slug } }, limit: 1, draft: true })
     const subj = i === 3 ? subjects['russkij-yazyk'] : subjects['matematika']
+    const education = [{ institution: '[Вуз, год]' }]
+    if (f.docs[0] && !f.docs[0].education?.length) {
+      await payload.update({ collection: 'teachers', id: f.docs[0].id, draft: true, data: { education } as never, context: ctx })
+    }
     teacherIds.push(
       f.docs[0]
         ? f.docs[0].id
@@ -63,7 +67,7 @@ async function main() {
             await payload.create({
               collection: 'teachers',
               draft: true,
-              data: { fullName: '[Имя Фамилия]', slug, subjects: [subj] as never, isPublished: false, _status: 'draft' } as never,
+              data: { fullName: '[Имя Фамилия]', slug, subjects: [subj] as never, education, isPublished: false, _status: 'draft' } as never,
               context: ctx,
             })
           ).id,

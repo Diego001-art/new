@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import type { Course, Faq, Subject } from '../payload-types'
+import type { Course, Faq, Subject, Teacher } from '../payload-types'
 import { SITE_URL, priceUnitLabel } from './constants'
 import { lexicalToText } from './lexical'
 import { getSettings, isTodo } from './site'
@@ -122,4 +122,41 @@ export function faqJsonLd(faq: Faq[]) {
     .map((x) => ({ '@type': 'Question', name: x.q, acceptedAnswer: { '@type': 'Answer', text: x.a } }))
   if (entities.length === 0) return null
   return { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: entities }
+}
+
+type MediaLike = { url?: string | null } | number | null | undefined
+const abs = (m: MediaLike) => {
+  const u = m && typeof m === 'object' ? m.url : null
+  return u ? (u.startsWith('http') ? u : `${SITE_URL}${u}`) : null
+}
+
+/** Person: без заглушек в []. Если ФИО — заглушка, возвращает null. */
+export function personJsonLd(t: Teacher, path: string) {
+  const ok = (v?: string | null): v is string => !!v && !hasTodo(v)
+  if (!ok(t.fullName)) return null
+  const subjects = (t.subjects ?? []).map((s) => (typeof s === 'object' ? s.title : '')).filter(ok)
+  const alumni = (t.education ?? []).map((e) => e.institution).filter(ok)
+  const creds = (t.diplomas ?? []).filter((d) => ok(d.title))
+  const image = abs(t.photo)
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    '@id': `${SITE_URL}${path}#person`,
+    name: t.fullName,
+    url: `${SITE_URL}${path}`,
+    ...(ok(t.position) && { jobTitle: t.position }),
+    worksFor: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, url: SITE_URL },
+    ...(subjects.length > 0 && { knowsAbout: subjects }),
+    ...(alumni.length > 0 && { alumniOf: alumni.map((name) => ({ '@type': 'EducationalOrganization', name })) }),
+    ...(creds.length > 0 && {
+      hasCredential: creds.map((d) => ({
+        '@type': 'EducationalOccupationalCredential',
+        name: d.title,
+        credentialCategory: 'certificate',
+        ...(ok(d.issuedBy) && { recognizedBy: { '@type': 'Organization', name: d.issuedBy } }),
+        ...(abs(d.file) && { url: abs(d.file) }),
+      })),
+    }),
+    ...(image && { image }),
+  }
 }
