@@ -291,7 +291,7 @@ export interface Course {
    * При isPlaceholder=true выводится [Цена]
    */
   price: number;
-  priceUnit: 'per-lesson' | 'per-month' | 'per-course';
+  priceUnit: 'lesson' | 'month' | 'course';
   pricesByFormat?:
     | {
         format: 'group' | 'individual' | 'online';

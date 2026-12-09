@@ -7,6 +7,7 @@ import {
   getCourse,
   getCoursesOfSubject,
   getFaqOf,
+  getNextStart,
   getReviewsOfCourse,
   getTeachersOfCourse,
   levelShort,
@@ -17,8 +18,8 @@ import { buildMetadata, courseFallback, courseJsonLd, faqJsonLd } from '../../..
 import { Breadcrumbs } from '../../../../../components/Breadcrumbs'
 import { JsonLd } from '../../../../../components/JsonLd'
 import { Apply, FaqList, ReviewCard, TeacherCard } from '../../../../../components/home/Sections'
-import { CheckList, FactList, Intro, Section, StepList } from '../../../../../components/catalog/Blocks'
-import { TrialLink } from '../../../../../components/TrialLink'
+import { CheckList, Intro, Section, StepList } from '../../../../../components/catalog/Blocks'
+import { CourseFacts } from '../../../../../components/catalog/CourseFacts'
 import h from '../../../../../components/home/home.module.css'
 import c from '../../../../../components/catalog/catalog.module.css'
 import u from '../../../../../components/ui.module.css'
@@ -59,12 +60,13 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   const { subject, course } = found
   const hubPath = `/predmety/${subject.slug}`
   const path = `${hubPath}/${course.slug}`
-  const [settings, siblings, teachers, reviews, faq] = await Promise.all([
+  const [settings, siblings, teachers, reviews, faq, nextStart] = await Promise.all([
     getSettings(),
     getCoursesOfSubject(subject.id),
     getTeachersOfCourse(course),
     getReviewsOfCourse(course.id),
     getFaqOf('courses', course.id),
+    getNextStart(course.id).catch(() => null),
   ])
   const others = siblings.filter((x) => x.id !== course.id)
   const crumbs = [
@@ -73,7 +75,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
     { name: subject.title, href: hubPath },
     { name: levelShort(course), href: path },
   ]
-  // чередование фона: аудитория (plain) → программа (alt) → формат (plain) → шаги (alt) → дальше по наличию блоков
+  // чередование фона: аудитория+программа (plain) → шаги (alt) → дальше по наличию блоков
   let alt = false
   const next = (present: boolean) => {
     const v = alt
@@ -85,46 +87,43 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   const faqAlt = next(faq.length > 0)
   const applyAlt = alt
   return (
-    <>
+    <div className={c.tightPage}>
       <JsonLd data={courseJsonLd(course, path)} />
       <JsonLd data={faqJsonLd(faq)} />
       <section className={c.hero} aria-labelledby="h1">
-        <div className={u.container}>
-          <Breadcrumbs items={crumbs} />
-          <span className={c.badge}>{badge(course.levelKind, course.level)}</span>
-          <h1 id="h1">{course.h1 || course.title}</h1>
-          <Intro data={course.description} />
-          <div className={c.actions}>
-            <TrialLink courseKey={`${subject.slug}/${course.slug}`} path={path} className={`${u.btn} ${u.primary}`}>
-              Записаться на пробное
-            </TrialLink>
-            <Link className={`${u.btn} ${u.outline}`} href={hubPath}>
-              Все курсы: {subject.title.toLowerCase()}
-            </Link>
+        <div className={`${u.container} ${c.heroGrid}`}>
+          <div className={c.heroMain}>
+            <Breadcrumbs items={crumbs} />
+            <span className={c.badge}>{badge(course.levelKind, course.level)}</span>
+            <h1 id="h1">{course.h1 || course.title}</h1>
+            <Intro data={course.description} />
+            <div className={c.actions}>
+              <Link className={`${u.btn} ${u.outline}`} href={hubPath}>
+                Все курсы: {subject.title.toLowerCase()}
+              </Link>
+            </div>
           </div>
+          <CourseFacts course={course} settings={settings} courseKey={`${subject.slug}/${course.slug}`} path={path} nextStart={nextStart} />
         </div>
       </section>
 
-      {course.audience?.length ? (
-        <Section id="audience" eyebrow="Курс" title="Для кого">
-          <div className={c.block}>
-            <CheckList rows={course.audience} />
+      {course.audience?.length || course.programme?.length ? (
+        <section className={`${u.section}`} id="about" aria-label="Для кого и программа курса">
+          <div className={`${u.container} ${c.two}`}>
+            {course.audience?.length ? (
+              <div id="audience">
+                <h2>Для кого</h2>
+                <CheckList rows={course.audience} />
+              </div>
+            ) : null}
+            {course.programme?.length ? (
+              <div id="programme">
+                <h2>Программа курса</h2>
+                <StepList rows={course.programme.map((p) => ({ id: p.id, text: p.title }))} />
+              </div>
+            ) : null}
           </div>
-        </Section>
-      ) : null}
-
-      {course.programme?.length ? (
-        <Section id="programme" eyebrow="Курс" title="Программа курса" alt>
-          <div className={c.block}>
-            <StepList rows={course.programme.map((p) => ({ id: p.id, text: p.title }))} />
-          </div>
-        </Section>
-      ) : null}
-
-      {course.formatInfo?.length ? (
-        <Section id="format" eyebrow="Занятия" title="Формат и цена">
-          <FactList rows={course.formatInfo} />
-        </Section>
+        </section>
       ) : null}
 
       {course.steps?.length ? (
@@ -192,6 +191,6 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
           </Link>
         </div>
       </Section>
-    </>
+    </div>
   )
 }

@@ -9,6 +9,7 @@ import { Todo } from '../Todo'
 import { Photo } from '../Photo'
 import { TrialLink } from '../TrialLink'
 import { ApplyForm } from '../ApplyForm'
+import { priceUnitLabel } from '../../lib/constants'
 import { HOME } from './content'
 import s from './home.module.css'
 import u from '../ui.module.css'
@@ -106,8 +107,6 @@ export function About({ settings }: { settings: SiteSetting }) {
 const levelBadge = (c: Course) =>
   c.levelKind === 'class' ? 'Школьная программа' : c.level === 'oge' ? 'Экзамен 9 класс' : 'Экзамен 11 класс'
 
-const PRICE_UNIT: Record<string, string> = { 'per-lesson': 'за занятие', 'per-month': 'в месяц', 'per-course': 'за курс' }
-
 export function CourseCard({ course: c, trialPath }: { course: Course; trialPath?: string }) {
   const subj = subjectOf(c)
   const href = subj ? `/predmety/${subj.slug}/${c.slug}` : '/predmety'
@@ -126,7 +125,7 @@ export function CourseCard({ course: c, trialPath }: { course: Course; trialPath
         {desc && <p className={s.desc}>{desc.length > 160 ? desc.slice(0, 157) + '…' : desc}</p>}
         <p className={s.price}>
           от {priceKnown ? c.price!.toLocaleString('ru-RU') : <span className="todo">[Цена]</span>} ₽{' '}
-          <small>{PRICE_UNIT[c.priceUnit ?? 'per-lesson']}</small>
+          <small>{priceUnitLabel(c.priceUnit)}</small>
         </p>
         <TrialLink courseKey={subj ? `${subj.slug}/${c.slug}` : c.slug} path={trialPath} className={`${u.btn} ${u.outline}`}>
           Пробное занятие

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import type { Course, Faq, Subject } from '../payload-types'
-import { SITE_URL } from './constants'
+import { SITE_URL, priceUnitLabel } from './constants'
 import { lexicalToText } from './lexical'
 import { getSettings, isTodo } from './site'
 
@@ -85,6 +85,16 @@ export function courseJsonLd(course: Course, path: string) {
     inLanguage: 'ru',
     ...(description && { description }),
     provider: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, url: SITE_URL },
+    ...(!course.isPlaceholder &&
+      course.price && {
+        offers: {
+          '@type': 'Offer',
+          price: course.price,
+          priceCurrency: 'RUB',
+          category: priceUnitLabel(course.priceUnit),
+          url: `${SITE_URL}${path}`,
+        },
+      }),
   }
 }
 

@@ -3,7 +3,7 @@ import { isAdminOrEditor, publishedOrStaff } from '../access'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
 import { isPlaceholderField } from '../fields/placeholder'
-import { FORMATS, LEVELS } from '../lib/constants'
+import { FORMATS, LEVELS, PRICE_UNITS } from '../lib/constants'
 import { revalidateAfterChange, revalidateAfterDelete } from '../hooks/revalidate'
 import { redirectOnSlugChange } from '../hooks/redirectOnSlugChange'
 
@@ -70,11 +70,8 @@ export const Courses: CollectionConfig = {
       type: 'select',
       label: 'Единица цены',
       required: true,
-      options: [
-        { label: 'За занятие', value: 'per-lesson' },
-        { label: 'В месяц', value: 'per-month' },
-        { label: 'За курс', value: 'per-course' },
-      ],
+      defaultValue: 'lesson',
+      options: [...PRICE_UNITS],
     },
     {
       name: 'pricesByFormat',

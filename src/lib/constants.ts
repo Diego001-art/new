@@ -29,3 +29,13 @@ export const DAYS = [
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 export const PHONE_RE = /^\+7\d{10}$/
 export const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
+
+export const PRICE_UNITS = [
+  { label: 'За занятие', value: 'lesson' },
+  { label: 'В месяц', value: 'month' },
+  { label: 'За курс', value: 'course' },
+] as const
+
+/** Подпись единицы цены: «за занятие», «в месяц», «за курс». */
+export const priceUnitLabel = (v?: string | null): string =>
+  ({ lesson: 'за занятие', month: 'в месяц', course: 'за курс' })[(v ?? 'lesson') as 'lesson'] ?? 'за занятие'

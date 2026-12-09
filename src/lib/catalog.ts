@@ -118,3 +118,22 @@ export const levelShort = (c: Course) => LEVEL_SHORT[c.level] ?? c.title
 
 export const courseKey = (c: Course, subjectSlug: string) => `${subjectSlug}/${c.slug}`
 export const courseHref = (subjectSlug: string, c: Course) => `/predmety/${subjectSlug}/${c.slug}`
+
+/** Ближайшая дата старта группы курса из расписания (если есть). */
+export const getNextStart = cache(async (courseId: number): Promise<string | null> => {
+  const payload = await getPayloadClient()
+  const res = await payload.find({
+    collection: 'schedule',
+    where: {
+      and: [
+        { course: { equals: courseId } },
+        { isActive: { equals: true } },
+        { startDate: { greater_than_equal: new Date().toISOString() } },
+      ],
+    },
+    sort: 'startDate',
+    limit: 1,
+    depth: 0,
+  })
+  return res.docs[0]?.startDate ?? null
+})

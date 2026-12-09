@@ -118,6 +118,7 @@ async function main() {
           levelKind: l.kind,
           teachers: tIds,
           isPlaceholder: true,
+          priceUnit: 'lesson',
           order,
           h1: c.h1,
           shortDescription: HOME.courseDesc[key],
