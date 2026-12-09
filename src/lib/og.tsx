@@ -28,6 +28,12 @@ export async function renderOg(opts: { title?: string; kicker?: string }): Promi
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#0F2A5C', color: '#fff', fontFamily: 'Lora' }}>
         <div style={{ height: 24, width: '100%', background: '#E8B024', display: 'flex' }} />
+        <div style={{ position: 'absolute', top: 64, right: 72, display: 'flex' }}>
+          <svg width="96" height="96" viewBox="0 0 64 64">
+            <path fill="#fff" d="M4 12 29 17v37L4 49zM60 12 35 17v37l25-5z" />
+            <path fill="#E8B024" d="M29 17h6v37h-6z" />
+          </svg>
+        </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 80px' }}>
           {opts.kicker && <div style={{ display: 'flex', fontSize: 32, color: '#E8B024', marginBottom: 28 }}>{opts.kicker}</div>}
           <div style={{ display: 'flex', fontSize: size, lineHeight: 1.15, fontWeight: 700 }}>{main}</div>

@@ -1,4 +1,6 @@
 import { randomBytes } from 'crypto'
+import path from 'node:path'
+import { PHOTOS, COURSE_PHOTO } from './seed-photos'
 import { getPayload } from 'payload'
 import config from '../payload.config'
 import { blocksToLexical, textToLexical } from '../lib/lexical'
@@ -22,6 +24,24 @@ async function main() {
     console.log(`[seed] admin: ${email} / ${generated ? password + '  (сгенерирован)' : '(пароль из SEED_ADMIN_PASSWORD)'}`)
   } else {
     console.log('[seed] admin уже существует')
+  }
+
+  // Фото: оптимизированные WebP из src/assets/photos загружаются в Media (идемпотентно по имени файла)
+  const photoIds: Record<string, number | string> = {}
+  for (const ph of PHOTOS) {
+    const filename = `${ph.key}.webp`
+    const ex = await payload.find({ collection: 'media', where: { filename: { equals: filename } }, limit: 1 })
+    if (ex.docs[0]) {
+      photoIds[ph.key] = ex.docs[0].id
+      continue
+    }
+    const created = await payload.create({
+      collection: 'media',
+      data: { alt: ph.alt, kind: 'photo' },
+      filePath: path.resolve(process.cwd(), 'src/assets/photos', filename),
+      context: ctx,
+    })
+    photoIds[ph.key] = created.id
   }
 
   // Предметы
@@ -128,6 +148,7 @@ async function main() {
           level: l.level,
           levelKind: l.kind,
           teachers: tIds,
+          image: photoIds[COURSE_PHOTO[key]],
           isPlaceholder: true,
           priceUnit: 'lesson',
           order,
@@ -223,6 +244,7 @@ async function main() {
       excerpt: ps.excerpt,
       category: ps.category,
       author: teacherIds[0],
+      cover: photoIds[ps.cover],
       content: blocksToLexical(ps.blocks),
       relatedCourses: ps.courses.map((k) => courseIds[k]),
       relatedSubjects: ps.subjects.map((k) => subjects[k]),
@@ -249,6 +271,8 @@ async function main() {
       yandexMapsUrl: '',
       twoGisUrl: '',
       stats: [],
+      heroImage: photoIds['hero-class'],
+      aboutImage: photoIds['about-room'],
     } as never,
   })
   await payload.updateGlobal({

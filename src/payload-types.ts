@@ -221,6 +221,10 @@ export interface Subject {
 export interface Media {
   id: number;
   alt: string;
+  /**
+   * Генерируется автоматически
+   */
+  blurDataURL?: string | null;
   caption?: string | null;
   kind?: ('photo' | 'diploma' | 'document' | 'cover') | null;
   updatedAt: string;
@@ -353,6 +357,9 @@ export interface Course {
     | null;
   result?: string | null;
   teachers?: (number | Teacher)[] | null;
+  /**
+   * Необязательно. Горизонтальное фото 3:2, реальное, без нейросетевых артефактов
+   */
   image?: (number | null) | Media;
   districts?:
     | {
@@ -1149,6 +1156,7 @@ export interface LeadsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  blurDataURL?: T;
   caption?: T;
   kind?: T;
   updatedAt?: T;
@@ -1296,6 +1304,8 @@ export interface PayloadMigrationsSelect<T extends boolean = true> {
 export interface SiteSetting {
   id: number;
   name: string;
+  heroImage?: (number | null) | Media;
+  aboutImage?: (number | null) | Media;
   legalName: string;
   legal?: {
     inn?: string | null;
@@ -1535,6 +1545,8 @@ export interface PricingPage {
  */
 export interface SiteSettingsSelect<T extends boolean = true> {
   name?: T;
+  heroImage?: T;
+  aboutImage?: T;
   legalName?: T;
   legal?:
     | T

@@ -16,6 +16,7 @@ import { getRelatedPosts, withGlobalFaq } from '../../../../../lib/content'
 import { subjectOf } from '../../../../../lib/home-data'
 import { getSettings } from '../../../../../lib/site'
 import { buildMetadata, courseFallback, courseJsonLd, faqJsonLd } from '../../../../../lib/seo'
+import { Photo } from '../../../../../components/Photo'
 import { Breadcrumbs } from '../../../../../components/Breadcrumbs'
 import { JsonLd } from '../../../../../components/JsonLd'
 import { PostCard } from '../../../../../components/blog/PostCard'
@@ -112,6 +113,12 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
           <CourseFacts course={course} settings={settings} courseKey={`${subject.slug}/${course.slug}`} path={path} nextStart={nextStart} />
         </div>
       </section>
+
+      {course.image && typeof course.image === 'object' ? (
+        <div className={`${u.container} ${c.cover}`}>
+          <Photo media={course.image} label="Фото кабинета" ratio="3/2" sizes="(min-width:1280px) 1200px, 100vw" size="hero" position="50% 30%" radius="var(--radius-md)" />
+        </div>
+      ) : null}
 
       {course.audience?.length || course.programme?.length ? (
         <section className={`${u.section}`} id="about" aria-label="Для кого и программа курса">

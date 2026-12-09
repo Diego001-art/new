@@ -37,7 +37,7 @@ export function Hero({ settings }: { settings: SiteSetting }) {
           </div>
         </div>
         <div className={s.heroPhoto}>
-          <Photo label="Фото кабинета" ratio="var(--hero-ratio)" sizes="(min-width:1024px) 40vw, 100vw" priority top />
+          <Photo media={settings.heroImage} label="Фото кабинета" ratio="var(--hero-ratio)" sizes="(min-width:1024px) 520px, 100vw" size="hero" priority top />
           {settings.foundedYear ? (
             <div className={s.since}>
               <small>Работаем</small>
@@ -96,7 +96,7 @@ export function About({ settings }: { settings: SiteSetting }) {
           </Link>
         </div>
         <div className={s.aboutPhoto}>
-          <Photo label="Фото помещения школы" ratio="4/3" sizes="(min-width:1024px) 45vw, 100vw" />
+          <Photo media={settings.aboutImage} label="Фото помещения школы" ratio="4/3" sizes="(min-width:1024px) 520px, 100vw" />
         </div>
       </div>
     </section>

@@ -1,9 +1,9 @@
 .header{position:sticky;top:0;z-index:50;background:var(--color-bg);border-bottom:1px solid var(--color-border)}
 .in{display:flex;align-items:center;justify-content:space-between;height:var(--header-h);gap:16px}
 .logo{display:inline-flex;align-items:center;min-height:var(--tap,48px);gap:12px;text-decoration:none;color:var(--color-navy);font:700 1.125rem/1.1 var(--font-heading)}
-.logoMark{width:40px;height:40px;border-radius:var(--radius-sm);background:var(--color-navy);color:var(--color-yellow);display:grid;place-items:center;font:700 1.25rem var(--font-heading);flex:none}
+.logoMark{flex:none;color:var(--color-navy)}
 .logoFooter{color:#fff}
-.logoFooter .logoMark{background:var(--color-yellow);color:var(--color-navy)}
+.logoFooter .logoMark{color:#fff}
 .navD,.phone,.header .cta{display:none}
 .menuM{display:block}
 .menuBtn{display:grid;place-items:center;width:var(--tap);height:var(--tap);cursor:pointer;color:var(--color-navy);border-radius:var(--radius-sm);background:none;border:0;padding:0}

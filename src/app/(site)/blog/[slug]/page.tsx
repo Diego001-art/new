@@ -184,7 +184,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
           )}
           <div>
             <div style={{ marginBottom: 'var(--space-4)', maxWidth: 760 }}>
-              <Photo media={post.cover} label="Обложка статьи" ratio="16/9" sizes="(min-width:1024px) 760px, 100vw" priority />
+              <Photo media={post.cover} label="Обложка статьи" ratio="16/9" sizes="(min-width:1024px) 760px, 100vw" size="hero" />
             </div>
             <PostBody content={post.content} />
             {author && authorReal && (

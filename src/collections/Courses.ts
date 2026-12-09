@@ -133,7 +133,7 @@ export const Courses: CollectionConfig = {
     },
     { name: 'result', type: 'textarea', label: 'Результат' },
     { name: 'teachers', type: 'relationship', relationTo: 'teachers', hasMany: true, label: 'Учителя' },
-    { name: 'image', type: 'upload', relationTo: 'media', label: 'Изображение' },
+    { name: 'image', type: 'upload', relationTo: 'media', label: 'Обложка курса', admin: { description: 'Необязательно. Горизонтальное фото 3:2, реальное, без нейросетевых артефактов' } },
     {
       name: 'districts',
       type: 'array',

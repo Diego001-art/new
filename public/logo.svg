@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 64" width="320" height="64" role="img" aria-label="Название школы">
+  <path fill="#0F2A5C" d="M4 12 29 17v37L4 49zM60 12 35 17v37l25-5z"/>
+  <path fill="#E8B024" d="M29 17h6v37h-6z"/>
+  <g stroke="#fff" stroke-width="2.5" opacity=".9"><path d="m10 24 14 2.8M10 33l14 2.8M10 42l14 2.8M54 24l-14 2.8M54 33l-14 2.8M54 42l-14 2.8"/></g>
+  <text x="76" y="40" fill="#0F2A5C" font-family="Lora, Georgia, serif" font-size="24" font-weight="700">[Название школы]</text>
+</svg>

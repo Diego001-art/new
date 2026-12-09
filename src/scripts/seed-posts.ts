@@ -9,6 +9,8 @@ export type PostSeed = {
   courses: string[]
   subjects: string[]
   blocks: Block[]
+  /** ключ фото из seed-photos */
+  cover: string
 }
 
 export const POSTS: PostSeed[] = [
@@ -19,6 +21,7 @@ export const POSTS: PostSeed[] = [
     category: 'ege',
     courses: ['matematika/ege-profil'],
     subjects: ['matematika'],
+    cover: 'post-ege-math-profil',
     blocks: [
       { p: 'Подготовка к профильной математике строится из нескольких этапов: понять, с какого уровня начинать, закрыть пробелы в базе, отработать типы заданий и научиться решать полный вариант на время. Ниже примерный план, который можно подстроить под своего ученика.' },
       { h2: 'Начните с диагностики' },
@@ -42,6 +45,7 @@ export const POSTS: PostSeed[] = [
     category: 'oge',
     courses: ['russkij-yazyk/oge'],
     subjects: ['russkij-yazyk'],
+    cover: 'post-oge-russian',
     blocks: [
       { p: 'ОГЭ по русскому языку сдают в 9 классе. Экзамен проверяет умение понимать текст, писать связный текст и применять языковые нормы. Разберём, из чего он состоит и как к нему готовиться.' },
       { h2: 'Из чего состоит экзамен' },
