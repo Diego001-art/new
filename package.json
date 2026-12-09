@@ -12,7 +12,9 @@
     "generate:types": "payload generate:types",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "leads:cleanup": "tsx --env-file-if-exists=.env src/scripts/leads-cleanup.ts"
+    "leads:cleanup": "tsx --env-file-if-exists=.env src/scripts/leads-cleanup.ts",
+    "migrate": "payload migrate",
+    "migrate:create": "payload migrate:create"
   },
   "dependencies": {
     "@payloadcms/db-postgres": "3.95.0",

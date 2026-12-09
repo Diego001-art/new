@@ -49,6 +49,62 @@ npm run build && npm start
 ### Удаление старых заявок
 `npm run leads:cleanup` удаляет заявки старше `SiteSettings.leadsRetentionDays` (по `deleteAfter`). Запускайте по cron раз в сутки.
 
+## Деплой
+
+**Требования:** Node.js 22, PostgreSQL 16, от 1 ГБ RAM (сборка `next build` лучше на 2 ГБ или со swap), nginx/Caddy перед `next start` (HTTPS, редирект www на без www).
+
+**Переменные окружения** (см. `.env.example`; `NEXT_PUBLIC_*` и `NOINDEX` читаются при сборке, после смены нужен новый `npm run build`):
+
+| Переменная | Назначение |
+|---|---|
+| `DATABASE_URI` | `postgres://user:pass@host:5432/db` |
+| `PAYLOAD_SECRET` | длинная случайная строка |
+| `NEXT_PUBLIC_SITE_URL` | боевой домен с https, без слэша на конце. Если содержит `localhost` или задан `NOINDEX=1`, robots.txt закрывает всё, на страницах `noindex` |
+| `NEXT_PUBLIC_YANDEX_VERIFICATION`, `NEXT_PUBLIC_GOOGLE_VERIFICATION` | content мета-тегов подтверждения прав |
+| `NEXT_PUBLIC_YM_ID` | счётчик Метрики |
+| `TELEGRAM_*`, `SMTP_*`, `LEADS_EMAIL_TO` | уведомления о заявках |
+| `PORT` | порт `next start` (proxy.ts ходит на него за картой редиректов) |
+
+**Порядок:**
+
+```bash
+npm ci
+npm run migrate          # payload migrate: применяет src/migrations к Postgres
+npm run build
+npm start                # next start -p $PORT, под systemd или pm2
+npm run seed             # один раз на пустой базе: заглушки и первый админ
+```
+
+В production `push` схемы выключен, схема меняется только миграциями. После правок коллекций или глобалов: `DATABASE_URI=postgres://... npx payload migrate:create <имя>`, миграцию из `src/migrations` коммитим и применяем на сервере `npm run migrate`. Начальная миграция `src/migrations/*_initial.ts` создана на Postgres 16 и проверена на пустой базе (`payload migrate`, 72 таблицы).
+
+**Редиректы и канонизация:** `src/proxy.ts` отдаёт 301 для верхнего регистра и слэша на конце и применяет коллекцию «Редиректы» (кэш в памяти процесса 60 с). Проверка: `curl -I https://домен/Predmety/` должен вернуть `301` на `/predmety`.
+
+**Проверка после выкладки:** `/sitemap.xml`, `/robots.txt` (есть `Sitemap:` с боевым доменом, нет `Disallow: /`), `curl -I` главной не содержит `X-Robots-Tag`, в HTML нет `noindex`.
+
+**Где хранить media.** По умолчанию загрузки лежат на диске сервера в `./media` (каталог в `.gitignore`): его нужно держать на постоянном томе и включить в бэкап вместе с дампом БД (`pg_dump`). Для S3-совместимого хранилища (например, Yandex Object Storage) подключается `@payloadcms/storage-s3` (опционально, по env):
+
+```bash
+npm i @payloadcms/storage-s3@3.95.0
+```
+
+```ts
+// src/payload.config.ts, в plugins:
+import { s3Storage } from '@payloadcms/storage-s3'
+...(process.env.S3_BUCKET
+  ? [s3Storage({
+      collections: { media: true },
+      bucket: process.env.S3_BUCKET,
+      config: {
+        endpoint: 'https://storage.yandexcloud.net',
+        region: 'ru-central1',
+        credentials: { accessKeyId: process.env.S3_ACCESS_KEY_ID!, secretAccessKey: process.env.S3_SECRET_ACCESS_KEY! },
+      },
+    })]
+  : []),
+```
+
+Без `S3_BUCKET` плагин не подключается и файлы остаются на диске. Пакет в зависимости не добавлен: подключать при переезде на S3.
+
 ## Тесты
 `npm test` (vitest): схема заявки, нормализация телефона, форматтер Telegram, rate limit, UTM.
 
