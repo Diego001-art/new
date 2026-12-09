@@ -4,16 +4,19 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { FileText } from 'lucide-react'
 import { getAllCourses } from '../../../../lib/catalog'
+import { getRelatedPosts } from '../../../../lib/content'
 import { subjectOf } from '../../../../lib/home-data'
 import { lexicalToText } from '../../../../lib/lexical'
 import { buildMetadata, personJsonLd } from '../../../../lib/seo'
 import { getSettings, isTodo } from '../../../../lib/site'
-import { getAllTeachers, getCoursesOfTeacher, getPostsOfTeacher, getReviewsOfTeacher, getTeacher, yearsWord } from '../../../../lib/teachers'
+import { getAllTeachers, getCoursesOfTeacher, getReviewsOfTeacher, getTeacher, yearsWord } from '../../../../lib/teachers'
 import type { Media } from '../../../../payload-types'
 import { Breadcrumbs } from '../../../../components/Breadcrumbs'
 import { JsonLd } from '../../../../components/JsonLd'
 import { Photo } from '../../../../components/Photo'
 import { Todo } from '../../../../components/Todo'
+import { PostCard } from '../../../../components/blog/PostCard'
+import b from '../../../../components/blog/blog.module.css'
 import { Apply, CourseCard, ReviewCard } from '../../../../components/home/Sections'
 import { Section } from '../../../../components/catalog/Blocks'
 import h from '../../../../components/home/home.module.css'
@@ -65,7 +68,10 @@ export default async function TeacherPage({ params }: { params: Promise<Params> 
     getSettings(),
     getCoursesOfTeacher(teacher.id),
     getReviewsOfTeacher(teacher.id),
-    getPostsOfTeacher(teacher.id),
+    getRelatedPosts({
+      authorId: teacher.id,
+      subjectIds: (teacher.subjects ?? []).map((x) => (typeof x === 'object' ? x.id : x)),
+    }),
     getAllCourses(),
   ])
   const subjects = (teacher.subjects ?? []).filter((s) => typeof s === 'object')
@@ -276,14 +282,12 @@ export default async function TeacherPage({ params }: { params: Promise<Params> 
       )}
 
       {posts.length > 0 && (
-        <Section id="posts" eyebrow="Блог" title="Статьи автора" alt={postsAlt}>
-          <ul className={t.posts}>
+        <Section id="posts" eyebrow="Блог" title="Статьи по теме" alt={postsAlt}>
+          <div className={b.grid}>
             {posts.map((p) => (
-              <li key={p.id}>
-                <Link href={`/blog/${p.slug}`}>{p.title}</Link>
-              </li>
+              <PostCard key={p.id} post={p} />
             ))}
-          </ul>
+          </div>
         </Section>
       )}
 

@@ -1,4 +1,5 @@
 import type { CollectionConfig, Where } from 'payload'
+import { EXPERIMENTAL_TableFeature, HeadingFeature, lexicalEditor } from '@payloadcms/richtext-lexical'
 import { isAdminOrEditor, publishedOrStaff } from '../access'
 import { seoField } from '../fields/seo'
 import { slugField } from '../fields/slug'
@@ -54,7 +55,20 @@ export const Posts: CollectionConfig = {
       ],
     },
     { name: 'cover', type: 'upload', relationTo: 'media', required: true, label: 'Обложка' },
-    { name: 'content', type: 'richText', required: true, label: 'Текст' },
+    {
+      name: 'content',
+      type: 'richText',
+      required: true,
+      label: 'Текст',
+      editor: lexicalEditor({
+        // заголовки только H2–H3 (H1 — заголовок статьи), таблицы включены
+        features: ({ defaultFeatures }) => [
+          ...defaultFeatures.filter((f) => f.key !== 'heading'),
+          HeadingFeature({ enabledHeadingSizes: ['h2', 'h3'] }),
+          EXPERIMENTAL_TableFeature(),
+        ],
+      }),
+    },
     { name: 'relatedSubjects', type: 'relationship', relationTo: 'subjects', hasMany: true, label: 'Связанные предметы' },
     { name: 'relatedCourses', type: 'relationship', relationTo: 'courses', hasMany: true, label: 'Связанные курсы' },
     { name: 'publishedAt', type: 'date', required: true, label: 'Дата публикации', admin: { position: 'sidebar', date: { pickerAppearance: 'dayAndTime' } } },

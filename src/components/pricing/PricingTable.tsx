@@ -1,7 +1,6 @@
 import Link from 'next/link'
 import type { Course } from '../../payload-types'
 import { FORMATS, priceUnitLabel } from '../../lib/constants'
-import { levelShort } from '../../lib/catalog'
 import { Todo } from '../Todo'
 import { TrialLink } from '../TrialLink'
 import p from './pricing.module.css'
@@ -31,6 +30,13 @@ export function PricingTable({ group }: { group: PriceGroup }) {
     <section className={p.subject} id={`predmet-${group.slug}`} aria-labelledby={`h-${group.slug}`}>
       <h2 id={`h-${group.slug}`}>{group.title}</h2>
       <table className={p.table}>
+        <colgroup>
+          <col className={p.colName} />
+          <col className={p.colFormat} />
+          <col className={p.colDuration} />
+          <col className={p.colPrice} />
+          <col className={p.colAction} />
+        </colgroup>
         <thead>
           <tr>
             <th scope="col">Курс</th>
@@ -50,10 +56,10 @@ export function PricingTable({ group }: { group: PriceGroup }) {
               <tr key={c.id}>
                 <td>
                   <Link className={p.name} href={href}>
-                    {levelShort(c)}
+                    {c.title}
                   </Link>
                 </td>
-                <td data-label="Формат">{formats.length ? formats.join(', ') : '—'}</td>
+                <td data-label="Формат">{formats.length ? formats.join(', ') : <span className="todo">[формат]</span>}</td>
                 <td data-label="Длительность">{duration(c)}</td>
                 <td data-label="Цена" className={p.price}>
                   <span>

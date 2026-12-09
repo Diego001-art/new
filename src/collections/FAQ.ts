@@ -10,7 +10,7 @@ const requiredWhen =
 export const FAQ: CollectionConfig = {
   slug: 'faq',
   labels: { singular: 'Вопрос FAQ', plural: 'FAQ' },
-  admin: { useAsTitle: 'question', group: 'Контент', defaultColumns: ['question', 'scope', 'order'] },
+  admin: { useAsTitle: 'question', group: 'Контент', defaultColumns: ['question', 'category', 'scope', 'order'] },
   defaultSort: 'order',
   access: { read: () => true, create: isAdminOrEditor, update: isAdminOrEditor, delete: isAdminOrEditor },
   hooks: {
@@ -47,6 +47,19 @@ export const FAQ: CollectionConfig = {
       hasMany: true,
       label: 'Курсы',
       validate: requiredWhen('course', 'Укажите курсы при области «Курс»'),
+    },
+    {
+      name: 'category',
+      type: 'select',
+      label: 'Рубрика на /faq',
+      defaultValue: 'other',
+      options: [
+        { label: 'Запись и пробное занятие', value: 'booking' },
+        { label: 'Оплата и документы', value: 'payment' },
+        { label: 'Занятия', value: 'lessons' },
+        { label: 'Онлайн-формат', value: 'online' },
+        { label: 'Другое', value: 'other' },
+      ],
     },
     { name: 'showOnFaqPage', type: 'checkbox', label: 'Показывать на /faq', defaultValue: true },
     { name: 'order', type: 'number', label: 'Порядок', defaultValue: 0 },

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getCoursesOfSubject, getFaqOf, getSubject, getSubjects, getTeachersOfSubject } from '../../../../lib/catalog'
+import { withGlobalFaq } from '../../../../lib/content'
 import { getSettings } from '../../../../lib/site'
 import { buildMetadata, collectionJsonLd, faqJsonLd, subjectFallback } from '../../../../lib/seo'
 import { Breadcrumbs } from '../../../../components/Breadcrumbs'
@@ -42,7 +43,7 @@ export default async function SubjectPage({ params }: { params: Promise<Params> 
     getSettings(),
     getCoursesOfSubject(subject.id),
     getTeachersOfSubject(subject.id),
-    getFaqOf('subjects', subject.id),
+    getFaqOf('subjects', subject.id).then(withGlobalFaq),
   ])
   // чередование фона секций после «Как проходят занятия»
   let alt = true

@@ -1,5 +1,5 @@
 import { cache } from 'react'
-import type { Course, Post, Review, Teacher } from '../payload-types'
+import type { Course, Review, Teacher } from '../payload-types'
 import { getPayloadClient } from './payload'
 import { isDev } from './site'
 
@@ -42,18 +42,6 @@ export const getReviewsOfTeacher = cache(async (teacherId: number): Promise<Revi
     where: { and: [{ status: { equals: 'published' } }, { teacher: { equals: teacherId } }] },
     sort: '-reviewDate',
     limit: 6,
-    depth: 1,
-  })
-  return res.docs
-})
-
-export const getPostsOfTeacher = cache(async (teacherId: number): Promise<Post[]> => {
-  const payload = await getPayloadClient()
-  const res = await payload.find({
-    collection: 'posts',
-    where: { and: [{ _status: { equals: 'published' } }, { author: { equals: teacherId } }] } as never,
-    sort: '-publishedAt',
-    limit: 3,
     depth: 1,
   })
   return res.docs

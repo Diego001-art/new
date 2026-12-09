@@ -96,6 +96,18 @@ export const SiteSettings: GlobalConfig = {
     },
     { name: 'yandexMapUrl', type: 'text', label: 'Ссылка на карту' },
     {
+      name: 'yandexMapsUrl',
+      type: 'text',
+      label: 'Яндекс Карты: страница организации (отзывы)',
+      validate: (v: string | null | undefined) => (!v || /^https?:\/\/\S+$/.test(v) ? true : 'Нужен URL'),
+    },
+    {
+      name: 'twoGisUrl',
+      type: 'text',
+      label: '2ГИС: страница организации (отзывы)',
+      validate: (v: string | null | undefined) => (!v || /^https?:\/\/\S+$/.test(v) ? true : 'Нужен URL'),
+    },
+    {
       name: 'stats',
       type: 'array',
       label: 'Цифры школы',

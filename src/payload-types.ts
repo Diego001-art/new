@@ -504,6 +504,7 @@ export interface Faq {
   scope: 'global' | 'subject' | 'course';
   subjects?: (number | Subject)[] | null;
   courses?: (number | Course)[] | null;
+  category?: ('booking' | 'payment' | 'lessons' | 'online' | 'other') | null;
   showOnFaqPage?: boolean | null;
   order?: number | null;
   updatedAt: string;
@@ -1083,6 +1084,7 @@ export interface FaqSelect<T extends boolean = true> {
   scope?: T;
   subjects?: T;
   courses?: T;
+  category?: T;
   showOnFaqPage?: T;
   order?: T;
   updatedAt?: T;
@@ -1322,6 +1324,8 @@ export interface SiteSetting {
       }[]
     | null;
   yandexMapUrl?: string | null;
+  yandexMapsUrl?: string | null;
+  twoGisUrl?: string | null;
   /**
    * На сайт выводятся только записи без заглушки и с заполненными источником и датой проверки.
    */
@@ -1546,6 +1550,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         id?: T;
       };
   yandexMapUrl?: T;
+  yandexMapsUrl?: T;
+  twoGisUrl?: T;
   stats?:
     | T
     | {

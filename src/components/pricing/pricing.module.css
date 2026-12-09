@@ -1,9 +1,12 @@
-.table{width:100%;border-collapse:collapse;background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
+.table{width:100%;table-layout:fixed;border-collapse:collapse;background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden}
 .table th,.table td{padding:14px 16px;text-align:left;vertical-align:middle;border-bottom:1px solid var(--color-border)}
 .table thead th{font-size:var(--fs-small);color:var(--color-text-muted);font-weight:600;background:var(--color-surface-alt)}
 .table tbody tr:last-child td{border-bottom:0}
-.table td a.name{font-weight:700;color:var(--color-navy);text-decoration:none}
-.table td a.name:hover{text-decoration:underline}
+.table td a.name{font-weight:700;color:var(--color-link);text-decoration:underline;text-underline-offset:3px}
+.table td a.name:hover{color:var(--color-navy)}
+.colName{width:25%}.colFormat{width:16%}.colDuration{width:19%}.colPrice{width:15%}.colAction{width:25%}
+.table td:last-child a{white-space:nowrap}
+.table td{overflow-wrap:anywhere}
 .price strong{color:var(--color-navy);white-space:nowrap}
 .price small{display:block;color:var(--color-text-muted)}
 .subject{margin-top:var(--space-5);scroll-margin-top:90px}

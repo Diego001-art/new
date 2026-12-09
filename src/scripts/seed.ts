@@ -1,9 +1,11 @@
 import { randomBytes } from 'crypto'
 import { getPayload } from 'payload'
 import config from '../payload.config'
-import { textToLexical } from '../lib/lexical'
+import { blocksToLexical, textToLexical } from '../lib/lexical'
 import { HOME } from '../components/home/content'
 import { COURSE_CONTENT, SUBJECT_CONTENT } from './seed-content'
+import { GLOBAL_FAQ } from './seed-faq'
+import { POSTS } from './seed-posts'
 
 const ctx = { seed: true, disableRevalidate: true }
 
@@ -90,6 +92,8 @@ async function main() {
     ['matematika', 'Математика', math, teacherIds.slice(0, 2)],
     ['russkij-yazyk', 'Русский язык', rus, teacherIds.slice(2)],
   ]
+  // слоты расписания ссылаются на курсы: убираем до пересоздания курсов
+  await payload.delete({ collection: 'schedule', where: { isPlaceholder: { equals: true } }, context: ctx })
   let order = 0
   const courseIds: Record<string, number | string> = {}
   const courseTeachers: Record<string, (number | string)[]> = {}
@@ -144,7 +148,6 @@ async function main() {
   }
 
   // Расписание-заглушки: время/день/места неизвестны, isPlaceholder=true (в prod не показываются, в dev время выводится как [время])
-  await payload.delete({ collection: 'schedule', where: { isPlaceholder: { equals: true } }, context: ctx })
   const slotDefs: [string, number, string, 'office' | 'online'][] = [
     ['matematika/5-9-klass', 0, 'mon', 'office'],
     ['matematika/oge', 0, 'wed', 'office'],
@@ -198,6 +201,39 @@ async function main() {
     })
   }
 
+  // Общие вопросы из content/faq.md (scope=global, показываются на /faq); пересоздаются целиком
+  await payload.delete({
+    collection: 'faq',
+    where: { and: [{ scope: { equals: 'global' } }, { question: { in: GLOBAL_FAQ.map((x) => x.question) } }] },
+    context: ctx,
+  })
+  for (const [i, x] of GLOBAL_FAQ.entries()) {
+    await payload.create({
+      collection: 'faq',
+      data: { question: x.question, answer: textToLexical([x.answer]), scope: 'global', category: x.category, showOnFaqPage: true, order: i + 1 } as never,
+      context: ctx,
+    })
+  }
+
+  // Статьи блога: черновики с автором-заглушкой (в prod скрыты, в dev видны)
+  for (const ps of POSTS) {
+    const data = {
+      title: ps.title,
+      slug: ps.slug,
+      excerpt: ps.excerpt,
+      category: ps.category,
+      author: teacherIds[0],
+      content: blocksToLexical(ps.blocks),
+      relatedCourses: ps.courses.map((k) => courseIds[k]),
+      relatedSubjects: ps.subjects.map((k) => subjects[k]),
+      publishedAt: new Date().toISOString(),
+      _status: 'draft',
+    } as never
+    const f = await payload.find({ collection: 'posts', where: { slug: { equals: ps.slug } }, limit: 1, draft: true })
+    if (f.docs[0]) await payload.update({ collection: 'posts', id: f.docs[0].id, draft: true, data, context: ctx })
+    else await payload.create({ collection: 'posts', draft: true, data, context: ctx })
+  }
+
   // SiteSettings: только заглушки
   await payload.updateGlobal({
     slug: 'site-settings',
@@ -210,6 +246,8 @@ async function main() {
       phone: '[Телефон]',
       email: '[Email]',
       yandexMapUrl: '',
+      yandexMapsUrl: '',
+      twoGisUrl: '',
       stats: [],
     } as never,
   })

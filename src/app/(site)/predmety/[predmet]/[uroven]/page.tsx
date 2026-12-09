@@ -12,11 +12,14 @@ import {
   getTeachersOfCourse,
   levelShort,
 } from '../../../../../lib/catalog'
+import { getRelatedPosts, withGlobalFaq } from '../../../../../lib/content'
 import { subjectOf } from '../../../../../lib/home-data'
 import { getSettings } from '../../../../../lib/site'
 import { buildMetadata, courseFallback, courseJsonLd, faqJsonLd } from '../../../../../lib/seo'
 import { Breadcrumbs } from '../../../../../components/Breadcrumbs'
 import { JsonLd } from '../../../../../components/JsonLd'
+import { PostCard } from '../../../../../components/blog/PostCard'
+import b from '../../../../../components/blog/blog.module.css'
 import { Apply, FaqList, ReviewCard, TeacherCard } from '../../../../../components/home/Sections'
 import { CheckList, Intro, Section, StepList } from '../../../../../components/catalog/Blocks'
 import { CourseFacts } from '../../../../../components/catalog/CourseFacts'
@@ -60,12 +63,13 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   const { subject, course } = found
   const hubPath = `/predmety/${subject.slug}`
   const path = `${hubPath}/${course.slug}`
-  const [settings, siblings, teachers, reviews, faq, nextStart] = await Promise.all([
+  const [settings, siblings, teachers, reviews, faq, posts, nextStart] = await Promise.all([
     getSettings(),
     getCoursesOfSubject(subject.id),
     getTeachersOfCourse(course),
     getReviewsOfCourse(course.id),
-    getFaqOf('courses', course.id),
+    getFaqOf('courses', course.id).then(withGlobalFaq),
+    getRelatedPosts({ courseId: course.id, subjectIds: [subject.id] }),
     getNextStart(course.id).catch(() => null),
   ])
   const others = siblings.filter((x) => x.id !== course.id)
@@ -85,6 +89,7 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
   const teachersAlt = next(teachers.length > 0)
   const reviewsAlt = next(reviews.length > 0)
   const faqAlt = next(faq.length > 0)
+  const postsAlt = next(posts.length > 0)
   const applyAlt = alt
   return (
     <div className={c.tightPage}>
@@ -163,6 +168,16 @@ export default async function CoursePage({ params }: { params: Promise<Params> }
         <Section id="faq" eyebrow="Вопросы" title="Вопросы и ответы" alt={faqAlt}>
           <div className={c.block}>
             <FaqList faq={faq} />
+          </div>
+        </Section>
+      )}
+
+      {posts.length > 0 && (
+        <Section id="posts" eyebrow="Блог" title="Статьи по теме" alt={postsAlt}>
+          <div className={b.grid}>
+            {posts.map((p) => (
+              <PostCard key={p.id} post={p} />
+            ))}
           </div>
         </Section>
       )}

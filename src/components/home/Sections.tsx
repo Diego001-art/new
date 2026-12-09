@@ -1,6 +1,5 @@
 import Link from 'next/link'
 import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone, Send } from 'lucide-react'
-import { RichText } from '@payloadcms/richtext-lexical/react'
 import type { Course, Faq, Review, SiteSetting, Teacher } from '../../payload-types'
 import { lexicalToText } from '../../lib/lexical'
 import { isTodo, telHref, visibleStats, telegramHref, whatsappHref } from '../../lib/site'
@@ -354,11 +353,17 @@ export function FaqBlock({ faq, settings }: { faq: Faq[]; settings: SiteSetting 
             {faq.map((f, i) => (
               <details key={f.id} open={i === 0}>
                 <summary>
-                  {f.question}
+                  <Todo text={f.question} />
                   <ChevronDown size={24} {...ico} />
                 </summary>
                 <div className={s.answer}>
-                  <RichText data={f.answer} />
+                  {lexicalToText(f.answer)
+                    .split(/\n+/)
+                    .map((t, i) => (
+                      <p key={i}>
+                        <Todo text={t} />
+                      </p>
+                    ))}
                 </div>
               </details>
             ))}

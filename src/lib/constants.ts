@@ -39,3 +39,26 @@ export const PRICE_UNITS = [
 /** Подпись единицы цены: «за занятие», «в месяц», «за курс». */
 export const priceUnitLabel = (v?: string | null): string =>
   ({ lesson: 'за занятие', month: 'в месяц', course: 'за курс' })[(v ?? 'lesson') as 'lesson'] ?? 'за занятие'
+
+export const POST_CATEGORIES = [
+  { value: 'ege', label: 'ЕГЭ' },
+  { value: 'oge', label: 'ОГЭ' },
+  { value: 'school', label: 'Школа' },
+  { value: 'parents', label: 'Родителям' },
+  { value: 'news', label: 'Новости' },
+] as const
+export const postCategoryLabel = (v?: string | null) => POST_CATEGORIES.find((c) => c.value === v)?.label ?? ''
+
+export const FAQ_CATEGORIES = [
+  { value: 'booking', label: 'Запись и пробное занятие' },
+  { value: 'payment', label: 'Оплата и документы' },
+  { value: 'lessons', label: 'Занятия' },
+  { value: 'online', label: 'Онлайн-формат' },
+  { value: 'other', label: 'Другое' },
+] as const
+
+export const PAGE_SIZE = 12
+
+/** «5 марта 2026» (часовой пояс школы). */
+export const formatDate = (iso?: string | null): string =>
+  iso ? new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow' }) : ''
