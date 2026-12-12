@@ -9,7 +9,7 @@ import u from '../ui.module.css'
 const FORMAT_LABEL = Object.fromEntries(FORMATS.map((f) => [f.value, f.label.toLowerCase()])) as Record<string, string>
 const rub = (n: number) => `${n.toLocaleString('ru-RU')} ₽`
 
-export const hasRealPrice = (c: Course) => !c.isPlaceholder && !!c.price
+export const hasRealPrice = (c: Course) => !!c.price
 
 function duration(c: Course) {
   const d = c.duration
@@ -63,7 +63,7 @@ export function PricingTable({ group }: { group: PriceGroup }) {
                 <td data-label="Длительность">{duration(c)}</td>
                 <td data-label="Цена" className={p.price}>
                   <span>
-                    <strong>от {hasRealPrice(c) ? rub(c.price) : <span className="todo">[Цена]</span>}</strong>
+                    <strong>{hasRealPrice(c) ? (byFormat.length ? 'от ' : '') + rub(c.price) : <span className="todo">[Цена]</span>}</strong>
                     <small>{priceUnitLabel(c.priceUnit)}</small>
                     {byFormat.map((x) => (
                       <small key={x.format}>

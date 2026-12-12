@@ -35,7 +35,7 @@ export function CourseFacts({
   nextStart: string | null
 }) {
   const wa = whatsappHref(settings.whatsapp)
-  const priceKnown = !course.isPlaceholder && course.price
+  const priceKnown = !!course.price
   const d = course.duration
   const formats = [...new Set((course.formats ?? []).map((f) => FORMAT_LABEL[f]).filter(Boolean))]
   const lessons = d?.lessonMinutes ? `${d.lessonMinutes} мин` : null
@@ -50,11 +50,11 @@ export function CourseFacts({
           до {course.groupSizeMax ?? <span className="todo">[N]</span>} человек
         </Row>
         <Row label="Занятия">
-          {lessons && perWeek ? `${lessons}, ${perWeek}` : <Todo text="[длительность], [частота]" />}
+          {lessons ? [lessons, perWeek].filter(Boolean).join(', ') : <Todo text="[длительность], [частота]" />}
         </Row>
         <Row label="Цена">
           <strong>
-            от {priceKnown ? nbsp(course.price) : <span className="todo">[Цена]</span>} ₽
+            {priceKnown ? <>{course.pricesByFormat?.some((x) => x.price) ? 'от ' : ''}{nbsp(course.price)} ₽</> : <><span className="todo">[Цена]</span> ₽</>}
           </strong>{' '}
           <small>{priceUnitLabel(course.priceUnit)}</small>
         </Row>

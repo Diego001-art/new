@@ -73,10 +73,10 @@ export function subjectFallback(subject: Subject): { title: string; description:
 const FORMAT_LABEL: Record<string, string> = { group: 'группа', individual: 'индивидуально', online: 'онлайн' }
 
 export function courseFallback(course: Course, subject: Subject): { title: string; description: string } {
-  const priceKnown = !course.isPlaceholder && course.price
+  const priceKnown = !!course.price
   const formats = (course.formats ?? []).map((f) => FORMAT_LABEL[f]).filter(Boolean).join(', ')
   return {
-    title: `${course.title} в Краснодаре: курсы${priceKnown ? `, цена от ${course.price!.toLocaleString('ru-RU')} ₽` : ''}`,
+    title: `${course.title} в Краснодаре: курсы${priceKnown ? `, цена ${course.price!.toLocaleString('ru-RU')} ₽` : ''}`,
     description: `Курсы по предмету «${subject.title}», ${course.title} в Краснодаре.${formats ? ` Формат: ${formats}.` : ''} Пробное занятие.`,
   }
 }
@@ -111,8 +111,7 @@ export function courseJsonLd(course: Course, path: string) {
     inLanguage: 'ru',
     ...(description && { description }),
     provider: { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, url: SITE_URL },
-    ...(!course.isPlaceholder &&
-      course.price && {
+    ...(course.price && {
         offers: {
           '@type': 'Offer',
           price: course.price,
