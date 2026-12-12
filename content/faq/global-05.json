@@ -6,5 +6,6 @@
   "courses": [],
   "category": "online",
   "showOnFaqPage": true,
-  "order": 5
+  "order": 5,
+  "published": false
 }

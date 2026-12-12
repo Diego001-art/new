@@ -103,7 +103,7 @@ function Board({ slots, phone, qs }: { slots: Slot[]; phone: ReactNode; qs: stri
       <div className={s.filters} role="group" aria-label="Фильтры расписания">
         <Select label="Предмет" all="Все предметы" value={f.subject} options={subjects} onChange={(v) => setF({ subject: v, level: '', place: f.place })} />
         <Select label="Уровень" all="Все уровни" value={f.level} options={levels} onChange={set('level')} />
-        <Select label="Формат" all="Очно и онлайн" value={f.place} options={places} onChange={set('place')} />
+        <Select label="Формат" all="Все форматы" value={f.place} options={places} onChange={set('place')} />
         {active && (
           <button type="button" className={s.reset} onClick={() => setF({ subject: '', level: '', place: '' })}>
             Сбросить

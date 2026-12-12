@@ -512,6 +512,7 @@ export interface Faq {
   subjects?: (number | Subject)[] | null;
   courses?: (number | Course)[] | null;
   category?: ('booking' | 'payment' | 'lessons' | 'online' | 'other') | null;
+  published?: boolean | null;
   showOnFaqPage?: boolean | null;
   order?: number | null;
   updatedAt: string;
@@ -1098,6 +1099,7 @@ export interface FaqSelect<T extends boolean = true> {
   subjects?: T;
   courses?: T;
   category?: T;
+  published?: T;
   showOnFaqPage?: T;
   order?: T;
   updatedAt?: T;
@@ -1315,6 +1317,7 @@ export interface SiteSetting {
     legalAddress?: string | null;
   };
   foundedYear?: number | null;
+  foundedMonth?: number | null;
   address: {
     street: string;
     house?: string | null;
@@ -1334,7 +1337,10 @@ export interface SiteSetting {
   };
   workHours?:
     | {
-        days: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[];
+        /**
+         * Оставьте пустым, пока дни не уточнены: на сайте будет «с 10:00 до 21:00» без дней, разметка расписания не выводится.
+         */
+        days?: ('mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun')[] | null;
         open: string;
         close: string;
         id?: string | null;
@@ -1561,6 +1567,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         legalAddress?: T;
       };
   foundedYear?: T;
+  foundedMonth?: T;
   address?:
     | T
     | {

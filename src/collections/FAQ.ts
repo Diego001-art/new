@@ -61,6 +61,7 @@ export const FAQ: CollectionConfig = {
         { label: 'Другое', value: 'other' },
       ],
     },
+    { name: 'published', type: 'checkbox', label: 'Показывать вопрос на сайте', defaultValue: true },
     { name: 'showOnFaqPage', type: 'checkbox', label: 'Показывать на /faq', defaultValue: true },
     { name: 'order', type: 'number', label: 'Порядок', defaultValue: 0 },
   ],

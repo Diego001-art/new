@@ -62,10 +62,18 @@ collections:
           - label: Год основания
             name: foundedYear
             widget: number
-            hint: "Например, 2015. На главной выводится «Работаем с 2015 года». Пока пусто: надпись не показывается."
+            hint: "Например, 2025. На главной выводится «С 2025 года» или, если указан месяц, «С июля 2025». Пока пусто: надпись не показывается."
             required: false
             value_type: int
             min: 1990
+          - label: Месяц основания
+            name: foundedMonth
+            widget: number
+            hint: "Число от 1 до 12 (июль = 7). Можно оставить пустым."
+            required: false
+            value_type: int
+            min: 1
+            max: 12
           - label: Адрес
             name: address
             widget: object
@@ -152,14 +160,14 @@ collections:
           - label: Часы работы
             name: workHours
             widget: list
-            hint: "Добавьте строку для каждой группы дней: например «Пн–Пт 10:00–20:00»."
+            hint: "Добавьте строку: время открытия и закрытия. Дни недели пока не выбраны (владелец их не назвал): пока поле «Дни» пустое, на сайте выводится «с 10:00 до 21:00» без дней и разметка расписания для поисковиков не выводится. Выберите дни, и они появятся на сайте и в разметке."
             required: false
             fields:
               - label: Дни
                 name: days
                 widget: select
-                hint: Выберите один или несколько дней.
-                required: true
+                hint: "Оставьте пустым, пока дни работы не уточнены. Заполненные дни выводятся на сайте и в разметке schema.org."
+                required: false
                 options: &a4
                   - label: Понедельник
                     value: mon
@@ -1172,6 +1180,12 @@ collections:
           - label: Другое
             value: other
         default: other
+      - label: Показывать вопрос на сайте
+        name: published
+        widget: boolean
+        hint: "Выключено: вопрос скрыт везде (в том числе на страницах курсов)."
+        required: false
+        default: true
       - label: Показывать на странице /faq
         name: showOnFaqPage
         widget: boolean

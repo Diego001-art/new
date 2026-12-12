@@ -9,7 +9,7 @@ import { TrialLink } from '../TrialLink'
 import c from './catalog.module.css'
 import u from '../ui.module.css'
 
-const FORMAT_LABEL: Record<string, string> = { group: 'очно', individual: 'очно', online: 'онлайн' }
+const FORMAT_LABEL: Record<string, string> = { group: 'очно, в группе', individual: 'очно', online: 'онлайн' }
 
 const nbsp = (n: number) => n.toLocaleString('ru-RU')
 
@@ -45,7 +45,7 @@ export function CourseFacts({
       <h2 id="facts-h">Коротко о курсе</h2>
       <dl>
         <Row label="Уровень">{levelShort(course)}</Row>
-        <Row label="Формат">{formats.length ? formats.join(' или ') : 'очно или онлайн'}</Row>
+        <Row label="Формат">{formats.length ? formats.join(' или ') : 'очно, в группе'}</Row>
         <Row label="Группа">
           до {course.groupSizeMax ?? <span className="todo">[N]</span>} человек
         </Row>

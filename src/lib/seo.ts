@@ -66,7 +66,7 @@ export async function buildMetadata(args: { seo: SeoLike; path: string; title: s
 export function subjectFallback(subject: Subject): { title: string; description: string } {
   return {
     title: `${subject.title}: курсы и подготовка в Краснодаре`,
-    description: (subject.shortDescription || `Курсы по предмету «${subject.title}» в Краснодаре: ОГЭ, ЕГЭ и школьная программа. Пробное занятие.`).slice(0, 150),
+    description: (subject.shortDescription || `Курсы по предмету «${subject.title}» в Краснодаре: ОГЭ, ЕГЭ и школьная программа. Первое занятие бесплатно.`).slice(0, 150),
   }
 }
 
@@ -77,7 +77,7 @@ export function courseFallback(course: Course, subject: Subject): { title: strin
   const formats = (course.formats ?? []).map((f) => FORMAT_LABEL[f]).filter(Boolean).join(', ')
   return {
     title: `${course.title} в Краснодаре: курсы${priceKnown ? `, цена ${course.price!.toLocaleString('ru-RU')} ₽` : ''}`,
-    description: `Курсы по предмету «${subject.title}», ${course.title} в Краснодаре.${formats ? ` Формат: ${formats}.` : ''} Пробное занятие.`,
+    description: `Курсы по предмету «${subject.title}», ${course.title} в Краснодаре.${formats ? ` Формат: ${formats}.` : ''} Первое занятие бесплатно.`,
   }
 }
 

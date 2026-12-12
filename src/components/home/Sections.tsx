@@ -3,7 +3,7 @@ import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDow
 import type { Course, Faq, Review, SiteSetting, Subject, Teacher } from '../../payload-types'
 import { levelShort } from '../../lib/catalog'
 import { lexicalToText } from '../../lib/lexical'
-import { consentNote, formatHours, isTodo, leadFormOn, telHref, visibleStats, getMessengers } from '../../lib/site'
+import { sinceLabel, consentNote, formatHours, isTodo, leadFormOn, telHref, visibleStats, getMessengers } from '../../lib/site'
 import { subjectOf } from '../../lib/home-data'
 import { Todo } from '../Todo'
 import { MessengerButtons } from '../Messengers'
@@ -43,9 +43,7 @@ export function Hero({ settings }: { settings: SiteSetting }) {
           {settings.foundedYear ? (
             <div className={s.since}>
               <small>Работаем</small>
-              <strong>
-                С <span>{settings.foundedYear}</span> года
-              </strong>
+              <strong>{sinceLabel(settings)}</strong>
             </div>
           ) : null}
         </div>
@@ -271,7 +269,7 @@ export function ReviewCard({ review: r }: { review: Review }) {
   const role = r.authorRole === 'parent' ? 'Родитель' : 'Ученик'
   return (
     <figure className={s.review}>
-      {r.isSample && <span className="todo" style={{ alignSelf: 'flex-start', fontWeight: 700, fontSize: 13 }}>Образец</span>}
+      {r.isSample && <span className="sampleBadge">Образец отзыва</span>}
       <blockquote>
         <Todo text={r.text} />
       </blockquote>
@@ -280,7 +278,6 @@ export function ReviewCard({ review: r }: { review: Review }) {
           <Todo text={r.authorName} />
         </strong>
         {[role, course].filter(Boolean).join(', ')}
-        {r.isSample && <small style={{ display: 'block' }}>Пример отзыва — замените в админке</small>}
       </figcaption>
     </figure>
   )

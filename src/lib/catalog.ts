@@ -96,7 +96,7 @@ export const getFaqOf = cache(async (kind: 'subjects' | 'courses', id: number): 
   const payload = await getPayloadClient()
   const res = await payload.find({
     collection: 'faq',
-    where: { [kind]: { contains: id } } as never,
+    where: { and: [{ [kind]: { contains: id } }, { published: { not_equals: false } }] } as never,
     sort: 'order',
     limit: 20,
   })

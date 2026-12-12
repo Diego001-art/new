@@ -8,5 +8,6 @@
   ],
   "category": "other",
   "showOnFaqPage": false,
-  "order": 5
+  "order": 5,
+  "published": false
 }

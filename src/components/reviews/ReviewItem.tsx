@@ -36,9 +36,8 @@ export function ReviewItem({ v }: { v: ReviewView }) {
           </strong>
           <span className={r.role}>{v.role === 'parent' ? 'Родитель' : 'Ученик'}</span>
         </div>
-        {v.isSample ? <span className="todo">Образец</span> : v.rating ? <Stars value={v.rating} /> : null}
+        {v.isSample ? <span className="sampleBadge">Образец отзыва</span> : v.rating ? <Stars value={v.rating} /> : null}
       </header>
-      {v.isSample && <p className={r.sample}>Пример отзыва — замените в админке</p>}
       <blockquote className={r.text}>
         <Todo text={v.text} />
       </blockquote>

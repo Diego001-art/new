@@ -53,7 +53,7 @@ export async function getFaq(): Promise<Faq[]> {
   const payload = await getPayloadClient()
   const res = await payload.find({
     collection: 'faq',
-    where: { scope: { equals: 'global' } },
+    where: { and: [{ scope: { equals: 'global' } }, { published: { not_equals: false } }] },
     sort: 'order',
     limit: 4,
   })

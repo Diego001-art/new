@@ -41,6 +41,13 @@ export const SiteSettings: GlobalConfig = {
         req?.context?.seed || (v != null && v >= 1990 && v <= new Date().getFullYear()) ? true : 'Год 1990–текущий',
     },
     {
+      name: 'foundedMonth',
+      type: 'number',
+      label: 'Месяц основания (1–12, необязательно)',
+      min: 1,
+      max: 12,
+    },
+    {
       name: 'address',
       type: 'group',
       label: 'Адрес (NAP)',
@@ -91,7 +98,14 @@ export const SiteSettings: GlobalConfig = {
       type: 'array',
       label: 'Часы работы',
       fields: [
-        { name: 'days', type: 'select', hasMany: true, label: 'Дни', required: true, options: [...DAYS] },
+        {
+          name: 'days',
+          type: 'select',
+          hasMany: true,
+          label: 'Дни',
+          options: [...DAYS],
+          admin: { description: 'Оставьте пустым, пока дни не уточнены: на сайте будет «с 10:00 до 21:00» без дней, разметка расписания не выводится.' },
+        },
         time('open', 'Открытие'),
         time('close', 'Закрытие'),
       ],

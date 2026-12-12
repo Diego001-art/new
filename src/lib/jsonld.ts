@@ -20,7 +20,7 @@ export function organizationJsonLd(s: SiteSetting) {
     ...(ok(a?.street) && { streetAddress: [a.street, a.house].filter(ok).join(', ') }),
     ...(ok(a?.postalCode) && { postalCode: a.postalCode }),
   }
-  const hours = (s.workHours ?? []).map((h) => ({
+  const hours = (s.workHours ?? []).filter((h) => (h.days ?? []).length > 0).map((h) => ({
     '@type': 'OpeningHoursSpecification',
     dayOfWeek: (h.days ?? []).map((d) => DAY_URL[d]),
     opens: h.open,
@@ -37,7 +37,7 @@ export function organizationJsonLd(s: SiteSetting) {
     ...(ok(s.legalName) && { legalName: s.legalName }),
     ...(phoneIntl(s.phone) && { telephone: phoneIntl(s.phone) }),
     ...(ok(s.email) && { email: s.email }),
-    ...(s.foundedYear && { foundingDate: String(s.foundedYear) }),
+    ...(s.foundedYear && { foundingDate: s.foundedMonth ? `${s.foundedYear}-${String(s.foundedMonth).padStart(2, '0')}` : String(s.foundedYear) }),
     ...(ok(a?.street) && { address }),
     ...(s.geo?.lat != null && s.geo?.lng != null && {
       geo: { '@type': 'GeoCoordinates', latitude: s.geo.lat, longitude: s.geo.lng },

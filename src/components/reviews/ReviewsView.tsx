@@ -115,6 +115,9 @@ export async function ReviewsView({ page }: { page: number }) {
 
       <section className={`${u.section} ${u.sectionAlt}`} id="list" aria-label="Список отзывов">
         <div className={u.container}>
+          {views.some((v) => v.isSample) && (
+            <p className={r.sampleNote}>Отзывы-образцы, скоро заменим на реальные</p>
+          )}
           {views.length === 0 ? (
             <p className={r.leave}>Отзывы скоро появятся. Пока вы можете прочитать отзывы о школе на Яндекс Картах и в 2ГИС.</p>
           ) : (

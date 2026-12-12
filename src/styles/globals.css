@@ -9,9 +9,12 @@ a{color:var(--color-link)}
 :focus-visible{outline:3px solid var(--color-focus);outline-offset:3px;border-radius:4px}
 [data-on-navy] :focus-visible{outline-color:var(--color-focus-on-navy)}
 /* заглушки к подтверждению */
+.sampleBadge{display:inline-flex;align-self:flex-start;align-items:center;background:var(--color-yellow-soft);border:1px solid var(--color-yellow);border-radius:999px;padding:3px 12px;font-size:var(--fs-small);font-weight:700;color:var(--color-navy);line-height:1.4}
 .todo{background:var(--color-yellow-soft);border-radius:4px;padding:0 4px;color:var(--color-navy);white-space:nowrap}
-[data-on-navy] .todo{background:none;color:var(--color-link-on-navy);padding:0}
-blockquote .todo{white-space:normal}
+[data-on-navy] .sampleBadge{display:inline-flex;align-self:flex-start;align-items:center;background:var(--color-yellow-soft);border:1px solid var(--color-yellow);border-radius:999px;padding:3px 12px;font-size:var(--fs-small);font-weight:700;color:var(--color-navy);line-height:1.4}
+.todo{background:none;color:var(--color-link-on-navy);padding:0}
+blockquote .sampleBadge{display:inline-flex;align-self:flex-start;align-items:center;background:var(--color-yellow-soft);border:1px solid var(--color-yellow);border-radius:999px;padding:3px 12px;font-size:var(--fs-small);font-weight:700;color:var(--color-navy);line-height:1.4}
+.todo{white-space:normal}
 /* место под cookie-баннер, пока он открыт */
 /* только мобильный: липкая панель связи (80px) и cookie-баннер над ней */
 @media (max-width:767.98px){

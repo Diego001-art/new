@@ -63,10 +63,20 @@ export const getMessengers = (s: SiteSetting): Messenger[] => {
 const DAY_ORDER = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'] as const
 const DAY_SHORT: Record<string, string> = { mon: 'Пн', tue: 'Вт', wed: 'Ср', thu: 'Чт', fri: 'Пт', sat: 'Сб', sun: 'Вс' }
 
-/** «Пн–Пт 10:00–20:00» из массива workHours. */
+const MONTH_GEN = ['января', 'февраля', 'марта', 'апреля', 'мая', 'июня', 'июля', 'августа', 'сентября', 'октября', 'ноября', 'декабря']
+
+/** «с июля 2025» (если задан месяц) или «с 2025 года». */
+export const sinceLabel = (s: SiteSetting): string | null => {
+  if (!s.foundedYear) return null
+  const m = s.foundedMonth && s.foundedMonth >= 1 && s.foundedMonth <= 12 ? MONTH_GEN[s.foundedMonth - 1] : null
+  return m ? `с ${m} ${s.foundedYear}` : `с ${s.foundedYear} года`
+}
+
+/** «Пн–Пт 10:00–20:00» из массива workHours; без дней: «с 10:00 до 21:00». */
 export const formatHours = (rows: SiteSetting['workHours']): string[] =>
   (rows ?? []).map((r) => {
     const days = DAY_ORDER.filter((d) => r.days?.includes(d))
+    if (days.length === 0) return `с ${r.open} до ${r.close}`
     let label = days.map((d) => DAY_SHORT[d]).join(', ')
     if (days.length > 2) {
       const idx = days.map((d) => DAY_ORDER.indexOf(d))

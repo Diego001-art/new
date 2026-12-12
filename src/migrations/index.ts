@@ -2,6 +2,7 @@ import * as migration_20261209_145208_initial from './20261209_145208_initial';
 import * as migration_20261209_160000_photos from './20261209_160000_photos';
 import * as migration_20261212_100000_house_max_sample from './20261212_100000_house_max_sample';
 import * as migration_20261212_120000_lead_form_flag from './20261212_120000_lead_form_flag';
+import * as migration_20261212_140000_faq_published_founded_month from './20261212_140000_faq_published_founded_month';
 
 export const migrations = [
   {
@@ -23,5 +24,10 @@ export const migrations = [
     up: migration_20261212_120000_lead_form_flag.up,
     down: migration_20261212_120000_lead_form_flag.down,
     name: '20261212_120000_lead_form_flag'
+  },
+  {
+    up: migration_20261212_140000_faq_published_founded_month.up,
+    down: migration_20261212_140000_faq_published_founded_month.down,
+    name: '20261212_140000_faq_published_founded_month'
   },
 ];

@@ -1,11 +1,11 @@
 {
   "published": true,
   "isSample": true,
-  "authorName": "Имя родителя",
-  "authorRole": "parent",
-  "course": "istoriya-ege",
-  "text": "[Образец для курса «ЕГЭ по истории». Что было до занятий, что изменилось, какой предмет и учитель. Только реальный отзыв с согласия автора.]",
+  "authorName": "Полина Д.",
+  "authorRole": "student",
+  "course": "obshchestvoznanie-ege",
+  "text": "Группа небольшая, можно задавать вопросы прямо во время урока. Темы идут по порядку, и в них легче ориентироваться.",
   "rating": 5,
-  "reviewDate": "2026-12-01",
+  "reviewDate": "2026-12-04",
   "consent": false
 }

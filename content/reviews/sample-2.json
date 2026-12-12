@@ -1,11 +1,11 @@
 {
   "published": true,
   "isSample": true,
-  "authorName": "Имя родителя",
-  "authorRole": "parent",
-  "course": "russkij-yazyk-5-9-klass",
-  "text": "[Образец для курса «Русский язык, 5–9 класс». Что было до занятий, что изменилось, какой предмет и учитель. Только реальный отзыв с согласия автора.]",
+  "authorName": "Андрей С.",
+  "authorRole": "student",
+  "course": "russkij-yazyk-ege",
+  "text": "На занятиях мы много пишем и разбираем свои ошибки вместе с учителем. Стало проще работать с текстом и оформлять ответы.",
   "rating": 5,
-  "reviewDate": "2026-12-01",
+  "reviewDate": "2026-12-02",
   "consent": false
 }

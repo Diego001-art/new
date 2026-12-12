@@ -78,7 +78,7 @@ export const getPublishedReviews = cache(async (): Promise<Review[]> => {
 
 export const getFaqPageItems = cache(async (): Promise<Faq[]> => {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'faq', where: { showOnFaqPage: { equals: true } }, sort: 'order', limit: 500, depth: 0 })
+  const res = await payload.find({ collection: 'faq', where: { and: [{ showOnFaqPage: { equals: true } }, { published: { not_equals: false } }] }, sort: 'order', limit: 500, depth: 0 })
   return res.docs
 })
 
@@ -88,7 +88,7 @@ export const withGlobalFaq = cache(async (linked: Faq[]): Promise<Faq[]> => {
   const payload = await getPayloadClient()
   const res = await payload.find({
     collection: 'faq',
-    where: { and: [{ scope: { equals: 'global' } }, ...(linked.length ? [{ id: { not_in: linked.map((f) => f.id) } }] : [])] },
+    where: { and: [{ scope: { equals: 'global' } }, { published: { not_equals: false } }, ...(linked.length ? [{ id: { not_in: linked.map((f) => f.id) } }] : [])] },
     sort: 'order',
     limit: 2,
     depth: 0,
