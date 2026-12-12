@@ -75,4 +75,4 @@ export const formatDate = (iso?: string | null): string =>
   iso ? new Date(iso).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow' }) : ''
 
 /** Латинское написание названия школы (schema.org alternateName). */
-export const LATIN_NAME = 'Kyroom'
+export const LATIN_NAME = 'Kairoom'
