@@ -27,6 +27,14 @@
 .chips a{display:inline-flex;align-items:center;min-height:36px;padding:4px 14px;border-radius:var(--radius-pill);border:1.5px solid var(--color-navy);color:var(--color-navy);font-weight:600;font-size:var(--fs-small);text-decoration:none}
 .chips a:hover{background:var(--color-navy);color:#fff}
 .subject .more{margin-top:auto;align-self:flex-start}
+.subjectPh{padding:0;overflow:hidden;gap:0}
+.subjectIn{padding:var(--space-4);display:flex;flex-direction:column;gap:12px;flex:1}
+.subject .subjectIn h2{font-size:var(--fs-h3)}
+.subjectAll{background:var(--color-navy);justify-content:center}
+.subjectAll .subjectIn{justify-content:center}
+.subjectAll h2 a{color:#fff}
+.subjectAll p{color:var(--color-text-on-navy-muted)}
+.subjectAll .more{background:var(--color-yellow);border-color:var(--color-yellow);color:var(--color-navy)}
 .others{display:grid;gap:12px;margin-top:var(--space-3)}
 .others a{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px 20px;min-height:var(--tap);font-weight:700;color:var(--color-navy);text-decoration:none}
 .others a:hover{text-decoration:underline}
@@ -41,6 +49,7 @@
   .others{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
 }
 @media (min-width:1024px){
+  .subjects{grid-template-columns:repeat(3,1fr)}
   .hero h1{font-size:3.25rem;max-width:900px}
   .two{grid-template-columns:1fr 1fr;gap:var(--space-7)}
 }

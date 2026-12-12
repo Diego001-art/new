@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone, Send } from 'lucide-react'
-import type { Course, Faq, Review, SiteSetting, Teacher } from '../../payload-types'
+import type { Course, Faq, Review, SiteSetting, Subject, Teacher } from '../../payload-types'
+import { levelShort } from '../../lib/catalog'
 import { lexicalToText } from '../../lib/lexical'
 import { consentNote, isTodo, telHref, visibleStats, telegramHref, whatsappHref } from '../../lib/site'
 import { subjectOf } from '../../lib/home-data'
@@ -134,26 +135,51 @@ export function CourseCard({ course: c, trialPath }: { course: Course; trialPath
   )
 }
 
-export function Courses({ courses }: { courses: Course[] }) {
-  if (courses.length === 0) return null
+/** Подписи уровней предмета по порядку курсов: «ОГЭ · ЕГЭ». */
+function levelLine(courses: Course[]): string {
+  const seen: string[] = []
+  for (const c of courses) {
+    const l = levelShort(c)
+    if (!seen.includes(l)) seen.push(l)
+  }
+  return seen.join(' · ')
+}
+
+export function SubjectsGrid({ subjects, courses }: { subjects: Subject[]; courses: Course[] }) {
+  if (subjects.length === 0) return null
   return (
     <section className={`${u.section} ${u.sectionAlt}`} id="courses" aria-labelledby="courses-h">
       <div className={u.container}>
         <div className={u.sectionHead}>
           <p className={u.eyebrow}>Предметы</p>
           <h2 id="courses-h">{HOME.sections.coursesTitle}</h2>
-          <p>Выберите класс или экзамен. На каждый курс можно записаться на пробное занятие.</p>
+          <p>Выберите предмет, затем класс или экзамен. На каждый курс можно записаться на пробное занятие.</p>
         </div>
-        <div className={s.cards}>
-          {courses.map((c) => (
-            <CourseCard key={c.id} course={c} />
-          ))}
-        </div>
-        <div className={u.center}>
-          <Link className={`${u.btn} ${u.secondary}`} href="/predmety">
-            Все предметы и цены <ArrowRight size={20} {...ico} />
-          </Link>
-        </div>
+        <ul className={s.subjectGrid}>
+          {subjects.map((subj) => {
+            const levels = levelLine(courses.filter((c) => subjectOf(c)?.id === subj.id))
+            return (
+              <li key={subj.id} className={s.subjectCard}>
+                <Photo media={subj.image} label="Фото предмета" ratio="3/2" sizes="(min-width:1200px) 280px, (min-width:768px) 30vw, 100vw" radius="0" />
+                <div className={s.subjectBody}>
+                  <h3>
+                    <Link href={`/predmety/${subj.slug}`}>{subj.title}</Link>
+                  </h3>
+                  {levels && <p className={s.subjectLevels}>{levels}</p>}
+                </div>
+              </li>
+            )
+          })}
+          <li className={`${s.subjectCard} ${s.subjectAll}`}>
+            <div className={s.subjectBody}>
+              <h3>
+                <Link href="/ceny">Все курсы и цены</Link>
+              </h3>
+              <p className={s.subjectLevels}>Таблицы по всем предметам</p>
+              <ArrowRight size={28} {...ico} />
+            </div>
+          </li>
+        </ul>
       </div>
     </section>
   )
@@ -287,12 +313,11 @@ export function Apply({ settings, courses, preselect, alt }: { settings: SiteSet
           <ul className={s.applyList}>
             {HOME.steps.map((t, i) => {
               const Icon = stepIcons[i]
-              const text = t.replace('[Телефон]', settings.phone || '[Телефон]')
               return (
                 <li key={t}>
                   <Icon size={24} {...ico} />
                   <span>
-                    <Todo text={text} />
+                    <Todo text={t} />
                   </span>
                 </li>
               )
@@ -304,7 +329,7 @@ export function Apply({ settings, courses, preselect, alt }: { settings: SiteSet
           consentNote={consentNote(settings)}
           courses={courses.map((c) => {
             const subj = subjectOf(c)
-            return { key: subj ? `${subj.slug}/${c.slug}` : c.slug, title: c.title }
+            return { key: subj ? `${subj.slug}/${c.slug}` : c.slug, title: c.title, group: subj?.title }
           })}
           whatsappHref={whatsappHref(settings.whatsapp)}
           telegramHref={telegramHref(settings.telegram)}

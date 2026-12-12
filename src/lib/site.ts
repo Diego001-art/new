@@ -1,9 +1,10 @@
 import { getPayloadClient } from './payload'
 import type { SiteSetting } from '../payload-types'
+import { phoneE164 } from './constants'
 
 export const isDev = process.env.NODE_ENV !== 'production'
 
-/** Значение-заглушка вида «[Телефон]». */
+/** Значение-заглушка вида «[Цена]». */
 export const isTodo = (v?: string | null): boolean => !v || /\[[^\]]*\]/.test(v)
 
 export const getSettings = async (): Promise<SiteSetting> => {
@@ -14,8 +15,16 @@ export const getSettings = async (): Promise<SiteSetting> => {
 /** Реальные ссылки; для заглушек в dev подставляется фиктивный адрес (чтобы проверить вёрстку), в prod ссылки нет. */
 const devFallback = <T,>(v: T): T | null => (isDev ? v : null)
 
-export const telHref = (phone?: string | null): string | null =>
-  phone && /^\+7\d{10}$/.test(phone) ? `tel:${phone}` : devFallback('tel:+70000000000')
+/** «+7 986 734-62-59» для разметки schema.org. */
+export const phoneIntl = (phone?: string | null): string | null => {
+  const p = phoneE164(phone)
+  return p ? `+7 ${p.slice(2, 5)} ${p.slice(5, 8)}-${p.slice(8, 10)}-${p.slice(10, 12)}` : null
+}
+
+export const telHref = (phone?: string | null): string | null => {
+  const p = phoneE164(phone)
+  return p ? `tel:${p}` : devFallback('tel:+70000000000')
+}
 
 export const whatsappHref = (v?: string | null): string | null => {
   if (!v || isTodo(v)) return devFallback('https://wa.me/70000000000')

@@ -1,5 +1,5 @@
 ---
-published: true
+published: false
 fullName: "[Имя Фамилия]"
 position: ""
 subjects:

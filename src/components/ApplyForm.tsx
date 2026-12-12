@@ -37,8 +37,19 @@ export function maskPhone(raw: string): { text: string; digits: string } {
   return { text: t, digits: d }
 }
 
+/** Курсы по предметам (optgroup), порядок предметов и курсов сохраняется. */
+function groupCourses<T extends { group?: string }>(courses: T[]): { group: string | undefined; items: T[] }[] {
+  const out: { group: string | undefined; items: T[] }[] = []
+  for (const c of courses) {
+    const g = out.find((x) => x.group === c.group)
+    if (g) g.items.push(c)
+    else out.push({ group: c.group, items: [c] })
+  }
+  return out
+}
+
 type Props = {
-  courses: { key: string; title: string }[]
+  courses: { key: string; title: string; group?: string }[]
   whatsappHref: string | null
   telegramHref: string | null
   /** Ключ курса (predmet/uroven), выбранный при первой отрисовке */
@@ -162,11 +173,23 @@ export function ApplyForm({ courses, whatsappHref, telegramHref, preselect, cons
         <label htmlFor={f('course')}>Курс</label>
         <select id={f('course')} name="course" value={course} onChange={(e) => setCourse(e.target.value)} aria-describedby={f('course-e')}>
           <option value="">Пока не знаю, нужна консультация</option>
-          {courses.map((c) => (
-            <option key={c.key} value={c.key}>
-              {c.title}
-            </option>
-          ))}
+          {groupCourses(courses).map(({ group, items }) =>
+            group ? (
+              <optgroup key={group} label={group}>
+                {items.map((c) => (
+                  <option key={c.key} value={c.key}>
+                    {c.title}
+                  </option>
+                ))}
+              </optgroup>
+            ) : (
+              items.map((c) => (
+                <option key={c.key} value={c.key}>
+                  {c.title}
+                </option>
+              ))
+            ),
+          )}
         </select>
         <FieldError id={f('course-e')} text={errors.course} />
       </div>

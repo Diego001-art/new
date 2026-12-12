@@ -1,0 +1,12 @@
+{
+  "question": "Нужен ли свой атлас?",
+  "answer": "Желательно: на экзамене работают с картами, а привычка читать их формируется на занятиях. Какие материалы выдаёт школа: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "geografiya-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

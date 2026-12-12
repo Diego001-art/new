@@ -1,0 +1,12 @@
+{
+  "question": "Бывают ли индивидуальные занятия?",
+  "answer": "Индивидуальные занятия: [уточнить, есть ли и сколько стоят].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "literatura-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

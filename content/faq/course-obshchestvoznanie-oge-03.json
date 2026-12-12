@@ -1,0 +1,12 @@
+{
+  "question": "Берёте ли вы учеников, которые только начали изучать курс?",
+  "answer": "Да. Учитель определит, с каких разделов стоит начать. Сверить со спецификацией ФИПИ [год].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "obshchestvoznanie-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

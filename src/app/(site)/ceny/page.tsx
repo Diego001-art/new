@@ -28,9 +28,9 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     seo: null,
     path: PATH,
-    title: 'Цены на курсы ЕГЭ и ОГЭ в Краснодаре — [Школа]',
+    title: 'Цены на курсы ОГЭ и ЕГЭ в Краснодаре — [Школа]',
     description:
-      'Стоимость занятий по математике, русскому и другим предметам: группы, индивидуально, онлайн. Что входит в цену, скидки, оплата частями.',
+      'Стоимость подготовки к ОГЭ и ЕГЭ по 11 предметам: группы, индивидуально, онлайн. Что входит в цену, скидки, оплата.',
   })
 }
 
@@ -89,7 +89,7 @@ export default async function PricingPage() {
 
   const phone = settings.phone
   const tel = telHref(phone)
-  const phoneNode = isTodo(phone) ? <Todo text={phone || '[Телефон]'} /> : <a href={tel ?? undefined} data-goal="click_phone">{phone}</a>
+  const phoneNode = isTodo(phone) ? <Todo text={phone} /> : <a href={tel ?? undefined} data-goal="click_phone">{phone}</a>
 
   let alt = false
   const next = (present: boolean) => {
@@ -122,7 +122,18 @@ export default async function PricingPage() {
               <p>Цены уточняются, позвоните {phoneNode}.</p>
             </div>
           ) : (
-            groups.map((g) => <PricingTable key={g.slug} group={g} />)
+            <>
+              {groups.length > 3 && (
+                <ul className={c.chips} aria-label="Перейти к предмету" style={{ marginBottom: 'var(--space-4)' }}>
+                  {groups.map((g) => (
+                    <li key={g.slug}>
+                      <a href={`#predmet-${g.slug}`}>{g.title}</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {groups.map((g) => <PricingTable key={g.slug} group={g} />)}
+            </>
           )}
         </div>
       </section>

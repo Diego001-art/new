@@ -31,6 +31,14 @@ export const DAYS = [
 
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/
 export const PHONE_RE = /^\+7\d{10}$/
+
+/** Любая запись российского номера («8 (986) 734-62-59», +79867346259) в +7XXXXXXXXXX; null для заглушек и мусора. */
+export const phoneE164 = (phone?: string | null): string | null => {
+  if (!phone || /\[[^\]]*\]/.test(phone)) return null
+  let d = phone.replace(/\D/g, '')
+  if (d.length === 11 && (d[0] === '7' || d[0] === '8')) d = d.slice(1)
+  return d.length === 10 ? `+7${d}` : null
+}
 export const TIME_RE = /^([01]\d|2[0-3]):[0-5]\d$/
 
 export const PRICE_UNITS = [

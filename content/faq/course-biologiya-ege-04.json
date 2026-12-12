@@ -1,0 +1,12 @@
+{
+  "question": "Есть ли занятия в онлайн-формате?",
+  "answer": "Да, формат онлайн доступен: [уточнить]. Рисунки и схемы разбираются в совместной электронной доске.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "biologiya-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

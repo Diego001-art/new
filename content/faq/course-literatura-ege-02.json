@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли готовиться вместе с русским языком?",
+  "answer": "Да, это частая комбинация. Мы подберём расписание, чтобы занятия не пересекались: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "literatura-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}

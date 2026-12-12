@@ -34,6 +34,21 @@
 .card > a{display:block;color:inherit;text-decoration:none}
 .cardBody > a:last-child{margin-top:4px}
 
+.subjectGrid{display:grid;gap:var(--space-3);grid-template-columns:repeat(2,1fr);list-style:none;padding:0;margin:0}
+.subjectCard{position:relative;background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+.subjectBody{padding:var(--space-3);display:flex;flex-direction:column;gap:4px;flex:1}
+.subjectCard h3{font-size:var(--fs-h4);line-height:1.25}
+.subjectCard h3 a{color:inherit;text-decoration:none}
+.subjectCard h3 a::after{content:"";position:absolute;inset:0}
+.subjectCard:hover h3 a{text-decoration:underline}
+.subjectCard:focus-within{outline:3px solid var(--color-navy);outline-offset:2px}
+.subjectLevels{font-size:var(--fs-small);font-weight:600;color:var(--color-text-muted)}
+.subjectAll{background:var(--color-navy);justify-content:center}
+.subjectAll .subjectBody{justify-content:center;gap:8px}
+.subjectAll h3 a{color:#fff}
+.subjectAll .subjectLevels{color:var(--color-text-on-navy-muted)}
+.subjectAll svg{color:var(--color-yellow);margin-top:var(--space-2)}
+
 .stats{background:var(--color-navy);color:#fff;padding:var(--space-6) 0}
 .statsList{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-5) var(--space-3)}
 .num{font:700 var(--fs-number)/1 var(--font-heading);color:var(--color-yellow);display:block}
@@ -80,6 +95,8 @@
   .heroActions{display:flex}
   .advList{grid-template-columns:1fr 1fr}
   .cards{grid-template-columns:repeat(2,1fr)}
+  .subjectGrid{grid-template-columns:repeat(3,1fr);gap:var(--space-4)}
+  .subjectBody{padding:var(--space-4)}
   .teachers{grid-template-columns:repeat(3,1fr)}
   .statsList{grid-template-columns:repeat(4,1fr)}
 }
@@ -90,6 +107,7 @@
   .advList{grid-template-columns:repeat(4,1fr);gap:var(--space-5)}
   .aboutGrid{grid-template-columns:1fr 1.1fr;align-items:start;gap:var(--space-7)}
   .cards{grid-template-columns:repeat(3,1fr)}
+  .subjectGrid{grid-template-columns:repeat(4,1fr)}
   .applyGrid{grid-template-columns:1fr 1fr;gap:var(--space-7)}
   .faqWrap{grid-template-columns:1fr 360px;gap:var(--space-6)}
   .faqHelp{position:sticky;top:calc(var(--header-h) + 24px)}

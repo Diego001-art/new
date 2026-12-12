@@ -1,0 +1,12 @@
+{
+  "question": "Какие вузы требуют географию?",
+  "answer": "Список зависит от вуза и направления, смотрите правила приёма выбранного вуза. Курс готовит к самому экзамену.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "geografiya-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

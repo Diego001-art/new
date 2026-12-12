@@ -1,0 +1,12 @@
+{
+  "question": "Как проходят пробные варианты?",
+  "answer": "Ученик решает вариант в формате экзамена, затем разбирает ошибки с учителем. Сверить со спецификацией ФИПИ [год].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "biologiya-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import { SITE_URL } from '../../lib/constants'
 import { getSettings, isTodo } from '../../lib/site'
-import { getCourses, getFaq, getReviews, getTeachers } from '../../lib/home-data'
+import { getCourses, getFaq, getHomeSubjects, getReviews, getTeachers } from '../../lib/home-data'
 import { HOME } from '../../components/home/content'
-import { Hero, Advantages, About, Courses, Stats, Teachers, Reviews, Apply, FaqBlock } from '../../components/home/Sections'
+import { Hero, Advantages, About, SubjectsGrid, Stats, Teachers, Reviews, Apply, FaqBlock } from '../../components/home/Sections'
 import { JsonLd } from '../../components/JsonLd'
 import { organizationJsonLd } from '../../lib/jsonld'
 
@@ -14,7 +14,6 @@ export async function generateMetadata(): Promise<Metadata> {
     t
       .replace('[Школа]', isTodo(s.name) ? '[Школа]' : s.name)
       .replace('[Адрес]', isTodo(s.address?.street) ? '[Адрес]' : `${s.address.street}`)
-      .replace('[Телефон]', isTodo(s.phone) ? '[Телефон]' : s.phone)
   const title = sub(HOME.title)
   const description = sub(HOME.description)
   const url = `${SITE_URL}/`
@@ -27,9 +26,10 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function HomePage() {
-  const [settings, courses, teachers, reviews, faq] = await Promise.all([
+  const [settings, courses, subjects, teachers, reviews, faq] = await Promise.all([
     getSettings(),
     getCourses(),
+    getHomeSubjects(),
     getTeachers(),
     getReviews(),
     getFaq(),
@@ -41,7 +41,7 @@ export default async function HomePage() {
       <Hero settings={settings} />
       <Advantages />
       <About settings={settings} />
-      <Courses courses={courses} />
+      <SubjectsGrid subjects={subjects} courses={courses} />
       <Stats settings={settings} />
       <Teachers teachers={teachers} />
       <Reviews reviews={reviews} />

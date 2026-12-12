@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли заниматься онлайн?",
+  "answer": "Да, формат онлайн доступен: [уточнить]. Решение пишется в электронной доске, как и на очных занятиях.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "himiya-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

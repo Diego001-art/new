@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 import { isAdmin } from '../access'
-import { DAYS, PHONE_RE, TIME_RE } from '../lib/constants'
+import { DAYS, phoneE164, TIME_RE } from '../lib/constants'
 import { revalidateGlobal } from '../hooks/revalidate'
 
 const time = (name: string, label: string) =>
@@ -54,10 +54,10 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'phone',
       type: 'text',
-      label: 'Телефон (+7XXXXXXXXXX)',
+      label: 'Телефон (8 (XXX) XXX-XX-XX)',
       required: true,
       validate: (v: string | null | undefined, { req }: { req: { context?: Record<string, unknown> } }) =>
-        req?.context?.seed || (v && PHONE_RE.test(v)) ? true : 'Формат +7XXXXXXXXXX',
+        req?.context?.seed || phoneE164(v) ? true : 'Формат 8 (XXX) XXX-XX-XX или +7XXXXXXXXXX',
     },
     { name: 'whatsapp', type: 'text', label: 'WhatsApp (номер или wa.me)' },
     { name: 'telegram', type: 'text', label: 'Telegram (username или URL)' },

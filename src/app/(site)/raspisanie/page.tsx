@@ -32,8 +32,8 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SchedulePage() {
   const [settings, slots, courses] = await Promise.all([getSettings(), getSlots(), getAllCourses()])
   const phone = settings.phone
-  const phoneNode = isTodo(phone) ? <Todo text={phone || '[Телефон]'} /> : <a href={telHref(phone) ?? undefined} data-goal="click_phone">позвоните {phone}</a>
-  const callNode = isTodo(phone) ? <>позвоните <Todo text={phone || '[Телефон]'} /></> : phoneNode
+  const phoneNode = isTodo(phone) ? <Todo text={phone} /> : <a href={telHref(phone) ?? undefined} data-goal="click_phone">позвоните {phone}</a>
+  const callNode = isTodo(phone) ? <>позвоните <Todo text={phone} /></> : phoneNode
   return (
     <div className={c.tightPage}>
       <section className={c.hero} aria-labelledby="h1">

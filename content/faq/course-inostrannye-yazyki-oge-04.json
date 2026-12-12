@@ -1,0 +1,12 @@
+{
+  "question": "Можно ли заниматься онлайн?",
+  "answer": "Да, формат онлайн доступен: [уточнить]. Устную часть можно отрабатывать по видеосвязи.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "inostrannye-yazyki-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

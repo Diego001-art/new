@@ -9,12 +9,20 @@ export async function getCourses(): Promise<Course[]> {
     collection: 'courses',
     where: { _status: { equals: 'published' } },
     sort: 'order',
-    limit: 12,
+    limit: 100,
     depth: 1,
   })
   if (published.docs.length > 0 || !isDev) return published.docs
-  const drafts = await payload.find({ collection: 'courses', sort: 'order', limit: 12, depth: 1 })
+  const drafts = await payload.find({ collection: 'courses', sort: 'order', limit: 100, depth: 1 })
   return drafts.docs
+}
+
+/** Предметы для карточек на главной: опубликованные (в dev при их отсутствии seed-черновики). */
+export async function getHomeSubjects(): Promise<Subject[]> {
+  const payload = await getPayloadClient()
+  const published = await payload.find({ collection: 'subjects', where: { _status: { equals: 'published' } }, sort: 'order', limit: 50, depth: 1 })
+  if (published.docs.length > 0 || !isDev) return published.docs
+  return (await payload.find({ collection: 'subjects', sort: 'order', limit: 50, depth: 1 })).docs
 }
 
 export async function getTeachers(): Promise<Teacher[]> {

@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({
     seo: { ...teacher.seo, ogImage: teacher.seo?.ogImage || teacher.photo },
     path: `/uchitelya/${teacher.slug}`,
-    title: `${who}: ${isTodo(teacher.fullName) ? '' : 'учитель '}${subjects} в Краснодаре`,
+    title: `${who}: ${isTodo(teacher.fullName) ? '' : 'преподаватель, '}${subjects} в Краснодаре`,
     description: `${who}, ${subjects ? `преподаватель: ${subjects}` : 'преподаватель школы'} в Краснодаре.${years} Образование, достижения учеников, пробное занятие.`.slice(0, 160),
   })
 }

@@ -1,0 +1,12 @@
+{
+  "question": "Есть ли занятия по другим языкам?",
+  "answer": "Другие иностранные языки: по запросу [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "inostrannye-yazyki-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

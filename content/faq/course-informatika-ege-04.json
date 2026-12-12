@@ -1,0 +1,12 @@
+{
+  "question": "Нужно ли иметь свой компьютер?",
+  "answer": "Для занятий очно компьютер предоставляется: [уточнить]. Для домашней практики нужен любой ноутбук или ПК с редактором кода.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "informatika-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

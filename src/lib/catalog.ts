@@ -15,7 +15,7 @@ const idOf = (v: unknown): number | null => (typeof v === 'number' ? v : v && ty
 
 export const getSubjects = cache(async (): Promise<Subject[]> => {
   const payload = await getPayloadClient()
-  const res = await payload.find({ collection: 'subjects', where: subjectWhere(), sort: 'order', limit: 50, depth: 0 })
+  const res = await payload.find({ collection: 'subjects', where: subjectWhere(), sort: 'order', limit: 50, depth: 1 })
   return res.docs
 })
 

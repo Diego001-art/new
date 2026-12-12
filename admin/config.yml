@@ -97,12 +97,12 @@ collections:
           - label: Телефон
             name: phone
             widget: string
-            hint: "В формате +7XXXXXXXXXX без пробелов и скобок, например +79181234567. Пока нет номера: [Телефон]."
+            hint: "Как показывать на сайте, например 8 (986) 734-62-59. Ссылка «позвонить» строится из цифр автоматически."
             required: true
           - label: WhatsApp
             name: whatsapp
             widget: string
-            hint: "Номер в формате +7XXXXXXXXXX или ссылка wa.me. Пусто: кнопки WhatsApp не будет."
+            hint: "Ссылка вида https://wa.me/79867346259 или номер в формате +7XXXXXXXXXX. Пусто: кнопки WhatsApp не будет."
             required: false
           - label: Telegram
             name: telegram
@@ -356,7 +356,7 @@ collections:
           - label: Заголовок вкладки главной (SEO)
             name: title
             widget: string
-            hint: "Текст во вкладке браузера и в поиске. Можно писать [Школа], [Адрес], [Телефон]: подставятся из настроек."
+            hint: "Текст во вкладке браузера и в поиске. Можно писать [Школа], [Адрес]: подставятся из настроек."
             required: true
           - label: Описание главной (SEO)
             name: description
@@ -423,10 +423,10 @@ collections:
                 widget: string
                 hint: Заголовок блока про школу.
                 required: true
-              - label: Блок «Курсы»
+              - label: Блок «Предметы»
                 name: coursesTitle
                 widget: string
-                hint: Заголовок списка курсов.
+                hint: Заголовок сетки предметов на главной.
                 required: true
               - label: Блок «Учителя»
                 name: teachersTitle
@@ -494,7 +494,7 @@ collections:
     label: Предметы
     label_singular: Предмет
     icon: menu_book
-    description: Математика, русский язык и другие предметы.
+    description: "Предметы школы: математика, русский язык, физика, химия и другие."
     folder: content/subjects
     extension: json
     format: json
@@ -543,6 +543,11 @@ collections:
         name: intro
         widget: markdown
         hint: Несколько абзацев о том, как устроены курсы по предмету.
+        required: false
+      - label: Фото предмета
+        name: image
+        widget: image
+        hint: Горизонтальное фото 3:2 для карточки предмета на главной и на странице «Предметы». Реальное, без нейросетевых артефактов.
         required: false
       - label: Как проходят занятия
         name: howItWorks
@@ -841,7 +846,7 @@ collections:
       - label: ФИО
         name: fullName
         widget: string
-        hint: "Фамилия, имя и отчество. Из них получится адрес страницы. Пока не знаете: [Имя Фамилия]."
+        hint: "Имя и отчество или полностью ФИО, как на сайте. Фамилию добавляйте только с согласия учителя. Пока не знаете: [Имя Фамилия]."
         required: true
       - label: Фото
         name: photo

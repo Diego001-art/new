@@ -1,0 +1,12 @@
+{
+  "question": "Какой уровень нужен, чтобы начать?",
+  "answer": "Достаточно школьного уровня 8–9 класса. Определить, нужна ли подготовительная работа, поможет пробное занятие.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "inostrannye-yazyki-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

@@ -1,0 +1,12 @@
+{
+  "question": "Как организовано повторение дат?",
+  "answer": "Даты закрепляются короткими проверочными работами в начале занятий и на карточках с событиями.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "istoriya-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

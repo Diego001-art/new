@@ -1,0 +1,12 @@
+{
+  "question": "Как часто проходят пробные варианты?",
+  "answer": "Примерно раз в [период]. После каждого учитель разбирает ошибки и составляет список тем для повторения.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "fizika-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

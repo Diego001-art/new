@@ -1,0 +1,12 @@
+{
+  "question": "Достаточно ли выучить термины по учебнику?",
+  "answer": "Нет, в экзамене нужно применять понятия к ситуациям. На курсе термины сразу закрепляются на примерах и заданиях.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "obshchestvoznanie-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 1
+}

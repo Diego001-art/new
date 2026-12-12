@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 
-/** Выводит текст как есть, оборачивая заглушки вида [Телефон] в .todo. */
+/** Выводит текст как есть, оборачивая заглушки вида [Цена] в .todo. */
 export function Todo({ text }: { text?: string | null }): ReactNode {
   if (!text) return null
   const parts = text.split(/(\[[^\]]+\])/g)

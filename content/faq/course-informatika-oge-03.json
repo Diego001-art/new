@@ -1,0 +1,12 @@
+{
+  "question": "Есть ли в школе компьютеры?",
+  "answer": "Занятия проходят за компьютерами: [уточнить, школьные или свои]. В онлайн-формате нужен компьютер дома.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "informatika-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

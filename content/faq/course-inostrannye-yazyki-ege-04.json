@@ -1,0 +1,12 @@
+{
+  "question": "Входят ли в стоимость учебные материалы?",
+  "answer": "Материалы и пособия: входят или нет: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "inostrannye-yazyki-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 4
+}

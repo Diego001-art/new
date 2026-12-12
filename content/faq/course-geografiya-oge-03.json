@@ -1,0 +1,12 @@
+{
+  "question": "Подходит ли курс тем, кто слабо знает карту?",
+  "answer": "Да, карту начинаем повторять с первых занятий. Ученик учится ориентироваться по ней, а не заучивать названия.",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "geografiya-oge"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 3
+}

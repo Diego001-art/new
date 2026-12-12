@@ -1,6 +1,6 @@
 import type { SiteSetting } from '../payload-types'
 import { SITE_URL } from './constants'
-import { isTodo } from './site'
+import { isTodo, phoneIntl } from './site'
 
 const DAY_URL: Record<string, string> = {
   mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday',
@@ -33,7 +33,7 @@ export function organizationJsonLd(s: SiteSetting) {
     url: SITE_URL,
     name: s.name,
     ...(ok(s.legalName) && { legalName: s.legalName }),
-    ...(ok(s.phone) && { telephone: s.phone }),
+    ...(phoneIntl(s.phone) && { telephone: phoneIntl(s.phone) }),
     ...(ok(s.email) && { email: s.email }),
     ...(s.foundedYear && { foundingDate: String(s.foundedYear) }),
     ...(ok(a?.street) && { address }),

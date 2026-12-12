@@ -1,0 +1,12 @@
+{
+  "question": "Нужно ли читать дополнительную литературу?",
+  "answer": "Основной материал даётся на занятиях. Рекомендации по дополнительному чтению: [уточнить].",
+  "scope": "course",
+  "subjects": [],
+  "courses": [
+    "obshchestvoznanie-ege"
+  ],
+  "category": "other",
+  "showOnFaqPage": false,
+  "order": 2
+}
