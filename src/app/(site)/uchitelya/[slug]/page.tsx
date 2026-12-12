@@ -135,7 +135,7 @@ export default async function TeacherPage({ params }: { params: Promise<Params> 
                   <dt>Стаж</dt>
                   <dd>
                     {teacher.experienceYears == null ? (
-                      <span className="todo">[N]</span>
+                      <span className="todo">6</span>
                     ) : (
                       `${teacher.experienceYears} ${yearsWord(teacher.experienceYears)}`
                     )}

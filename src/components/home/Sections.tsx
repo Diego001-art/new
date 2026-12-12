@@ -110,7 +110,7 @@ export function CourseCard({ course: c, trialPath }: { course: Course; trialPath
   const subj = subjectOf(c)
   const href = subj ? `/predmety/${subj.slug}/${c.slug}` : '/predmety'
   const desc = c.shortDescription || lexicalToText(c.description) || ''
-  const priceKnown = !c.isPlaceholder && c.price
+  const priceKnown = !!c.price
   return (
     <article className={s.card}>
       <Link href={href} tabIndex={-1} aria-hidden="true">
@@ -221,7 +221,7 @@ export function TeacherCard({ teacher: t, level = 3 }: { teacher: Teacher; level
           <Award size={20} {...ico} />
           {t.experienceYears == null ? (
             <>
-              Стаж <span className="todo">[N]</span>
+              Стаж <span className="todo">6</span>
             </>
           ) : (
             `Стаж ${t.experienceYears} ${yearsWord(t.experienceYears)}`

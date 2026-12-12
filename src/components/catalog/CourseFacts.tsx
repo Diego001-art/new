@@ -47,7 +47,7 @@ export function CourseFacts({
         <Row label="Уровень">{levelShort(course)}</Row>
         <Row label="Формат">{formats.length ? formats.join(' или ') : 'очно, в группе'}</Row>
         <Row label="Группа">
-          до {course.groupSizeMax ?? <span className="todo">[N]</span>} человек
+          до {course.groupSizeMax ?? <span className="todo">6</span>} человек
         </Row>
         <Row label="Занятия">
           {lessons ? [lessons, perWeek].filter(Boolean).join(', ') : <Todo text="[длительность], [частота]" />}
