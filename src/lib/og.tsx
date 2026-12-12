@@ -49,9 +49,14 @@ export async function renderOg(opts: { title?: string; kicker?: string }): Promi
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 80px' }}>
           {opts.kicker && <div style={{ display: 'flex', fontSize: 32, color: '#E8B024', marginBottom: 28 }}>{opts.kicker}</div>}
           <div style={{ display: 'flex', fontSize: size, lineHeight: 1.15, fontWeight: 700 }}>{opts.title ? main : <Wordmark name={main} />}</div>
+          {!opts.title && (
+            <div style={{ display: 'flex', fontSize: 44, lineHeight: 1.2, marginTop: 20, color: 'rgba(255,255,255,0.8)' }}>Подготовка к ОГЭ и ЕГЭ · Краснодар</div>
+          )}
         </div>
-        {opts.title && (
+        {opts.title ? (
           <div style={{ display: 'flex', padding: '0 80px 56px', fontSize: 34, color: '#fff', fontWeight: 700 }}><Wordmark name={school} /></div>
+        ) : (
+          <div style={{ display: 'flex', padding: '0 80px 56px', fontSize: 32, color: '#E8B024', fontWeight: 700 }}>8 (986) 734-62-59</div>
         )}
       </div>
     ),
