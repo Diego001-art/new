@@ -560,6 +560,7 @@ export interface Review {
   sourceUrl?: string | null;
   status: 'pending' | 'published' | 'rejected';
   consent?: boolean | null;
+  isSample?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -1053,6 +1054,7 @@ export interface ReviewsSelect<T extends boolean = true> {
   sourceUrl?: T;
   status?: T;
   consent?: T;
+  isSample?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -1315,6 +1317,7 @@ export interface SiteSetting {
   foundedYear?: number | null;
   address: {
     street: string;
+    house?: string | null;
     city: string;
     district?: string | null;
     postalCode?: string | null;
@@ -1322,6 +1325,7 @@ export interface SiteSetting {
   phone: string;
   whatsapp?: string | null;
   telegram?: string | null;
+  maxUrl?: string | null;
   email: string;
   geo?: {
     lat?: number | null;
@@ -1560,6 +1564,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
     | T
     | {
         street?: T;
+        house?: T;
         city?: T;
         district?: T;
         postalCode?: T;
@@ -1567,6 +1572,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   phone?: T;
   whatsapp?: T;
   telegram?: T;
+  maxUrl?: T;
   email?: T;
   geo?:
     | T

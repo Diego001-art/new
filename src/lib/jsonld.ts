@@ -15,8 +15,9 @@ export function organizationJsonLd(s: SiteSetting) {
   const address = {
     '@type': 'PostalAddress',
     addressCountry: 'RU',
+    addressRegion: 'Краснодарский край',
     ...(ok(a?.city) && { addressLocality: a.city }),
-    ...(ok(a?.street) && { streetAddress: a.street }),
+    ...(ok(a?.street) && { streetAddress: [a.street, a.house].filter(ok).join(', ') }),
     ...(ok(a?.postalCode) && { postalCode: a.postalCode }),
   }
   const hours = (s.workHours ?? []).map((h) => ({

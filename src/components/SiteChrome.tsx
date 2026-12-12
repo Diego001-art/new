@@ -6,6 +6,8 @@ import { getSettings } from '../lib/site'
 import { Header } from './Header'
 import { Footer } from './Footer'
 import { StickyBar } from './StickyBar'
+import { ContactWidget } from './ContactWidget'
+import { PopoverScript } from './PopoverScript'
 import { CookieBanner } from './CookieBanner'
 import { YandexMetrika } from './YandexMetrika'
 
@@ -27,7 +29,9 @@ export async function SiteChrome({ children }: { children: ReactNode }) {
         </main>
         <Footer settings={settings} />
         <StickyBar settings={settings} />
+        <ContactWidget settings={settings} />
         <CookieBanner />
+        <PopoverScript />
         <YandexMetrika id={process.env.NEXT_PUBLIC_YM_ID || settings.ymCounterId} />
       </body>
     </html>

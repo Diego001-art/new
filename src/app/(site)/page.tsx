@@ -10,10 +10,7 @@ import { organizationJsonLd } from '../../lib/jsonld'
 export async function generateMetadata(): Promise<Metadata> {
   // Строки из content/home.md; заглушки подменяются реальными значениями, когда они заполнены.
   const s = await getSettings()
-  const sub = (t: string) =>
-    t
-      .replace('{Школа}', s.name)
-      .replace('[Адрес]', isTodo(s.address?.street) ? '[Адрес]' : `${s.address.street}`)
+  const sub = (t: string) => t.replace('{Школа}', s.name)
   const title = sub(HOME.title)
   const description = sub(HOME.description)
   const url = `${SITE_URL}/`

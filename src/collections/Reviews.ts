@@ -81,5 +81,6 @@ export const Reviews: CollectionConfig = {
       admin: { position: 'sidebar' },
     },
     { name: 'consent', type: 'checkbox', label: 'Согласие автора на публикацию' },
+    { name: 'isSample', type: 'checkbox', label: 'Образец (не настоящий отзыв)', defaultValue: false },
   ],
 }

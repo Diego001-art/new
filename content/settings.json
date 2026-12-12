@@ -6,10 +6,9 @@
     "ogrn": "[ОГРН]"
   },
   "address": {
-    "street": "[Улица, дом]",
-    "city": "Краснодар",
-    "district": "[Район]",
-    "postalCode": "[Индекс]"
+    "street": "Бульварное кольцо",
+    "house": "7/1",
+    "city": "Краснодар"
   },
   "phone": "8 (986) 734-62-59",
   "whatsapp": "https://wa.me/79867346259",
@@ -24,5 +23,7 @@
     "siteName": "КайрУМ",
     "titleTemplate": "%s | КайрУМ"
   },
-  "ctaLabel": "Записаться"
+  "ctaLabel": "Записаться",
+  "telegram": "https://t.me/+79867346259",
+  "maxUrl": ""
 }

@@ -29,14 +29,14 @@ export function checkSite(root) {
 
   for (const f of files) {
     const page = rel(f)
-    if (page.endsWith('.html')) {
+    if (page.endsWith('.html') && !page.startsWith('admin/')) { // админка (Sveltia) — со своим скриптом
       const html = fs.readFileSync(f, 'utf8')
       const baseHref = (/<base\b[^>]*href="([^"]*)"/.exec(html) || [])[1]
       // 404 живёт с <base href="/new/">: ссылки считаются от корня сайта
       const baseDir = baseHref ? '' : path.posix.dirname(page)
       if (baseHref && page !== '404.html') errors.push(`${page}: unexpected <base>`)
       if (page !== 'index.html' && page !== '404.html' && !page.endsWith('/index.html')) errors.push(`${page}: page is not <path>/index.html`)
-      const stripped = html.replace(/<script type="application\/ld\+json"[\s\S]*?<\/script>/g, '')
+      const stripped = html.replace(/<script type="application\/ld\+json"[\s\S]*?<\/script>/g, "").replace(/<script data-keep[^>]*>[\s\S]*?<\/script>/g, "")
       if (/<script\b/.test(stripped)) errors.push(`${page}: <script> left`)
       if (/localhost|127\.0\.0\.1/.test(stripped)) errors.push(`${page}: localhost reference`)
       if (/_next\//.test(stripped)) errors.push(`${page}: _next reference`)

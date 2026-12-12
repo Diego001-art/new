@@ -45,6 +45,7 @@ export async function ReviewsView({ page }: { page: number }) {
       role: rv.authorRole,
       text: rv.text,
       rating: rv.rating ?? null,
+      isSample: rv.isSample === true,
       date: rv.reviewDate,
       course: course ? { title: course.title, href: full && subj ? `/predmety/${subj.slug}/${full.slug}` : null } : null,
       teacher: teacher ? { name: teacher.fullName, href: teacherVisible(teacher) ? `/uchitelya/${teacher.slug}` : null } : null,
@@ -66,7 +67,7 @@ export async function ReviewsView({ page }: { page: number }) {
   const org = { '@type': 'EducationalOrganization', '@id': `${SITE_URL}/#organization`, ...(!isTodo(settings.name) && { name: settings.name }), url: SITE_URL }
   const pageViews = views.filter((_, i) => Math.floor(i / PAGE_SIZE) + 1 === page)
   const reviewLd = pageViews
-    .filter((v) => !hasTodo(v.name) && !hasTodo(v.text))
+    .filter((v) => !v.isSample && !hasTodo(v.name) && !hasTodo(v.text))
     .map((v) => ({
       '@type': 'Review',
       author: { '@type': 'Person', name: v.name },
@@ -75,10 +76,11 @@ export async function ReviewsView({ page }: { page: number }) {
       ...(v.rating && { reviewRating: { '@type': 'Rating', ratingValue: v.rating, bestRating: 5, worstRating: 1 } }),
       itemReviewed: org,
     }))
-  const allRated = views.length >= 5 && views.every((v) => v.rating)
-  const avg = allRated ? views.reduce((s, v) => s + (v.rating ?? 0), 0) / views.length : 0
+  const real = views.filter((v) => !v.isSample)
+  const allRated = real.length >= 5 && real.every((v) => v.rating)
+  const avg = allRated ? real.reduce((s, v) => s + (v.rating ?? 0), 0) / real.length : 0
   const aggregate = allRated
-    ? { '@context': 'https://schema.org', ...org, aggregateRating: { '@type': 'AggregateRating', ratingValue: Math.round(avg * 10) / 10, reviewCount: views.length, bestRating: 5, worstRating: 1 } }
+    ? { '@context': 'https://schema.org', ...org, aggregateRating: { '@type': 'AggregateRating', ratingValue: Math.round(avg * 10) / 10, reviewCount: real.length, bestRating: 5, worstRating: 1 } }
     : null
 
   const yandex = settings.yandexMapsUrl
@@ -104,7 +106,7 @@ export async function ReviewsView({ page }: { page: number }) {
             <p className={r.summary}>
               <Stars value={Math.round(avg)} />
               <span>
-                {(Math.round(avg * 10) / 10).toLocaleString('ru-RU')} из 5 по {views.length} отзывам
+                {(Math.round(avg * 10) / 10).toLocaleString('ru-RU')} из 5 по {real.length} отзывам
               </span>
             </p>
           )}

@@ -62,8 +62,8 @@ export function transformHtml(html, o) {
   const { ctx } = o
   const dir = o.base ? '' : o.dir
 
-  // 1. скрипты (кроме JSON-LD) и предзагрузка JS
-  html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, (m) => (/type="application\/ld\+json"/.test(m) ? m : ''))
+  // 1. скрипты (кроме JSON-LD и маленьких inline-скриптов с data-keep) и предзагрузка JS
+  html = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, (m) => (/type="application\/ld\+json"/.test(m) || /\sdata-keep(=|\s|>)/.test(m) ? m : ''))
   html = html.replace(/<link\b[^>]*>/g, (m) => {
     if (/\bas="(script|fetch)"/.test(m) || /rel="modulepreload"/.test(m) || /href="[^"]*\.js(\?[^"]*)?"/.test(m)) return ''
     return m

@@ -7,7 +7,7 @@ import { CONSENT_EVENT, readConsent } from '../lib/consent'
 
 /**
  * Яндекс Метрика. Грузится только после согласия на аналитику («Принять» в cookie-баннере).
- * Цели: lead_submit вызывает форма (trackGoal); click_phone / click_whatsapp / click_telegram ловит
+ * Цели: lead_submit вызывает форма (trackGoal); click_phone / click_whatsapp / click_telegram / click_max ловит
  * один делегированный обработчик по атрибуту data-goal на ссылках.
  */
 export function YandexMetrika({ id }: { id?: string | null }) {

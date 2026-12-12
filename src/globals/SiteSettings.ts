@@ -45,7 +45,8 @@ export const SiteSettings: GlobalConfig = {
       type: 'group',
       label: 'Адрес (NAP)',
       fields: [
-        { name: 'street', type: 'text', label: 'Улица, дом', required: true },
+        { name: 'street', type: 'text', label: 'Улица', required: true },
+        { name: 'house', type: 'text', label: 'Дом (корпус, офис)' },
         { name: 'city', type: 'text', label: 'Город', required: true, defaultValue: 'Краснодар' },
         { name: 'district', type: 'text', label: 'Район' },
         { name: 'postalCode', type: 'text', label: 'Индекс' },
@@ -61,6 +62,7 @@ export const SiteSettings: GlobalConfig = {
     },
     { name: 'whatsapp', type: 'text', label: 'WhatsApp (номер или wa.me)' },
     { name: 'telegram', type: 'text', label: 'Telegram (username или URL)' },
+    { name: 'maxUrl', type: 'text', label: 'MAX (ссылка на профиль https://max.ru/u/…)' },
     {
       name: 'email',
       type: 'text',

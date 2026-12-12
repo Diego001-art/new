@@ -1,13 +1,14 @@
 import type { Metadata } from 'next'
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { getAllCourses } from '../../../lib/catalog'
 import { SITE_URL } from '../../../lib/constants'
 import { organizationJsonLd } from '../../../lib/jsonld'
 import { buildMetadata } from '../../../lib/seo'
-import { fullAddress, formatHours, getSettings, isDev, isTodo, telHref, telegramHref, whatsappHref } from '../../../lib/site'
+import { fullAddress, formatHours, getMessengers, getSettings, isDev, isTodo, telHref, yandexMapLinks } from '../../../lib/site'
 import { Breadcrumbs } from '../../../components/Breadcrumbs'
 import { JsonLd } from '../../../components/JsonLd'
 import { Todo } from '../../../components/Todo'
+import { MessengerButtons } from '../../../components/Messengers'
 import { Apply } from '../../../components/home/Sections'
 import { MapEmbed } from '../../../components/contacts/MapEmbed'
 import m from '../../../components/contacts/contacts.module.css'
@@ -38,8 +39,7 @@ const filled = (v?: string | null) => !!v && (isDev || !isTodo(v))
 export default async function ContactsPage() {
   const [settings, courses] = await Promise.all([getSettings(), getAllCourses()])
   const tel = !isTodo(settings.phone) ? telHref(settings.phone) : null
-  const wa = whatsappHref(settings.whatsapp)
-  const tg = telegramHref(settings.telegram)
+  const messengers = getMessengers(settings)
   const address = fullAddress(settings)
   const hours = formatHours(settings.workHours)
   const lic = settings.educationLicense
@@ -53,7 +53,7 @@ export default async function ContactsPage() {
   const shownReq = requisites.filter(([, v]) => filled(v))
   const hasLicense = !!lic?.number && (isDev || !isTodo(lic.number))
   const jsonLd = organizationJsonLd(settings)
-  const widget = settings.yandexMapWidgetUrl
+  const links = yandexMapLinks(settings)
 
   return (
     <div className={c.tightPage}>
@@ -120,20 +120,9 @@ export default async function ContactsPage() {
                   </li>
                 )}
               </ul>
-              {(wa || tg) && (
+              {messengers.length > 0 && (
                 <div className={m.msgr}>
-                  {wa && (
-                    <a className={`${u.btn} ${u.outline}`} href={wa} rel="noopener" data-goal="click_whatsapp">
-                      <MessageCircle size={20} strokeWidth={1.75} aria-hidden="true" />
-                      WhatsApp
-                    </a>
-                  )}
-                  {tg && (
-                    <a className={`${u.btn} ${u.outline}`} href={tg} rel="noopener" data-goal="click_telegram">
-                      <Send size={20} strokeWidth={1.75} aria-hidden="true" />
-                      Telegram
-                    </a>
-                  )}
+                  <MessengerButtons items={messengers} />
                 </div>
               )}
               {(filled(settings.howToGet) || filled(settings.nearbyDistricts)) && (
@@ -157,18 +146,13 @@ export default async function ContactsPage() {
               )}
             </div>
             <div>
-              {widget ? (
-                <MapEmbed widgetUrl={widget} mapUrl={settings.yandexMapUrl} address={address} />
+              {address ? (
+                <MapEmbed widgetUrl={links.widget} mapUrl={links.open} routeUrl={links.route} address={address} />
               ) : (
                 <div className={m.map}>
                   <div className={m.mapStub} role="img" aria-label="Место для карты Яндекса">
                     <MapPin size={32} strokeWidth={1.75} aria-hidden="true" />
-                    <p>{isDev ? <Todo text="[Карта Яндекса: виджет конструктора]" /> : address}</p>
-                    {settings.yandexMapUrl && (
-                      <a href={settings.yandexMapUrl} rel="noopener noreferrer" target="_blank">
-                        Открыть на Яндекс Картах
-                      </a>
-                    )}
+                    <p>{isDev ? <Todo text="[Адрес для карты]" /> : null}</p>
                   </div>
                 </div>
               )}

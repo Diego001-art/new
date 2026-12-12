@@ -11,6 +11,7 @@ a{color:var(--color-link)}
 /* заглушки к подтверждению */
 .todo{background:var(--color-yellow-soft);border-radius:4px;padding:0 4px;color:var(--color-navy);white-space:nowrap}
 [data-on-navy] .todo{background:none;color:var(--color-link-on-navy);padding:0}
+blockquote .todo{white-space:normal}
 /* место под cookie-баннер, пока он открыт */
 /* только мобильный: липкая панель связи (80px) и cookie-баннер над ней */
 @media (max-width:767.98px){

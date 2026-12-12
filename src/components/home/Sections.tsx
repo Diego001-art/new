@@ -1,11 +1,12 @@
 import Link from 'next/link'
-import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone, Send } from 'lucide-react'
+import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone } from 'lucide-react'
 import type { Course, Faq, Review, SiteSetting, Subject, Teacher } from '../../payload-types'
 import { levelShort } from '../../lib/catalog'
 import { lexicalToText } from '../../lib/lexical'
-import { consentNote, isTodo, telHref, visibleStats, telegramHref, whatsappHref } from '../../lib/site'
+import { consentNote, isTodo, telHref, visibleStats, getMessengers } from '../../lib/site'
 import { subjectOf } from '../../lib/home-data'
 import { Todo } from '../Todo'
+import { MessengerButtons } from '../Messengers'
 import { Photo } from '../Photo'
 import { TrialLink } from '../TrialLink'
 import { ApplyForm } from '../ApplyForm'
@@ -270,6 +271,7 @@ export function ReviewCard({ review: r }: { review: Review }) {
   const role = r.authorRole === 'parent' ? 'Родитель' : 'Ученик'
   return (
     <figure className={s.review}>
+      {r.isSample && <span className="todo" style={{ alignSelf: 'flex-start', fontWeight: 700, fontSize: 13 }}>Образец</span>}
       <blockquote>
         <Todo text={r.text} />
       </blockquote>
@@ -278,6 +280,7 @@ export function ReviewCard({ review: r }: { review: Review }) {
           <Todo text={r.authorName} />
         </strong>
         {[role, course].filter(Boolean).join(', ')}
+        {r.isSample && <small style={{ display: 'block' }}>Пример отзыва — замените в админке</small>}
       </figcaption>
     </figure>
   )
@@ -331,8 +334,7 @@ export function Apply({ settings, courses, preselect, alt }: { settings: SiteSet
             const subj = subjectOf(c)
             return { key: subj ? `${subj.slug}/${c.slug}` : c.slug, title: c.title, group: subj?.title }
           })}
-          whatsappHref={whatsappHref(settings.whatsapp)}
-          telegramHref={telegramHref(settings.telegram)}
+          messengers={getMessengers(settings)}
         />
       </div>
     </section>
@@ -366,8 +368,6 @@ export function FaqList({ faq, openFirst = true }: { faq: Faq[]; openFirst?: boo
 /** Карточка «Не нашли ответ?»: на десктопе липкая справа от списка вопросов. */
 export function HelpCard({ settings }: { settings: SiteSetting }) {
   const tel = !isTodo(settings.phone) ? telHref(settings.phone) : null
-  const wa = whatsappHref(settings.whatsapp)
-  const tg = telegramHref(settings.telegram)
   return (
   <aside className={s.faqHelp} aria-labelledby="help-h">
             <h3 id="help-h">Не нашли ответ?</h3>
@@ -383,18 +383,7 @@ export function HelpCard({ settings }: { settings: SiteSetting }) {
                 <Todo text={settings.phone} />
               </span>
             )}
-            {wa && (
-              <a className={`${u.btn} ${u.outline}`} href={wa} rel="noopener" data-goal="click_whatsapp">
-                <MessageCircle size={20} {...ico} />
-                WhatsApp
-              </a>
-            )}
-            {tg && (
-              <a className={`${u.btn} ${u.outline}`} href={tg} rel="noopener" data-goal="click_telegram">
-                <Send size={20} {...ico} />
-                Telegram
-              </a>
-            )}
+            <MessengerButtons items={getMessengers(settings)} />
   </aside>
   )
 }

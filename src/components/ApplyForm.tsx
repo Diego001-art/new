@@ -3,10 +3,11 @@
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useId, useRef, useState, useTransition } from 'react'
-import { MessageCircle, Send } from 'lucide-react'
 import { submitLead } from '../app/(site)/actions'
 import { makeLeadSchema, fieldErrorsOf, type FieldErrors } from '../lib/leads/validation'
 import { trackGoal } from '../lib/metrika'
+import type { Messenger } from '../lib/site'
+import { MessengerButtons } from './Messengers'
 import s from './apply.module.css'
 import u from './ui.module.css'
 
@@ -50,15 +51,14 @@ function groupCourses<T extends { group?: string }>(courses: T[]): { group: stri
 
 type Props = {
   courses: { key: string; title: string; group?: string }[]
-  whatsappHref: string | null
-  telegramHref: string | null
+  messengers: Messenger[]
   /** Ключ курса (predmet/uroven), выбранный при первой отрисовке */
   preselect?: string
   /** Версия и дата редакции документов (SiteSettings), подставляются в текст согласия */
   consentNote?: string
 }
 
-export function ApplyForm({ courses, whatsappHref, telegramHref, preselect, consentNote }: Props) {
+export function ApplyForm({ courses, messengers, preselect, consentNote }: Props) {
   const id = useId()
   const pathname = usePathname()
   const openedAt = useRef(0)
@@ -222,20 +222,9 @@ export function ApplyForm({ courses, whatsappHref, telegramHref, preselect, cons
       <button className={`${u.btn} ${u.primary} ${u.block}`} type="submit" disabled={pending}>
         {pending ? 'Отправляем…' : 'Записаться на пробное'}
       </button>
-      {(whatsappHref || telegramHref) && (
+      {messengers.length > 0 && (
         <div className={s.msgr}>
-          {whatsappHref && (
-            <a className={`${u.btn} ${u.outline}`} href={whatsappHref} rel="noopener" data-goal="click_whatsapp">
-              <MessageCircle size={20} strokeWidth={1.75} aria-hidden="true" />
-              Написать в WhatsApp
-            </a>
-          )}
-          {telegramHref && (
-            <a className={`${u.btn} ${u.outline}`} href={telegramHref} rel="noopener" data-goal="click_telegram">
-              <Send size={20} strokeWidth={1.75} aria-hidden="true" />
-              Написать в Telegram
-            </a>
-          )}
+          <MessengerButtons items={messengers} prefix="Написать в " />
         </div>
       )}
     </form>

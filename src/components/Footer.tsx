@@ -1,9 +1,11 @@
 import Link from 'next/link'
-import { Clock, Mail, MapPin, MessageCircle, Phone, Send } from 'lucide-react'
+import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import type { SiteSetting } from '../payload-types'
-import { fullAddress, formatHours, isTodo, telHref, telegramHref, whatsappHref } from '../lib/site'
+import { fullAddress, formatHours, getMessengers, isTodo, telHref, yandexMapLinks } from '../lib/site'
 import { Todo } from './Todo'
 import { Logo } from './Logo'
+import { MessengerIcon } from './Messengers'
+import { MapEmbed } from './contacts/MapEmbed'
 import { LEGAL, NAV } from './nav'
 import s from './footer.module.css'
 import u from './ui.module.css'
@@ -12,8 +14,8 @@ const ico = { size: 20, strokeWidth: 1.75, 'aria-hidden': true } as const
 
 export function Footer({ settings }: { settings: SiteSetting }) {
   const tel = !isTodo(settings.phone) ? telHref(settings.phone) : null
-  const wa = whatsappHref(settings.whatsapp)
-  const tg = telegramHref(settings.telegram)
+  const messengers = getMessengers(settings)
+  const links = yandexMapLinks(settings)
   const hours = formatHours(settings.workHours)
   const address = fullAddress(settings)
   const year = new Date().getFullYear()
@@ -56,18 +58,12 @@ export function Footer({ settings }: { settings: SiteSetting }) {
                   {isTodo(settings.email) ? <Todo text={settings.email} /> : <a href={`mailto:${settings.email}`}>{settings.email}</a>}
                 </li>
               )}
-              {wa && (
-                <li>
-                  <MessageCircle {...ico} />
-                  <a href={wa} data-goal="click_whatsapp">WhatsApp</a>
+              {messengers.map((m) => (
+                <li key={m.key}>
+                  <MessengerIcon k={m.key} />
+                  <a href={m.href} rel="noopener" target="_blank" data-goal={m.goal}>{m.label}</a>
                 </li>
-              )}
-              {tg && (
-                <li>
-                  <Send {...ico} />
-                  <a href={tg} data-goal="click_telegram">Telegram</a>
-                </li>
-              )}
+              ))}
               {hours.length > 0 && (
                 <li>
                   <Clock {...ico} />
@@ -85,13 +81,8 @@ export function Footer({ settings }: { settings: SiteSetting }) {
           </div>
           <div>
             <h3>Как добраться</h3>
-            {settings.yandexMapUrl ? (
-              <a className={s.map} href={settings.yandexMapUrl} rel="noopener noreferrer" target="_blank">
-                <div>
-                  <MapPin {...ico} size={24} />
-                  Открыть на Яндекс Картах
-                </div>
-              </a>
+            {address ? (
+              <MapEmbed compact widgetUrl={links.widget} mapUrl={links.open} routeUrl={links.route} address={address} />
             ) : (
               <div className={s.map} role="img" aria-label="Место для карты Яндекса">
                 <div>

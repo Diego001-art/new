@@ -73,11 +73,16 @@ collections:
             required: true
             collapsed: false
             fields:
-              - label: Улица, дом
+              - label: Улица
                 name: street
                 widget: string
-                hint: "Например: ул. Красная, 100, оф. 5."
+                hint: "Например: Бульварное кольцо. Без города и номера дома."
                 required: true
+              - label: Дом
+                name: house
+                widget: string
+                hint: "Номер дома, корпус, офис. Например: 7/1."
+                required: false
               - label: Город
                 name: city
                 widget: string
@@ -107,7 +112,12 @@ collections:
           - label: Telegram
             name: telegram
             widget: string
-            hint: "Имя пользователя (например @school_kr) или ссылка t.me. Пусто: кнопки Telegram не будет."
+            hint: "Ссылка вида https://t.me/+79867346259 (по номеру) или https://t.me/имя. Пусто: кнопки Telegram не будет."
+            required: false
+          - label: MAX
+            name: maxUrl
+            widget: string
+            hint: "Ссылка на ваш профиль в MAX вида https://max.ru/u/... (в приложении: Профиль, Поделиться ссылкой). По номеру телефона ссылки в MAX нет. Пусто: кнопки MAX не будет."
             required: false
           - label: Email
             name: email
@@ -356,7 +366,7 @@ collections:
           - label: Заголовок вкладки главной (SEO)
             name: title
             widget: string
-            hint: "Текст во вкладке браузера и в поиске. Можно писать {Школа}, [Адрес]: подставятся из настроек."
+            hint: "Текст во вкладке браузера и в поиске. Можно писать {Школа}: название подставится из настроек."
             required: true
           - label: Описание главной (SEO)
             name: description
@@ -400,7 +410,7 @@ collections:
           - label: Текст «О школе»
             name: about
             widget: text
-            hint: Абзац о школе. Можно писать {Название школы} и [Адрес].
+            hint: Абзац о школе. Можно писать {Название школы}.
             required: true
           - label: Шаги записи
             name: steps
@@ -976,6 +986,12 @@ collections:
     identifier_field: authorName
     summary: "{{authorName}}: {{rating}}"
     fields:
+      - label: Это образец
+        name: isSample
+        widget: boolean
+        hint: "Это образец, а не настоящий отзыв. Снимите галочку, когда вставите реальный отзыв с согласия автора. Образцы помечены на сайте и не попадают в разметку для поисковиков."
+        required: false
+        default: false
       - label: Показывать на сайте
         name: published
         widget: boolean

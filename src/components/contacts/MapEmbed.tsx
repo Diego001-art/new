@@ -1,51 +1,30 @@
-'use client'
-
-import { MapPin } from 'lucide-react'
-import { useEffect, useRef, useState } from 'react'
+import { ExternalLink, MapPin, Navigation } from 'lucide-react'
 import s from './contacts.module.css'
-import u from '../ui.module.css'
 
-type Props = { widgetUrl: string; mapUrl?: string | null; address: string }
+type Props = { widgetUrl: string; mapUrl: string; routeUrl: string; address: string; compact?: boolean }
 
-/** Карта Яндекса: пока виджет не загружен, статичная заглушка; iframe создаётся по клику или при подходе к блоку. */
-export function MapEmbed({ widgetUrl, mapUrl, address }: Props) {
-  const [load, setLoad] = useState(false)
-  const box = useRef<HTMLDivElement>(null)
-
-  useEffect(() => {
-    const el = box.current
-    if (!el || load || typeof IntersectionObserver === 'undefined') return
-    const io = new IntersectionObserver(
-      (e) => {
-        if (e.some((x) => x.isIntersecting)) {
-          setLoad(true)
-          io.disconnect()
-        }
-      },
-      { rootMargin: '200px' },
-    )
-    io.observe(el)
-    return () => io.disconnect()
-  }, [load])
-
+/**
+ * Карта Яндекса. Без JS: iframe с loading="lazy" лежит поверх заглушки, заглушка видна, пока карта не загрузилась.
+ * Ссылки «Открыть» и «Построить маршрут» работают и без карты.
+ */
+export function MapEmbed({ widgetUrl, mapUrl, routeUrl, address, compact }: Props) {
   return (
-    <div ref={box} className={s.map}>
-      {load ? (
-        <iframe src={widgetUrl} title={`Карта: ${address}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-      ) : (
-        <div className={s.mapStub}>
-          <MapPin size={32} strokeWidth={1.75} aria-hidden="true" />
+    <div className={compact ? `${s.mapWrap} ${s.compact}` : s.mapWrap}>
+      <div className={s.map}>
+        <div className={s.mapStub} aria-hidden="true">
+          <MapPin size={32} strokeWidth={1.75} />
           <p>{address}</p>
-          <button type="button" className={`${u.btn} ${u.secondary} ${u.sm}`} onClick={() => setLoad(true)}>
-            Показать карту
-          </button>
-          {mapUrl && (
-            <a href={mapUrl} rel="noopener noreferrer" target="_blank">
-              Открыть на Яндекс Картах
-            </a>
-          )}
         </div>
-      )}
+        <iframe src={widgetUrl} title={`Карта: ${address}`} loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+      </div>
+      <p className={s.mapLinks}>
+        <a href={mapUrl} rel="noopener noreferrer" target="_blank">
+          <ExternalLink size={16} strokeWidth={1.75} aria-hidden="true" /> Открыть в Яндекс Картах
+        </a>
+        <a href={routeUrl} rel="noopener noreferrer" target="_blank">
+          <Navigation size={16} strokeWidth={1.75} aria-hidden="true" /> Построить маршрут
+        </a>
+      </p>
     </div>
   )
 }
