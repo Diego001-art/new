@@ -50,7 +50,7 @@ function removeBalanced(html, marker, tag) {
 }
 
 const BANNER =
-  '<div style="background:#0F2A5C;color:#fff;font-size:13px;padding:6px;text-align:center;line-height:1.4">Превью сайта. Данные школы пока заглушки.</div>'
+  '<div style="background:#0F2A5C;color:#fff;font-size:13px;padding:6px;text-align:center;line-height:1.4">КайрУМ — подготовка к ОГЭ и ЕГЭ в Краснодаре · <a href="tel:+79867346259" style="color:#fff;text-decoration:underline">8 (986) 734-62-59</a></div>'
 const FORM_NOTE = '<p style="font-size:12px;opacity:.75;margin:0 0 8px">Превью: отправка заявок отключена</p>'
 
 /**

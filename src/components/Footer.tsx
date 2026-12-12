@@ -25,7 +25,7 @@ export function Footer({ settings }: { settings: SiteSetting }) {
         <div className={s.grid}>
           <div>
             <Logo name={settings.name} footer />
-            <p className={s.about}>Школа дополнительного образования в Краснодаре. Математика, русский язык, ОГЭ и ЕГЭ.</p>
+            <p className={s.about}>Школа дополнительного образования в Краснодаре. Подготовка к ОГЭ и ЕГЭ по 11 предметам.</p>
           </div>
           <nav aria-label="Разделы сайта">
             <h3>Разделы</h3>
