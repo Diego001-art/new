@@ -8,7 +8,7 @@ const hasTodo = (v?: string | null) => !v || /\[[^\]]*\]/.test(v)
 
 type SeoLike = { title?: string | null; description?: string | null; canonical?: string | null; noindex?: boolean | null; ogImage?: unknown } | null | undefined
 
-/** Подстановка [Школа] из SiteSettings, если оно заполнено. */
+/** Подстановка {Школа} из SiteSettings, если оно заполнено. */
 async function schoolName(): Promise<string | null> {
   const s = await getSettings()
   return isTodo(s.name) ? null : s.name
@@ -26,19 +26,19 @@ export function truncateWords(text: string, max = TITLE_MAX): string {
 }
 
 /**
- * Автозаголовок ≤60 символов: если вместе с « — [Школа]» длиннее, суффикс отбрасывается;
+ * Автозаголовок ≤60 символов: если вместе с « — {Школа}» длиннее, суффикс отбрасывается;
  * если и без суффикса длинно, режем по слову. Заданный редактором seo.title не трогаем.
  */
 export function fitTitle(raw: string, school: string | null): string {
-  const sub = (t: string) => (school ? t.replace('[Школа]', school) : t)
+  const sub = (t: string) => (school ? t.replace('{Школа}', school) : t)
   const full = sub(raw)
   if (full.length <= TITLE_MAX) return full
-  return truncateWords(raw.replace(SUFFIX_RE, '').replace('[Школа]', school ?? '[Школа]').trim())
+  return truncateWords(raw.replace(SUFFIX_RE, '').replace('{Школа}', school ?? '{Школа}').trim())
 }
 
 export async function buildMetadata(args: { seo: SeoLike; path: string; title: string; description: string; ownOgImage?: boolean }): Promise<Metadata> {
   const school = await schoolName()
-  const sub = (t: string) => (school ? t.replace('[Школа]', school) : t)
+  const sub = (t: string) => (school ? t.replace('{Школа}', school) : t)
   const title = args.seo?.title ? sub(args.seo.title) : fitTitle(args.title, school)
   const description = sub(args.seo?.description || args.description)
   const c = args.seo?.canonical

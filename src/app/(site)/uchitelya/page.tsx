@@ -37,7 +37,7 @@ export default async function TeachersIndex() {
     (x.subjects ?? []).map((s) => (typeof s === 'object' ? s.slug : '')).filter(Boolean)
   const used = new Set(teachers.flatMap(slugsOf))
   const chips = subjects.filter((s) => used.has(s.slug)).map((s) => ({ slug: s.slug, title: s.title }))
-  const name = settings.name || '[Название школы]'
+  const name = settings.name
   return (
     <>
       <JsonLd

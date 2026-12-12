@@ -11,7 +11,7 @@ export const SeoDefaults: GlobalConfig = {
   access: { read: () => true, update: isAdmin },
   hooks: { afterChange: [revalidateGlobal('seo-defaults')] },
   fields: [
-    { name: 'titleTemplate', type: 'text', label: 'Шаблон title', defaultValue: '%s | [Название школы]' },
+    { name: 'titleTemplate', type: 'text', label: 'Шаблон title', defaultValue: '%s | КайрУМ' },
     { name: 'defaultDescription', type: 'textarea', label: 'Description по умолчанию', maxLength: 160 },
     { name: 'defaultOgImage', type: 'upload', relationTo: 'media', label: 'OG-изображение по умолчанию' },
     { name: 'siteName', type: 'text', label: 'Название сайта' },

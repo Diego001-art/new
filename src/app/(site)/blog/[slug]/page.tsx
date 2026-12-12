@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({
     seo: { ...post.seo, ogImage: post.seo?.ogImage || post.cover },
     path: `/blog/${post.slug}`,
-    title: `${post.title} — [Школа]`,
+    title: `${post.title} — {Школа}`,
     description: post.excerpt.slice(0, 160),
     ownOgImage: true,
   })

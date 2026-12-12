@@ -1,5 +1,5 @@
 {
-  "name": "[Название школы]",
+  "name": "КайрУМ",
   "legalName": "[Юридическое лицо]",
   "legal": {
     "inn": "[ИНН]",
@@ -21,8 +21,8 @@
   "heroImage": "/content/media/hero-class.webp",
   "aboutImage": "/content/media/about-room.webp",
   "seo": {
-    "siteName": "[Название школы]",
-    "titleTemplate": "%s | [Название школы]"
+    "siteName": "КайрУМ",
+    "titleTemplate": "%s | КайрУМ"
   },
   "ctaLabel": "Записаться"
 }

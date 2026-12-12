@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { Todo } from './Todo'
 import s from './header.module.css'
 
 /**
@@ -20,12 +19,21 @@ export function LogoMark({ size = 40 }: { size?: number }) {
   )
 }
 
+/** «КайрУМ» — одно слово; акцент на «УМ» (на светлом фоне синий на горчичной плашке, на тёмном горчичный текст). */
 export function Logo({ name, footer }: { name: string; footer?: boolean }) {
+  const m = /^(.+?)(УМ)$/.exec(name)
   return (
     <Link className={`${s.logo} ${footer ? s.logoFooter : ''}`} href="/" aria-label={`${name}: на главную`}>
       <LogoMark />
-      <span>
-        <Todo text={name} />
+      <span className={s.wordmark}>
+        {m ? (
+          <>
+            {m[1]}
+            <span className={s.accent}>{m[2]}</span>
+          </>
+        ) : (
+          name
+        )}
       </span>
     </Link>
   )

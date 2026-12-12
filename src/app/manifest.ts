@@ -5,7 +5,7 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
   const name = await schoolName()
   return {
     name,
-    short_name: name.length > 12 ? 'Школа' : name,
+    short_name: name,
     description: 'Подготовка к ЕГЭ и ОГЭ, школьная программа. Краснодар.',
     lang: 'ru',
     start_url: '/',

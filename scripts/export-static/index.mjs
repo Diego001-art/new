@@ -15,7 +15,10 @@ import { pageTarget, transformCss, transformHtml } from './transform.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT = path.join(ROOT, 'out-static')
-const SITE_URL = (process.env.EXPORT_SITE_URL || 'https://diego001-art.github.io/new').replace(/\/+$/, '')
+// CUSTOM_DOMAIN (repository variable vars.CUSTOM_DOMAIN): сайт в корне собственного домена + файл CNAME
+const CUSTOM_DOMAIN = (process.env.CUSTOM_DOMAIN || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '').toLowerCase()
+if (CUSTOM_DOMAIN && !/^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$/.test(CUSTOM_DOMAIN)) throw new Error(`CUSTOM_DOMAIN is not a valid host name: ${CUSTOM_DOMAIN}`)
+const SITE_URL = (CUSTOM_DOMAIN ? `https://${CUSTOM_DOMAIN}` : process.env.EXPORT_SITE_URL || 'https://diego001-art.github.io/new').replace(/\/+$/, '')
 const BASE_PATH = new URL(SITE_URL).pathname.replace(/\/+$/, '') + '/' // '/new/'
 const t0 = Date.now()
 const log = (...a) => console.log('[export]', ...a)
@@ -127,6 +130,8 @@ async function main() {
   if (nf.status !== 404) errors.push(`404 probe returned HTTP ${nf.status}`)
   fs.writeFileSync(path.join(OUT, '404.html'), transformHtml(await nf.text(), { dir: '', base: BASE_PATH, ctx }))
   for (const k of ctx.links.keys()) if (!done.has(k)) errors.push(`404 page links to unknown page: ${k}`)
+
+  if (CUSTOM_DOMAIN) fs.writeFileSync(path.join(OUT, 'CNAME'), CUSTOM_DOMAIN + '\n')
 
   // 4. ресурсы
   const get = async (u, headers) => {

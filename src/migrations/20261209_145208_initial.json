@@ -10022,7 +10022,7 @@
           "type": "varchar",
           "primaryKey": false,
           "notNull": false,
-          "default": "'%s | [Название школы]'"
+          "default": "'%s | КайрУМ'"
         },
         "default_description": {
           "name": "default_description",

@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({
     seo: null,
     path: `/blog/page/${n}`,
-    title: `Блог: подготовка к ЕГЭ и ОГЭ, страница ${n} — [Школа]`,
+    title: `Блог: подготовка к ЕГЭ и ОГЭ, страница ${n} — {Школа}`,
     description: `Статьи учителей школы в Краснодаре о подготовке к ЕГЭ и ОГЭ, страница ${n}.`,
   })
 }

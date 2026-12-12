@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   return buildMetadata({
     seo: null,
     path: `/otzyvy/page/${n}`,
-    title: `Отзывы о курсах в Краснодаре, страница ${n} — [Школа]`,
+    title: `Отзывы о курсах в Краснодаре, страница ${n} — {Школа}`,
     description: `Отзывы родителей и учеников о занятиях по математике и русскому языку, страница ${n}.`,
   })
 }

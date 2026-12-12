@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     seo: null,
     path: PATH,
-    title: `${TITLE} — [Школа]`,
+    title: `${TITLE} — {Школа}`,
     description: 'Как мы обрабатываем персональные данные посетителей сайта: состав данных, цели, сроки, передача третьим лицам, права.',
   })
 }

@@ -877,7 +877,7 @@ export async function up({ db, payload, req }: MigrateUpArgs): Promise<void> {
   
   CREATE TABLE "seo_defaults" (
   	"id" serial PRIMARY KEY NOT NULL,
-  	"title_template" varchar DEFAULT '%s | [Название школы]',
+  	"title_template" varchar DEFAULT '%s | КайрУМ',
   	"default_description" varchar,
   	"default_og_image_id" integer,
   	"site_name" varchar,

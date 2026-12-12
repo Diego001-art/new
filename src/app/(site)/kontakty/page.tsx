@@ -27,7 +27,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     seo: null,
     path: PATH,
-    title: 'Контакты и адрес — [Школа] в Краснодаре',
+    title: 'Контакты и адрес — {Школа} в Краснодаре',
     description: 'Адрес, телефон, часы работы и схема проезда. Запись на пробное занятие по телефону, в мессенджерах и через форму.',
   })
 }

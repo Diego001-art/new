@@ -14,7 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     seo: null,
     path: PATH,
-    title: `${TITLE} — [Школа]`,
+    title: `${TITLE} — {Школа}`,
     description: 'Текст согласия на обработку персональных данных при отправке заявки на сайте.',
   })
 }

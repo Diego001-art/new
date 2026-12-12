@@ -82,7 +82,7 @@ export function Advantages() {
 
 export function About({ settings }: { settings: SiteSetting }) {
   const text = HOME.about
-    .replace('[Название школы]', !isTodo(settings.name) ? settings.name : '[Название школы]')
+    .replace('{Название школы}', settings.name)
   return (
     <section className={u.section} id="about" aria-labelledby="about-h">
       <div className={`${u.container} ${s.aboutGrid}`}>

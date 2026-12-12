@@ -5,7 +5,7 @@ import { SiteChrome } from '../../components/SiteChrome'
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: 'Школа [Название школы]',
+  title: 'КайрУМ: школа подготовки к ЕГЭ и ОГЭ в Краснодаре',
   // стейджинг (localhost или NOINDEX=1): закрыто от индексации на всех страницах
   ...(NOINDEX_SITE && { robots: { index: false, follow: false } }),
   // подтверждение прав в Яндекс.Вебмастере и Google Search Console (мета-теги из env)

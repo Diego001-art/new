@@ -10,7 +10,8 @@ export function operatorOf(s: SiteSetting) {
     ? new Date(s.consentDocDate).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Moscow' })
     : '[Дата редакции]'
   return {
-    name: val(s.legalName, 'Юридическое лицо'),
+    // реквизиты не заполнены: название школы всё равно подставляется, юрлицо остаётся заглушкой
+    name: !s.legalName || isTodo(s.legalName) ? `«${s.name}» ([Юридическое лицо])` : s.legalName,
     inn: val(s.legal?.inn, 'ИНН'),
     ogrn: val(s.legal?.ogrn, 'ОГРН'),
     address: val(s.legal?.legalAddress, 'Юридический адрес'),

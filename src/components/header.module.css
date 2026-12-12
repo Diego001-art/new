@@ -4,6 +4,9 @@
 .logoMark{flex:none;color:var(--color-navy)}
 .logoFooter{color:#fff}
 .logoFooter .logoMark{color:#fff}
+.wordmark{display:inline-block;letter-spacing:.005em;white-space:nowrap}
+.accent{display:inline-block;margin-left:.04em;padding:.02em .14em .04em;background:var(--color-yellow);color:var(--color-navy);border-radius:3px}
+.logoFooter .accent{margin-left:0;padding:0;background:none;color:var(--color-yellow)}
 .navD,.phone,.header .cta{display:none}
 .menuM{display:block}
 .menuBtn{display:grid;place-items:center;width:var(--tap);height:var(--tap);cursor:pointer;color:var(--color-navy);border-radius:var(--radius-sm);background:none;border:0;padding:0}

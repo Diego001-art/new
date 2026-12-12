@@ -12,7 +12,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings()
   const sub = (t: string) =>
     t
-      .replace('[Школа]', isTodo(s.name) ? '[Школа]' : s.name)
+      .replace('{Школа}', s.name)
       .replace('[Адрес]', isTodo(s.address?.street) ? '[Адрес]' : `${s.address.street}`)
   const title = sub(HOME.title)
   const description = sub(HOME.description)

@@ -15,7 +15,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     seo: null,
     path: PATH,
-    title: `${TITLE} — [Школа]`,
+    title: `${TITLE} — {Школа}`,
     description: 'Какие cookie использует сайт, зачем они нужны и как изменить выбор.',
   })
 }

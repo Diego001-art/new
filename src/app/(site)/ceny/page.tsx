@@ -28,7 +28,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return buildMetadata({
     seo: null,
     path: PATH,
-    title: 'Цены на курсы ОГЭ и ЕГЭ в Краснодаре — [Школа]',
+    title: 'Цены на курсы ОГЭ и ЕГЭ в Краснодаре — {Школа}',
     description:
       'Стоимость подготовки к ОГЭ и ЕГЭ по 11 предметам: группы, индивидуально, онлайн. Что входит в цену, скидки, оплата.',
   })

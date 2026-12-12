@@ -5,7 +5,7 @@ import { getSettings, isTodo } from './site'
 
 export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_TYPE = 'image/png'
-export const FALLBACK_NAME = 'Школа подготовки к ЕГЭ и ОГЭ, Краснодар'
+export const FALLBACK_NAME = 'КайрУМ'
 
 /** Lora Bold (OFL, кириллица): статичный экземпляр вариативного Lora (satori не читает variable); лицензия: src/assets/fonts/OFL.txt. */
 const font = () => readFile(path.join(process.cwd(), 'src/assets/fonts/Lora-Bold.ttf'))
@@ -17,6 +17,18 @@ export async function schoolName(): Promise<string> {
   } catch {
     return FALLBACK_NAME
   }
+}
+
+/** Название одним словом: «УМ» горчичным (на синем 7:1). */
+function Wordmark({ name }: { name: string }) {
+  const m = /^(.+?)(УМ)$/.exec(name)
+  if (!m) return <>{name}</>
+  return (
+    <>
+      {m[1]}
+      <span style={{ color: '#E8B024' }}>{m[2]}</span>
+    </>
+  )
 }
 
 /** Карточка 1200×630: синий фон, жёлтая полоска, заголовок страницы (или название школы) и подпись школы. */
@@ -36,10 +48,10 @@ export async function renderOg(opts: { title?: string; kicker?: string }): Promi
         </div>
         <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 80px' }}>
           {opts.kicker && <div style={{ display: 'flex', fontSize: 32, color: '#E8B024', marginBottom: 28 }}>{opts.kicker}</div>}
-          <div style={{ display: 'flex', fontSize: size, lineHeight: 1.15, fontWeight: 700 }}>{main}</div>
+          <div style={{ display: 'flex', fontSize: size, lineHeight: 1.15, fontWeight: 700 }}>{opts.title ? main : <Wordmark name={main} />}</div>
         </div>
         {opts.title && (
-          <div style={{ display: 'flex', padding: '0 80px 56px', fontSize: 30, color: '#C9D3E8' }}>{school}</div>
+          <div style={{ display: 'flex', padding: '0 80px 56px', fontSize: 34, color: '#fff', fontWeight: 700 }}><Wordmark name={school} /></div>
         )}
       </div>
     ),
