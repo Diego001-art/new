@@ -1,6 +1,7 @@
 import * as migration_20261209_145208_initial from './20261209_145208_initial';
 import * as migration_20261209_160000_photos from './20261209_160000_photos';
 import * as migration_20261212_100000_house_max_sample from './20261212_100000_house_max_sample';
+import * as migration_20261212_120000_lead_form_flag from './20261212_120000_lead_form_flag';
 
 export const migrations = [
   {
@@ -17,5 +18,10 @@ export const migrations = [
     up: migration_20261212_100000_house_max_sample.up,
     down: migration_20261212_100000_house_max_sample.down,
     name: '20261212_100000_house_max_sample'
+  },
+  {
+    up: migration_20261212_120000_lead_form_flag.up,
+    down: migration_20261212_120000_lead_form_flag.down,
+    name: '20261212_120000_lead_form_flag'
   },
 ];

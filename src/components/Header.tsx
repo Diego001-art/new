@@ -4,6 +4,7 @@ import type { SiteSetting } from '../payload-types'
 import { isTodo, telHref } from '../lib/site'
 import { Todo } from './Todo'
 import { Logo } from './Logo'
+import { ApplyLink } from './ApplyLink'
 import { MobileMenu } from './MobileMenu'
 import { NAV } from './nav'
 import s from './header.module.css'
@@ -33,9 +34,7 @@ export function Header({ settings }: { settings: SiteSetting }) {
             <Todo text={settings.phone} />
           </span>
         )}
-        <Link className={`${u.btn} ${u.primary} ${u.sm} ${s.cta}`} href="/#apply">
-          Записаться
-        </Link>
+        <ApplyLink className={`${u.btn} ${u.primary} ${u.sm} ${s.cta}`}>Записаться</ApplyLink>
         <MobileMenu items={NAV.map((n) => ({ ...n }))} />
       </div>
     </header>

@@ -75,6 +75,17 @@
 .applyList{margin-top:var(--space-4);display:grid;gap:12px}
 .applyList li{display:flex;gap:12px;align-items:center;color:var(--color-text)}
 .applyList svg{color:var(--color-navy);flex:none}
+.contactCard{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-md);border-top:4px solid var(--color-yellow);padding:var(--space-4);display:grid;gap:var(--space-3)}
+.contactCap{margin:0;font-weight:700;font-size:var(--fs-small);color:var(--color-text-muted);text-transform:uppercase;letter-spacing:.06em}
+.contactTel{display:flex;gap:10px;align-items:center;font:700 clamp(26px,7vw,36px)/1.15 var(--font-heading,inherit);color:var(--color-navy);text-decoration:none;white-space:nowrap}
+.contactTel:hover{text-decoration:underline}
+.contactTel svg{flex:none}
+.contactBtns{display:grid;gap:12px}
+.contactBtns a{padding:12px 16px}
+.contactHours{margin:0;display:flex;gap:10px;align-items:flex-start;color:var(--color-text-muted);font-size:var(--fs-small)}
+.contactHours>span{display:grid;gap:2px}
+.contactHours svg{flex:none;color:var(--color-navy)}
+@media (min-width:768px){.contactCard{padding:var(--space-5)}.contactBtns{grid-template-columns:1fr 1fr}}
 
 .faqWrap{display:grid;gap:var(--space-5);align-items:start}
 .faq{display:grid;gap:12px}

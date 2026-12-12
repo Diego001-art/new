@@ -21,6 +21,9 @@ export const phoneIntl = (phone?: string | null): string | null => {
   return p ? `+7 ${p.slice(2, 5)} ${p.slice(5, 8)}-${p.slice(8, 10)}-${p.slice(10, 12)}` : null
 }
 
+/** Форма заявки включена в настройках (по умолчанию нет: сайт без сервера показывает телефон и мессенджеры). */
+export const leadFormOn = (s: SiteSetting): boolean => s.leadFormEnabled === true
+
 export const telHref = (phone?: string | null): string | null => {
   const p = phoneE164(phone)
   return p ? `tel:${p}` : devFallback('tel:+70000000000')

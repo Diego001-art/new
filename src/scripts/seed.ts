@@ -301,6 +301,7 @@ async function globals(payload: Payload, media: (v: unknown, alt: string) => Pro
       address: { street: s.address?.street, house: str(s.address?.house), city: s.address?.city || 'Краснодар', ...keep({ district: s.address?.district, postalCode: s.address?.postalCode }) },
       foundedYear: orUndef(s.foundedYear),
       phone: s.phone,
+      leadFormEnabled: s.leadFormEnabled === true,
       whatsapp: str(s.whatsapp),
       telegram: str(s.telegram),
       maxUrl: str(s.maxUrl),

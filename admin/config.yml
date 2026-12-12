@@ -104,6 +104,12 @@ collections:
             widget: string
             hint: "Как показывать на сайте, например 8 (986) 734-62-59. Ссылка «позвонить» строится из цифр автоматически."
             required: true
+          - label: Форма заявки на сайте
+            name: leadFormEnabled
+            widget: boolean
+            default: false
+            hint: "Форма заявки на сайте: включится, когда сайт переедет на хостинг. Пока выключена, вместо формы показываются телефон и кнопки мессенджеров."
+            required: false
           - label: WhatsApp
             name: whatsapp
             widget: string

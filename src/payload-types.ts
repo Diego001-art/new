@@ -1323,6 +1323,7 @@ export interface SiteSetting {
     postalCode?: string | null;
   };
   phone: string;
+  leadFormEnabled?: boolean | null;
   whatsapp?: string | null;
   telegram?: string | null;
   maxUrl?: string | null;
@@ -1570,6 +1571,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         postalCode?: T;
       };
   phone?: T;
+  leadFormEnabled?: T;
   whatsapp?: T;
   telegram?: T;
   maxUrl?: T;

@@ -60,6 +60,12 @@ export const SiteSettings: GlobalConfig = {
       validate: (v: string | null | undefined, { req }: { req: { context?: Record<string, unknown> } }) =>
         req?.context?.seed || phoneE164(v) ? true : 'Формат 8 (XXX) XXX-XX-XX или +7XXXXXXXXXX',
     },
+    {
+      name: 'leadFormEnabled',
+      type: 'checkbox',
+      label: 'Показывать форму заявки (включится, когда сайт переедет на хостинг)',
+      defaultValue: false,
+    },
     { name: 'whatsapp', type: 'text', label: 'WhatsApp (номер или wa.me)' },
     { name: 'telegram', type: 'text', label: 'Telegram (username или URL)' },
     { name: 'maxUrl', type: 'text', label: 'MAX (ссылка на профиль https://max.ru/u/…)' },

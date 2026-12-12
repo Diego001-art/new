@@ -3,7 +3,7 @@ import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDow
 import type { Course, Faq, Review, SiteSetting, Subject, Teacher } from '../../payload-types'
 import { levelShort } from '../../lib/catalog'
 import { lexicalToText } from '../../lib/lexical'
-import { consentNote, isTodo, telHref, visibleStats, getMessengers } from '../../lib/site'
+import { consentNote, formatHours, isTodo, leadFormOn, telHref, visibleStats, getMessengers } from '../../lib/site'
 import { subjectOf } from '../../lib/home-data'
 import { Todo } from '../Todo'
 import { MessengerButtons } from '../Messengers'
@@ -306,13 +306,21 @@ export function Reviews({ reviews }: { reviews: Review[] }) {
 }
 
 export function Apply({ settings, courses, preselect, alt }: { settings: SiteSetting; courses: Course[]; preselect?: string; alt?: boolean }) {
+  const form = leadFormOn(settings)
+  const tel = !isTodo(settings.phone) ? telHref(settings.phone) : null
+  const messengers = getMessengers(settings)
+  const hours = formatHours(settings.workHours)
   return (
     <section className={`${u.section} ${alt ? u.sectionAlt : ''}`} id="apply" aria-labelledby="apply-h">
       <div className={`${u.container} ${s.applyGrid}`}>
         <div>
           <p className={u.eyebrow}>Запись</p>
           <h2 id="apply-h">{HOME.sections.applyTitle}</h2>
-          <p className={s.applyLead}>Оставьте телефон. Администратор перезвонит в рабочее время, подберёт группу и время.</p>
+          <p className={s.applyLead}>
+            {form
+              ? 'Оставьте телефон. Администратор перезвонит в рабочее время, подберёт группу и время.'
+              : 'Позвоните или напишите — администратор подберёт группу и время.'}
+          </p>
           <ul className={s.applyList}>
             {HOME.steps.map((t, i) => {
               const Icon = stepIcons[i]
@@ -327,15 +335,42 @@ export function Apply({ settings, courses, preselect, alt }: { settings: SiteSet
             })}
           </ul>
         </div>
-        <ApplyForm
-          preselect={preselect}
-          consentNote={consentNote(settings)}
-          courses={courses.map((c) => {
-            const subj = subjectOf(c)
-            return { key: subj ? `${subj.slug}/${c.slug}` : c.slug, title: c.title, group: subj?.title }
-          })}
-          messengers={getMessengers(settings)}
-        />
+        {form ? (
+          <ApplyForm
+            preselect={preselect}
+            consentNote={consentNote(settings)}
+            courses={courses.map((c) => {
+              const subj = subjectOf(c)
+              return { key: subj ? `${subj.slug}/${c.slug}` : c.slug, title: c.title, group: subj?.title }
+            })}
+            messengers={messengers}
+          />
+        ) : (
+          <div className={s.contactCard}>
+            <p className={s.contactCap}>Запись по телефону</p>
+            {tel && (
+              <a className={s.contactTel} href={tel} data-goal="click_phone">
+                <Phone size={28} {...ico} />
+                {settings.phone}
+              </a>
+            )}
+            {messengers.length > 0 && (
+              <div className={s.contactBtns}>
+                <MessengerButtons items={messengers} prefix="Написать в " />
+              </div>
+            )}
+            {hours.length > 0 && (
+              <p className={s.contactHours}>
+                <Clock size={20} {...ico} />
+                <span>
+                  {hours.map((h) => (
+                    <span key={h}>{h}</span>
+                  ))}
+                </span>
+              </p>
+            )}
+          </div>
+        )}
       </div>
     </section>
   )

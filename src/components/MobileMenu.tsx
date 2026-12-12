@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useEffect, useState } from 'react'
 import { Menu, X } from 'lucide-react'
+import { ApplyLink } from './ApplyLink'
 import s from './header.module.css'
 import u from './ui.module.css'
 
@@ -34,9 +35,9 @@ export function MobileMenu({ items }: { items: { label: string; href: string }[]
               {n.label}
             </Link>
           ))}
-          <Link className={`${u.btn} ${u.primary}`} href="/#apply" onClick={close}>
+          <ApplyLink className={`${u.btn} ${u.primary}`} onClick={close}>
             Записаться
-          </Link>
+          </ApplyLink>
         </nav>
       )}
     </div>

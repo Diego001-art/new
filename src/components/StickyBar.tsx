@@ -1,6 +1,7 @@
 import { MessageSquare, Phone } from 'lucide-react'
 import type { SiteSetting } from '../payload-types'
 import { getMessengers, isTodo, telHref } from '../lib/site'
+import { ApplyLink } from './ApplyLink'
 import { MessengerButtons } from './Messengers'
 import s from './sticky.module.css'
 import u from './ui.module.css'
@@ -33,9 +34,7 @@ export function StickyBar({ settings }: { settings: SiteSetting }) {
           </div>
         </details>
       )}
-      <a className={`${u.btn} ${u.primary} ${s.item} ${s.apply}`} href="/#apply">
-        Записаться
-      </a>
+      <ApplyLink className={`${u.btn} ${u.primary} ${s.item} ${s.apply}`}>Записаться</ApplyLink>
     </nav>
   )
 }

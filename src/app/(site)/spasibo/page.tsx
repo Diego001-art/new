@@ -1,5 +1,7 @@
 import type { Metadata } from 'next'
+import { notFound } from 'next/navigation'
 import Link from 'next/link'
+import { getSettings, leadFormOn } from '../../../lib/site'
 import { TrackOnMount } from '../../../components/TrackOnMount'
 import u from '../../../components/ui.module.css'
 import c from '../../../components/catalog/catalog.module.css'
@@ -10,7 +12,9 @@ export const metadata: Metadata = {
 }
 
 /** Страница после отправки формы без JS (noindex); с JS форма показывает состояние «Спасибо» на месте. */
-export default function ThankYouPage() {
+export default async function ThankYouPage() {
+  // без формы страница не нужна: 404 (в статический экспорт не входит, на неё нет ссылок)
+  if (!leadFormOn(await getSettings())) notFound()
   return (
     <section className={`${u.section} ${c.tightPage}`} aria-labelledby="h1">
       <div className={u.container}>

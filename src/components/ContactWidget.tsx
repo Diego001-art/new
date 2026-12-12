@@ -3,7 +3,6 @@ import type { SiteSetting } from '../payload-types'
 import { formatHours, getMessengers, isTodo, telHref } from '../lib/site'
 import { MessengerButtons } from './Messengers'
 import s from './widget.module.css'
-import u from './ui.module.css'
 
 /**
  * Плавающая кнопка связи, только ≥768px. <details>: открывается без JS;
@@ -40,9 +39,6 @@ export function ContactWidget({ settings }: { settings: SiteSetting }) {
               <MessengerButtons items={messengers} />
             </div>
           )}
-          <a className={`${u.btn} ${u.primary} ${s.apply}`} href="/#apply">
-            Оставить заявку
-          </a>
         </div>
       </details>
     </div>

@@ -20,6 +20,5 @@
 .hours{margin:0;display:grid;gap:2px;font-size:var(--fs-small);color:var(--color-text-muted)}
 .msgr{display:grid;gap:8px}
 .msgr a{width:100%}
-.apply{width:100%}
 @keyframes ring{0%{box-shadow:0 0 0 4px var(--color-yellow),0 0 0 4px rgba(232,176,36,.55)}100%{box-shadow:0 0 0 4px var(--color-yellow),0 0 0 18px rgba(232,176,36,0)}}
 @media (prefers-reduced-motion:reduce){.fab{animation:none}}

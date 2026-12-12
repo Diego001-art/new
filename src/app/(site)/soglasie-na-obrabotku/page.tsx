@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { operatorOf } from '../../../lib/legal'
 import { buildMetadata } from '../../../lib/seo'
-import { getSettings } from '../../../lib/site'
+import { getSettings, leadFormOn } from '../../../lib/site'
 import { LegalPage } from '../../../components/legal/LegalPage'
 import { ConsentText } from '../../../components/legal/PolicyText'
 
@@ -20,7 +20,8 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function Page() {
-  const op = operatorOf(await getSettings())
+  const settings = await getSettings()
+  const op = operatorOf(settings)
   return (
     <LegalPage
       title={TITLE}
@@ -31,7 +32,7 @@ export default async function Page() {
         { name: 'Согласие на обработку', href: PATH },
       ]}
     >
-      <ConsentText op={op} />
+      <ConsentText op={op} form={leadFormOn(settings)} />
     </LegalPage>
   )
 }
