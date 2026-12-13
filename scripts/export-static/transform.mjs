@@ -175,7 +175,8 @@ export function transformHtml(html, o) {
   const slash = (v) => {
     if (!(v === ctx.siteUrl || v.startsWith(ctx.siteUrl + '/'))) return v
     const [p, q = ''] = v.split(/(?=[?#])/)
-    return (/\/$|\.[a-z0-9]+$/i.test(p) ? p : p + '/') + q
+    const rest = p.slice(ctx.siteUrl.length)
+    return (/\/$|\.[a-z0-9]+$/i.test(rest) ? p : p + '/') + q
   }
   html = html
     .replace(/(<link rel="canonical" href=")([^"]*)"/g, (_, pre, v) => `${pre}${slash(v)}"`)
