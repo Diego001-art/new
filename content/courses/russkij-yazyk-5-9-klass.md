@@ -9,7 +9,7 @@ h1: "Русский язык 5–9 класс: занятия в Краснод�
 shortDescription: Орфография, пунктуация и письменная речь по программе.
 image: /content/media/course-russian-5-9.webp
 teachers:
-  - uchitel-3
+  - vasilisa-sergeevna
 price: 900
 priceUnit: lesson
 trialAvailable: true

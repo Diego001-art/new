@@ -138,7 +138,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
               </span>
             ) : null}
           </p>
-          {author && (
+          {authorReal && author && (
             <div className={b.byline}>
               <div className={b.bylinePhoto}>
                 <Photo media={author.photo} label="Фото" ratio="1/1" sizes="64px" radius="var(--radius-pill)" />

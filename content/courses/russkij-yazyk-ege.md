@@ -9,7 +9,7 @@ h1: Подготовка к ЕГЭ по русскому языку в Крас�
 shortDescription: Краткие задания, сочинение и критерии проверки.
 image: /content/media/course-russian-ege.webp
 teachers:
-  - uchitel-3
+  - vasilisa-sergeevna
 price: 900
 priceUnit: lesson
 trialAvailable: true

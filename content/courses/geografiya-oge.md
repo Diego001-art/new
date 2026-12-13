@@ -10,6 +10,8 @@ shortDescription: "Природа Земли, население, страны �
 image: /content/media/subject-geografiya.webp
 price: 1000
 priceUnit: lesson
+teachers:
+  - ostapenko-diana-gennadevna
 trialAvailable: true
 formats:
   - group
