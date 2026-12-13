@@ -17,7 +17,7 @@ const latest = (docs: { updatedAt?: string | null }[]) =>
 const STATIC = ['/predmety', '/uchitelya', '/ceny', '/raspisanie', '/blog', '/otzyvy', '/faq', '/kontakty', '/politika-konfidencialnosti', '/politika-cookie', '/soglasie-na-obrabotku']
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  if (NOINDEX_SITE) return []
+  if (NOINDEX_SITE && process.env.EXPORT_STATIC !== '1') return []
   const entry = (path: string, lastModified?: string | null): Entry => ({
     url: `${SITE_URL}${path}`,
     ...(lastModified && { lastModified }),

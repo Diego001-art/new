@@ -53,6 +53,46 @@ const BANNER =
   '<div style="background:#0F2A5C;color:#fff;font-size:13px;padding:6px;text-align:center;line-height:1.4">КайрУМ — подготовка к ОГЭ и ЕГЭ в Краснодаре · <a href="tel:+79867346259" style="color:#fff;text-decoration:underline">8 (986) 734-62-59</a></div>'
 const FORM_NOTE = '<p style="font-size:12px;opacity:.75;margin:0 0 8px">Превью: отправка заявок отключена</p>'
 
+const OG_META_RE = /<meta\b[^>]*(?:property|name)="(?:og:image|twitter:image)"[^>]*>/g
+const IMG_EXT_RE = /\.(png|jpe?g|webp|gif)$/i
+
+/** Имя файла в nx/og/ для картинки, доступной по пути с query (/blog/x/opengraph-image?abc, /og/default, /api/media/file/a.jpg). */
+export function ogFileName(pathname) {
+  const p = decodeURIComponent(pathname).replace(/^\/+/, '')
+  const m = IMG_EXT_RE.exec(p)
+  const stem = (m ? p.slice(0, m.index) : p).replace(/\/?opengraph-image$/, '').replace(/^api\/media\/file\//, 'media/')
+  const slug = stem.replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '') || 'index'
+  return `${slug}.${m ? m[1].toLowerCase().replace('jpeg', 'jpg') : 'png'}`
+}
+
+/** og:image/twitter:image -> `${siteUrl}/nx/og/<файл>`; запрос картинки к серверу запоминается в ctx.ogImages (файл -> путь с query). */
+function rewriteOgImages(html, ctx, ensure) {
+  const site = new URL(ctx.siteUrl)
+  const abs = (name) => `${ctx.siteUrl}/nx/og/${name}`
+  html = html.replace(OG_META_RE, (tag) =>
+    tag.replace(/(\scontent=")([^"]*)"/, (all, p, v) => {
+      let u
+      try {
+        u = new URL(decodeAmp(v), ctx.origin)
+      } catch {
+        return all
+      }
+      if (u.origin !== ctx.origin && u.host !== site.host) return all // внешняя картинка: как есть
+      const bp = site.pathname.replace(/\/+$/, '') // base path ('/new'): сервер его не знает
+      const pn = bp && (u.pathname === bp || u.pathname.startsWith(bp + '/')) ? u.pathname.slice(bp.length) : u.pathname
+      const name = ogFileName(pn)
+      ctx.ogImages.set(name, pn + u.search)
+      return `${p}${abs(name)}"`
+    }),
+  )
+  if (ensure && !/property="og:image"/.test(html)) {
+    ctx.ogImages.set('og-default.png', '/og/default')
+    const u = abs('og-default.png')
+    html = html.replace('</head>', `<meta property="og:image" content="${u}"/><meta name="twitter:image" content="${u}"/></head>`)
+  }
+  return html
+}
+
 /**
  * @param html исходный HTML страницы
  * @param o { dir: каталог страницы относительно корня сайта ('' для главной), base?: '/new/' (для 404), ctx }
@@ -70,8 +110,8 @@ export function transformHtml(html, o) {
   })
   // 2. cookie-баннер
   html = removeBalanced(html, 'aria-label="Использование cookie"', 'div')
-  // 3. OG/Twitter-картинки ведут на динамические маршруты, которых в статике нет
-  html = html.replace(/<meta\b[^>]*>/g, (m) => (/(property|name)="(og:image[^"]*|twitter:image[^"]*)"/.test(m) ? '' : m))
+  // 3. OG/Twitter-картинки: динамические маршруты сохраняются как статичные файлы nx/og/*, в тегах абсолютные URL
+  html = rewriteOgImages(html, ctx, !o.base)
   // 4. мобильное меню на <details> (без JS)
   const navLinks = (/<nav\b[^>]*aria-label="Основное меню"[^>]*>([\s\S]*?)<\/nav>/.exec(html) || [])[1] || ''
   const items = [...navLinks.matchAll(/<a\b[^>]*href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/g)]
@@ -131,6 +171,15 @@ export function transformHtml(html, o) {
     ctx.links.set(t.key, t.fetchUrl)
     return relDir(dir, t.key) + hash
   }
+  // canonical и og:url: со слешем на конце, как отдаются страницы статики и как в sitemap.xml
+  const slash = (v) => {
+    if (!(v === ctx.siteUrl || v.startsWith(ctx.siteUrl + '/'))) return v
+    const [p, q = ''] = v.split(/(?=[?#])/)
+    return (/\/$|\.[a-z0-9]+$/i.test(p) ? p : p + '/') + q
+  }
+  html = html
+    .replace(/(<link rel="canonical" href=")([^"]*)"/g, (_, pre, v) => `${pre}${slash(v)}"`)
+    .replace(/(<meta property="og:url" content=")([^"]*)"/g, (_, pre, v) => `${pre}${slash(v)}"`)
   // canonical и прочие абсолютные ссылки <link> оставляем как есть
   html = html.replace(/<(a|link|img|source|use)\b[^>]*>/g, (tag, name) => {
     if (name === 'link' && /rel="canonical"/.test(tag)) return tag

@@ -31,7 +31,8 @@ const env = {
   PAYLOAD_SECRET: randomBytes(32).toString('hex'), // превью: секрет одноразовый
   SEED_ADMIN_PASSWORD: randomBytes(18).toString('base64url'),
   NEXT_PUBLIC_SITE_URL: SITE_URL,
-  NOINDEX: '1',
+  ...(CUSTOM_DOMAIN ? {} : { NOINDEX: '1' }), // превью на github.io закрыто от индекса, свой домен открыт
+  EXPORT_STATIC: '1', // sitemap.xml и robots.txt отдаются как на проде (иначе при NOINDEX они пустые/закрытые)
   NEXT_TELEMETRY_DISABLED: '1',
 }
 delete env.NODE_ENV // tsx/seed работают в dev-режиме схемы; next build сам выставит production
@@ -98,7 +99,7 @@ async function main() {
   // 3. обход
   fs.rmSync(OUT, { recursive: true, force: true })
   fs.mkdirSync(OUT, { recursive: true })
-  const ctx = { origin, siteUrl: SITE_URL, links: new Map(), images: new Map(), statics: new Set(), assets: new Set() }
+  const ctx = { origin, siteUrl: SITE_URL, links: new Map(), images: new Map(), statics: new Set(), assets: new Set(), ogImages: new Map() }
   const queue = new Map()
   for (const r of routes) {
     const t = pageTarget(r, new URLSearchParams())
@@ -166,7 +167,31 @@ async function main() {
     const p = decodeURIComponent(a)
     if (!fs.existsSync(path.join(OUT, p.slice(1)))) write(p.slice(1), await get(a))
   }
+  for (const [name, src] of ctx.ogImages) write('nx/og/' + name, await get(src))
+  log(`og images ${ctx.ogImages.size}`)
   log(`static ${ctx.statics.size}, images ${ctx.images.size}, assets ${ctx.assets.size}`)
+
+  // sitemap.xml / robots.txt с сервера: абсолютные URL на SITE_URL, чистые адреса, только существующие страницы
+  const sm = await (await fetch(origin + '/sitemap.xml')).text()
+  const smUrls = []
+  const seen = new Set()
+  for (const m of sm.matchAll(/<url>([\s\S]*?)<\/url>/g)) {
+    const loc = /<loc>([^<]*)<\/loc>/.exec(m[1])?.[1]?.trim()
+    if (!loc) continue
+    const rel = decodeURIComponent(new URL(loc.replace(/&amp;/g, '&')).pathname).replace(BASE_PATH === '/' ? /^\/+/ : new RegExp('^' + BASE_PATH), '').replace(/^\/+|\/+$/g, '')
+    if (seen.has(rel) || !fs.existsSync(path.join(OUT, rel, 'index.html'))) {
+      if (!seen.has(rel)) errors.push(`sitemap lists a page that is not exported: ${loc}`)
+      continue
+    }
+    seen.add(rel)
+    const lastmod = /<lastmod>([^<]*)<\/lastmod>/.exec(m[1])?.[1]
+    smUrls.push(`<url><loc>${SITE_URL}/${rel ? rel + '/' : ''}</loc>${lastmod ? `<lastmod>${lastmod}</lastmod>` : ''}</url>`)
+  }
+  if (!smUrls.length) errors.push('sitemap.xml from server is empty')
+  write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">${smUrls.join('')}</urlset>\n`)
+  const robots = (await (await fetch(origin + '/robots.txt')).text()).replace(/^Sitemap:.*$/gim, '').trimEnd()
+  write('robots.txt', `${robots}\n\nSitemap: ${SITE_URL}/sitemap.xml\n`)
+  log(`sitemap: ${smUrls.length} urls`)
 
   // манифест: относительные пути
   const mf = path.join(OUT, 'manifest.webmanifest')
