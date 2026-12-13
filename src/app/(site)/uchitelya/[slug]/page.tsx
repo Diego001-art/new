@@ -109,8 +109,8 @@ export default async function TeacherPage({ params }: { params: Promise<Params> 
         <div className={u.container}>
           <Breadcrumbs items={crumbs} />
           <div className={t.profile}>
-            <div className={t.photo}>
-              <Photo media={teacher.photo} label="Фото учителя" ratio="4/5" sizes="(min-width:1024px) 360px, 80vw" priority />
+            <div className={`${t.photo} ${u.zoom}`} tabIndex={teacher.photo ? 0 : -1} aria-label={teacher.photo ? `Фото: ${teacher.fullName}, нажмите, чтобы увеличить` : undefined}>
+              <Photo media={teacher.photo} label="Фото учителя" ratio="4/5" sizes="360px" priority />
             </div>
             <div>
               <h1 id="h1">

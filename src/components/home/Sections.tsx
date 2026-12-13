@@ -210,7 +210,9 @@ export function TeacherCard({ teacher: t, level = 3 }: { teacher: Teacher; level
   const role = [t.position, subjects].filter(Boolean).join(' · ')
   return (
     <article className={s.teacher}>
-      <Photo media={t.photo} label="Фото учителя" ratio="1/1" sizes="(min-width:768px) 30vw, 100vw" radius="0" />
+      <div className={`${s.teacherPhoto} ${u.zoom}`} tabIndex={t.photo ? 0 : -1} aria-label={t.photo ? `Фото: ${t.fullName}, нажмите, чтобы увеличить` : undefined}>
+        <Photo media={t.photo} label="Фото учителя" ratio="4/5" sizes="256px" />
+      </div>
       <div className={s.teacherBody}>
         <H>
           <Link href={`/uchitelya/${t.slug}`}>
