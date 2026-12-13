@@ -51,6 +51,7 @@ export const Teachers: CollectionConfig = {
           validate: (v: number | null | undefined) =>
             v != null && Number.isInteger(v) && v >= 0 && v <= 60 ? true : 'Целое число 0–60',
         },
+        { name: 'experienceOver', type: 'checkbox', label: 'Писать «более N лет»', defaultValue: false },
         { name: 'experienceCheckedAt', type: 'date', label: 'Стаж проверен (дата)' },
       ],
     },

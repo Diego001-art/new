@@ -8,7 +8,7 @@ import { SITE_URL, formatDate, postCategoryLabel } from '../../../../lib/constan
 import { subjectOf } from '../../../../lib/home-data'
 import { buildMetadata } from '../../../../lib/seo'
 import { getSettings, isDev, isTodo } from '../../../../lib/site'
-import { yearsWord } from '../../../../lib/teachers'
+import { experienceText } from '../../../../lib/teachers'
 import type { Course, Media, Subject, Teacher } from '../../../../payload-types'
 import { Breadcrumbs } from '../../../../components/Breadcrumbs'
 import { JsonLd } from '../../../../components/JsonLd'
@@ -157,7 +157,7 @@ export default async function PostPage({ params }: { params: Promise<Params> }) 
                 {author.position && (
                   <small>
                     <Todo text={author.position} />
-                    {author.experienceYears != null ? `, стаж ${author.experienceYears} ${yearsWord(author.experienceYears)}` : ''}
+                    {author.experienceYears != null ? `, стаж ${experienceText(author)}` : ''}
                   </small>
                 )}
               </div>

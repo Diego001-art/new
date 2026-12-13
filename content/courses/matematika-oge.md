@@ -9,8 +9,7 @@ h1: Подготовка к ОГЭ по математике в Краснода
 shortDescription: Разбор заданий экзамена и пробные варианты в бланках.
 image: /content/media/course-math-oge.webp
 teachers:
-  - uchitel-1
-  - uchitel-2
+  - aleksej-nikolaevich
 price: 1000
 priceUnit: lesson
 trialAvailable: true

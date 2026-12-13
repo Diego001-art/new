@@ -3,7 +3,6 @@ published: true
 title: "Как подготовиться к ЕГЭ по профильной математике: план на год"
 excerpt: "Пошаговый план подготовки к профильной математике: диагностика, повторение базы, тренировка заданий по типам и пробные варианты на время."
 category: ege
-author: uchitel-1
 cover: /content/media/post-ege-math-profil.webp
 relatedSubjects:
   - matematika

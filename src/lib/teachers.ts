@@ -54,3 +54,7 @@ export const yearsWord = (n: number): string => {
   if (m10 >= 2 && m10 <= 4 && (m100 < 12 || m100 > 14)) return 'года'
   return 'лет'
 }
+
+/** «15 лет» или «более 20 лет», если отмечено experienceOver. */
+export const experienceText = (t: { experienceYears?: number | null; experienceOver?: boolean | null }): string =>
+  t.experienceYears == null ? '' : `${t.experienceOver ? 'более ' : ''}${t.experienceYears} ${yearsWord(t.experienceYears)}`

@@ -5,6 +5,6 @@ photo: /content/media/teacher-vasilisa-sergeevna.webp
 position: Учитель русского языка
 subjects:
   - russkij-yazyk
-education:
-  - institution: "[Вуз, год]"
+experienceYears: 20
+experienceOver: true
 ---

@@ -3,7 +3,6 @@ published: true
 title: "Структура ОГЭ по русскому: изложение, сочинение, тест"
 excerpt: Из каких частей состоит ОГЭ по русскому языку, что проверяют в изложении, сочинении и тестовой части и с чего начать подготовку.
 category: oge
-author: uchitel-1
 cover: /content/media/post-oge-russian.webp
 relatedSubjects:
   - russkij-yazyk

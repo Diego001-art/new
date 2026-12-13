@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { Award, Calendar, FileText, MapPin, Users, ArrowRight, Check, ChevronDown, Clock, MessageCircle, Phone } from 'lucide-react'
 import type { Course, Faq, Review, SiteSetting, Subject, Teacher } from '../../payload-types'
+import { experienceText } from '../../lib/teachers'
 import { levelShort } from '../../lib/catalog'
 import { lexicalToText } from '../../lib/lexical'
 import { sinceLabel, consentNote, formatHours, isTodo, leadFormOn, telHref, visibleStats, getMessengers } from '../../lib/site'
@@ -224,7 +225,7 @@ export function TeacherCard({ teacher: t, level = 3 }: { teacher: Teacher; level
               Стаж <span className="todo">6</span>
             </>
           ) : (
-            `Стаж ${t.experienceYears} ${yearsWord(t.experienceYears)}`
+            `Стаж ${experienceText(t)}`
           )}
         </p>
       </div>

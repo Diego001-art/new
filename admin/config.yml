@@ -901,6 +901,12 @@ collections:
         hint: Целое число от 0 до 60.
         required: false
         value_type: int
+      - label: Писать «более N лет»
+        name: experienceOver
+        widget: boolean
+        hint: Включите, если стаж указан как «более N лет».
+        required: false
+        default: false
         min: 0
         max: 60
       - label: Образование
@@ -1247,8 +1253,8 @@ collections:
       - label: Автор
         name: author
         widget: relation
-        hint: Учитель, от лица которого публикуется статья.
-        required: true
+        hint: Учитель, от лица которого публикуется статья. Можно не указывать.
+        required: false
         collection: teachers
         value_field: "{{slug}}"
         search_fields:
