@@ -309,6 +309,7 @@ async function globals(payload: Payload, media: (v: unknown, alt: string) => Pro
       telegram: str(s.telegram),
       maxUrl: str(s.maxUrl),
       email: s.email,
+      consentDocDate: str(s.consentDocDate),
       geo: keep(s.geo),
       workHours: arr<Obj>(s.workHours).map((w) => ({ days: arr(w.days), open: w.open, close: w.close })),
       socials: arr(s.socials),

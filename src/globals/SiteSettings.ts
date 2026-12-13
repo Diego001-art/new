@@ -22,7 +22,7 @@ export const SiteSettings: GlobalConfig = {
     { name: 'name', type: 'text', label: 'Название школы', required: true },
     { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Фото в первом экране главной (необязательно)' },
     { name: 'aboutImage', type: 'upload', relationTo: 'media', label: 'Фото в блоке «О школе» (необязательно)' },
-    { name: 'legalName', type: 'text', label: 'Юридическое лицо (оператор ПДн)', required: true },
+    { name: 'legalName', type: 'text', label: 'Юридическое лицо (оператор ПДн), необязательно' },
     {
       name: 'legal',
       type: 'group',

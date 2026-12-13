@@ -1,9 +1,9 @@
 {
   "name": "КайрУМ",
-  "legalName": "[Юридическое лицо]",
+  "legalName": "",
   "legal": {
-    "inn": "[ИНН]",
-    "ogrn": "[ОГРН]"
+    "inn": "",
+    "ogrn": ""
   },
   "address": {
     "street": "Бульварное кольцо",
@@ -14,6 +14,7 @@
   "leadFormEnabled": false,
   "whatsapp": "https://wa.me/79867346259",
   "email": "",
+  "consentDocDate": "2026-12-13",
   "yandexMapUrl": "",
   "yandexMapsUrl": "",
   "twoGisUrl": "",

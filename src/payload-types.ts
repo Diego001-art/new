@@ -1312,7 +1312,7 @@ export interface SiteSetting {
   name: string;
   heroImage?: (number | null) | Media;
   aboutImage?: (number | null) | Media;
-  legalName: string;
+  legalName?: string | null;
   legal?: {
     inn?: string | null;
     ogrn?: string | null;

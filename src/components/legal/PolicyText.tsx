@@ -27,7 +27,7 @@ export function PolicyText({ op, form = false }: { op: Operator; form?: boolean 
     <>
       <h2>1. Общие положения</h2>
       <p>
-        Настоящая политика определяет, как <T t={op.name} /> (ИНН <T t={op.inn} />, ОГРН <T t={op.ogrn} />, адрес: <T t={op.address} />; далее — Оператор)
+        Настоящая политика определяет, как <T t={op.name} /> (адрес: <T t={op.address} />{op.inn && <>, ИНН <T t={op.inn} /></>}{op.ogrn && <>, ОГРН <T t={op.ogrn} /></>}; далее — Оператор)
         обрабатывает персональные данные посетителей сайта <T t={op.site} /> в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».
       </p>
       {form ? (
@@ -141,7 +141,7 @@ export function PolicyText({ op, form = false }: { op: Operator; form?: boolean 
 
       <h2>9. Контакты оператора</h2>
       <p>
-        <T t={op.name} />, ИНН <T t={op.inn} />, ОГРН <T t={op.ogrn} />
+        <T t={op.name} />{op.inn && <>, ИНН <T t={op.inn} /></>}{op.ogrn && <>, ОГРН <T t={op.ogrn} /></>}
         <br />
         Адрес: <T t={op.address} />
         <br />
@@ -167,7 +167,7 @@ export function ConsentText({ op, form = false }: { op: Operator; form?: boolean
     <>
       <p>
         Я, действуя свободно, своей волей и в своём интересе (или в интересах несовершеннолетнего, законным представителем которого я являюсь), даю{' '}
-        <T t={op.name} /> (ИНН <T t={op.inn} />, ОГРН <T t={op.ogrn} />, адрес: <T t={op.address} />; далее — Оператор) согласие на обработку моих персональных
+        <T t={op.name} /> (адрес: <T t={op.address} />{op.inn && <>, ИНН <T t={op.inn} /></>}{op.ogrn && <>, ОГРН <T t={op.ogrn} /></>}; далее — Оператор) согласие на обработку моих персональных
         данных на следующих условиях.
       </p>
       <h2>1. Перечень данных</h2>
