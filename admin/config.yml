@@ -136,8 +136,8 @@ collections:
           - label: Email
             name: email
             widget: string
-            hint: "Почта для связи и политики конфиденциальности. Пока нет: [Email]."
-            required: true
+            hint: "Почта для связи. Если пусто, на сайте email не показывается."
+            required: false
           - label: Координаты на карте
             name: geo
             widget: object

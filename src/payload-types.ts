@@ -1332,7 +1332,7 @@ export interface SiteSetting {
   whatsapp?: string | null;
   telegram?: string | null;
   maxUrl?: string | null;
-  email: string;
+  email?: string | null;
   geo?: {
     lat?: number | null;
     lng?: number | null;

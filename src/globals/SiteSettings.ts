@@ -79,10 +79,9 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'email',
       type: 'text',
-      label: 'Email',
-      required: true,
+      label: 'Email (необязательно)',
       validate: (v: string | null | undefined, { req }: { req: { context?: Record<string, unknown> } }) =>
-        req?.context?.seed || (v && /^\S+@\S+\.\S+$/.test(v)) ? true : 'Нужен корректный email',
+        req?.context?.seed || !v || /^\S+@\S+\.\S+$/.test(v) ? true : 'Нужен корректный email',
     },
     {
       name: 'geo',

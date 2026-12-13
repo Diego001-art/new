@@ -4,6 +4,7 @@ import * as migration_20261212_100000_house_max_sample from './20261212_100000_h
 import * as migration_20261212_120000_lead_form_flag from './20261212_120000_lead_form_flag';
 import * as migration_20261212_140000_faq_published_founded_month from './20261212_140000_faq_published_founded_month';
 import * as migration_20261213_160000_teacher_experience_over from './20261213_160000_teacher_experience_over';
+import * as migration_20261213_170000_settings_email_optional from './20261213_170000_settings_email_optional';
 
 export const migrations = [
   {
@@ -35,5 +36,10 @@ export const migrations = [
     up: migration_20261213_160000_teacher_experience_over.up,
     down: migration_20261213_160000_teacher_experience_over.down,
     name: '20261213_160000_teacher_experience_over'
+  },
+  {
+    up: migration_20261213_170000_settings_email_optional.up,
+    down: migration_20261213_170000_settings_email_optional.down,
+    name: '20261213_170000_settings_email_optional'
   },
 ];

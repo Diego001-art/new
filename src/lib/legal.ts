@@ -15,7 +15,7 @@ export function operatorOf(s: SiteSetting) {
     inn: val(s.legal?.inn, 'ИНН'),
     ogrn: val(s.legal?.ogrn, 'ОГРН'),
     address: val(s.legal?.legalAddress, 'Юридический адрес'),
-    email: val(s.email, 'Email'),
+    email: s.email && !isTodo(s.email) ? s.email : null,
     phone: val(s.phone, 'Телефон'),
     site: new URL(SITE_URL).host,
     retentionDays: s.leadsRetentionDays ?? 365,
