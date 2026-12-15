@@ -33,7 +33,7 @@ jobs:
       - run: npm run export:static
         env:
           # пусто = превью на github.io/new; задайте в Settings → Variables → Actions (см. README)
-          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN }}
+          CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'kairoom.ru' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

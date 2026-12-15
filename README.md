@@ -96,7 +96,7 @@ npm run build && npm start
 
 ## Подключение домена kairoom.ru
 
-Пока домен не подключён, превью живёт на `https://diego001-art.github.io/new/` (пути относительные, `<base href="/new/">` только в `404.html`). Название школы «КайрУМ», латиницей «Kairoom».
+Сайт публикуется на `https://kairoom.ru/` (по умолчанию в workflow; переменная `CUSTOM_DOMAIN` может его переопределить) (пути относительные, `<base href="/new/">` только в `404.html`). Название школы «КайрУМ», латиницей «Kairoom».
 
 ### GitHub Pages
 1. В репозитории: Settings → Secrets and variables → Actions → вкладка **Variables** → New repository variable: `CUSTOM_DOMAIN` = `kairoom.ru` (без `https://` и слэша).

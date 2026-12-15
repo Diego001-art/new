@@ -9,8 +9,8 @@ backend:
     delete: Delete {{collection}} «{{slug}}» via CMS
     uploadMedia: Upload «{{path}}» via CMS
     deleteMedia: Delete «{{path}}» via CMS
-site_url: https://diego001-art.github.io/new/
-display_url: https://diego001-art.github.io/new/
+site_url: https://kairoom.ru/
+display_url: https://kairoom.ru/
 media_folder: content/media
 public_folder: /content/media
 collections:
