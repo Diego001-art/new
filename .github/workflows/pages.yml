@@ -34,6 +34,8 @@ jobs:
         env:
           # пусто = превью на github.io/new; задайте в Settings → Variables → Actions (см. README)
           CUSTOM_DOMAIN: ${{ vars.CUSTOM_DOMAIN || 'kairoom.ru' }}
+          # счётчик Яндекс Метрики (kreaod); переопределяется переменной YM_ID в Settings → Variables
+          NEXT_PUBLIC_YM_ID: ${{ vars.YM_ID || '115109748' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
