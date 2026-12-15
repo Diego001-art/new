@@ -22,7 +22,7 @@ export const SiteSettings: GlobalConfig = {
     { name: 'name', type: 'text', label: 'Название школы', required: true },
     { name: 'heroImage', type: 'upload', relationTo: 'media', label: 'Фото в первом экране главной (необязательно)' },
     { name: 'aboutImage', type: 'upload', relationTo: 'media', label: 'Фото в блоке «О школе» (необязательно)' },
-    { name: 'legalName', type: 'text', label: 'Юридическое лицо (оператор ПДн)', required: true },
+    { name: 'legalName', type: 'text', label: 'Юридическое лицо (оператор ПДн), необязательно' },
     {
       name: 'legal',
       type: 'group',
@@ -79,10 +79,9 @@ export const SiteSettings: GlobalConfig = {
     {
       name: 'email',
       type: 'text',
-      label: 'Email',
-      required: true,
+      label: 'Email (необязательно)',
       validate: (v: string | null | undefined, { req }: { req: { context?: Record<string, unknown> } }) =>
-        req?.context?.seed || (v && /^\S+@\S+\.\S+$/.test(v)) ? true : 'Нужен корректный email',
+        req?.context?.seed || !v || /^\S+@\S+\.\S+$/.test(v) ? true : 'Нужен корректный email',
     },
     {
       name: 'geo',

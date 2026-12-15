@@ -7,8 +7,8 @@
 @media (min-width:1024px){.grid{grid-template-columns:repeat(3,1fr)}}
 
 .profile{display:grid;gap:var(--space-4);margin-top:var(--space-3)}
-.photo{max-width:240px;width:100%}
-@media (min-width:768px){.photo{max-width:360px}}
+.photo{width:160px;--zoom:1.8}
+@media (min-width:768px){.photo{width:200px}}
 .profile h1{font-size:var(--fs-display)}
 .pos{font-size:var(--fs-body-lg);color:var(--color-text-muted);margin-top:8px}
 .chipsRow{display:flex;flex-wrap:wrap;gap:8px;margin-top:var(--space-3)}
@@ -21,8 +21,8 @@
 .keyFacts dd{margin:0;text-align:right;font-weight:600;color:var(--color-navy)}
 .quote{margin:var(--space-3) 0 0;max-width:640px;font-size:var(--fs-body-lg);color:var(--color-text-muted);border-left:4px solid var(--color-yellow);padding-left:16px}
 .cta{margin-top:var(--space-4);display:flex;flex-wrap:wrap;gap:12px}
-@media (min-width:768px){.profile{grid-template-columns:280px 1fr;gap:var(--space-5);align-items:start}}
-@media (min-width:1024px){.profile{grid-template-columns:360px 1fr;gap:var(--space-7)}.profile h1{font-size:3rem}}
+@media (min-width:768px){.profile{grid-template-columns:200px 1fr;gap:var(--space-5);align-items:start}}
+@media (min-width:1024px){.profile{grid-template-columns:200px 1fr;gap:var(--space-7)}.profile h1{font-size:3rem}}
 
 .list{display:grid;gap:12px;margin:0;padding:0;list-style:none}
 .list li{background:var(--color-surface);border-radius:var(--radius-md);box-shadow:var(--shadow-sm);padding:16px 20px}

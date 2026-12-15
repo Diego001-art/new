@@ -1,12 +1,9 @@
 ---
 published: true
-fullName: Алексей Николаевич
+fullName: Алексей Николаевич Штода
+photo: /content/media/teacher-aleksej-nikolaevich-2.webp
 position: Учитель математики
 subjects:
   - matematika
 experienceYears: 15
-education:
-  - institution: "[Вуз, год]"
 ---
-
-[Биография: опыт, подход к занятиям]

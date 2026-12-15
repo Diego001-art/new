@@ -414,6 +414,7 @@ export interface Teacher {
   position?: string | null;
   subjects: (number | Subject)[];
   experienceYears: number;
+  experienceOver?: boolean | null;
   experienceCheckedAt?: string | null;
   education: {
     institution: string;
@@ -577,7 +578,7 @@ export interface Post {
    */
   slug: string;
   excerpt: string;
-  author: number | Teacher;
+  author?: (number | null) | Teacher;
   category: 'ege' | 'oge' | 'school' | 'parents' | 'news';
   cover: number | Media;
   content: {
@@ -967,6 +968,7 @@ export interface TeachersSelect<T extends boolean = true> {
   position?: T;
   subjects?: T;
   experienceYears?: T;
+  experienceOver?: T;
   experienceCheckedAt?: T;
   education?:
     | T
@@ -1310,7 +1312,7 @@ export interface SiteSetting {
   name: string;
   heroImage?: (number | null) | Media;
   aboutImage?: (number | null) | Media;
-  legalName: string;
+  legalName?: string | null;
   legal?: {
     inn?: string | null;
     ogrn?: string | null;
@@ -1330,7 +1332,7 @@ export interface SiteSetting {
   whatsapp?: string | null;
   telegram?: string | null;
   maxUrl?: string | null;
-  email: string;
+  email?: string | null;
   geo?: {
     lat?: number | null;
     lng?: number | null;

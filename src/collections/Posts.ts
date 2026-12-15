@@ -40,7 +40,7 @@ export const Posts: CollectionConfig = {
     { name: 'title', type: 'text', label: 'Заголовок (H1)', required: true, minLength: 10, maxLength: 120 },
     slugField('title'),
     { name: 'excerpt', type: 'textarea', label: 'Анонс', required: true, minLength: 50, maxLength: 300 },
-    { name: 'author', type: 'relationship', relationTo: 'teachers', required: true, label: 'Автор' },
+    { name: 'author', type: 'relationship', relationTo: 'teachers', label: 'Автор' },
     {
       name: 'category',
       type: 'select',

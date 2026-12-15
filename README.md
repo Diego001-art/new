@@ -94,15 +94,15 @@ npm run build && npm start
 - `npm run check:cms` проверяет, что поля `config.yml` совпадают с файлами `content/` (запускайте после правки схемы).
 - Админка Payload (`/admin` на сервере) остаётся для полноценного деплоя; на GitHub Pages работает только Sveltia.
 
-## Подключение домена kyroom
+## Подключение домена kairoom.ru
 
-Пока домен не подключён, превью живёт на `https://diego001-art.github.io/new/` (пути относительные, `<base href="/new/">` только в `404.html`). Название школы «КайрУМ», латиницей «Kyroom».
+Сайт публикуется на `https://kairoom.ru/` (по умолчанию в workflow; переменная `CUSTOM_DOMAIN` может его переопределить) (пути относительные, `<base href="/new/">` только в `404.html`). Название школы «КайрУМ», латиницей «Kairoom».
 
 ### GitHub Pages
-1. В репозитории: Settings → Secrets and variables → Actions → вкладка **Variables** → New repository variable: `CUSTOM_DOMAIN` = `kyroom.<зона>` (без `https://` и слэша; например `kyroom.ru`).
+1. В репозитории: Settings → Secrets and variables → Actions → вкладка **Variables** → New repository variable: `CUSTOM_DOMAIN` = `kairoom.ru` (без `https://` и слэша).
 2. Запустите workflow «Deploy preview to GitHub Pages» (push или Run workflow). При заданной переменной `npm run export:static` кладёт `out-static/CNAME`, собирает сайт с `NEXT_PUBLIC_SITE_URL=https://<домен>` (canonical, sitemap, JSON-LD, OG), а `404.html` получает `<base href="/">`. Без переменной всё остаётся как раньше (подпуть `/new/`).
 3. DNS у регистратора домена:
-   - apex (`kyroom.<зона>`): A-записи `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
+   - apex (`kairoom.ru`): A-записи `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153`;
    - AAAA: `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153`;
    - `www`: CNAME на `diego001-art.github.io`.
 4. Settings → Pages → Custom domain: впишите домен, дождитесь проверки DNS и включите **Enforce HTTPS** (сертификат выпускается до часа).

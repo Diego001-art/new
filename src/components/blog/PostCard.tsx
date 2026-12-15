@@ -5,6 +5,7 @@ import { formatDate, postCategoryLabel } from '../../lib/constants'
 import { Photo } from '../Photo'
 import { Todo } from '../Todo'
 import b from './blog.module.css'
+import { isTodo } from '../../lib/site'
 
 export function PostCard({ post: p, level = 3 }: { post: Post; level?: 2 | 3 }) {
   const H = `h${level}` as 'h2' | 'h3'
@@ -29,7 +30,7 @@ export function PostCard({ post: p, level = 3 }: { post: Post; level?: 2 | 3 }) 
             </span>
           ) : null}
         </p>
-        {author && (
+        {author && !isTodo(author.fullName) && (
           <p className={b.author}>
             Автор: <Todo text={author.fullName} />
           </p>

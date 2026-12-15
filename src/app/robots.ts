@@ -6,7 +6,7 @@ const CLEAN_PARAM = 'utm_source&utm_medium&utm_campaign&utm_content&utm_term'
 
 export default function robots(): MetadataRoute.Robots {
   // стейджинг: закрываем всё
-  if (NOINDEX_SITE) return { rules: { userAgent: '*', disallow: '/' } }
+  if (NOINDEX_SITE && process.env.EXPORT_STATIC !== '1') return { rules: { userAgent: '*', disallow: '/' } }
   return {
     rules: [
       { userAgent: '*', allow: '/', disallow: DISALLOW },

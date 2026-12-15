@@ -9,7 +9,7 @@ import { subjectOf } from '../../../../lib/home-data'
 import { lexicalToText } from '../../../../lib/lexical'
 import { buildMetadata, personJsonLd } from '../../../../lib/seo'
 import { getSettings, isTodo } from '../../../../lib/site'
-import { getAllTeachers, getCoursesOfTeacher, getReviewsOfTeacher, getTeacher, yearsWord } from '../../../../lib/teachers'
+import { getAllTeachers, getCoursesOfTeacher, getReviewsOfTeacher, getTeacher, yearsWord, experienceText } from '../../../../lib/teachers'
 import type { Media } from '../../../../payload-types'
 import { Breadcrumbs } from '../../../../components/Breadcrumbs'
 import { JsonLd } from '../../../../components/JsonLd'
@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<Params> }):
   const subjects = (teacher.subjects ?? []).map((s) => (typeof s === 'object' ? s.title.toLowerCase() : '')).filter(Boolean).join(', ')
   // у заглушки имени различитель — slug, чтобы title/description не дублировались
   const who = isTodo(teacher.fullName) ? `Учитель ${teacher.slug}` : teacher.fullName
-  const years = teacher.experienceYears != null ? ` Стаж ${teacher.experienceYears} ${yearsWord(teacher.experienceYears)}.` : ''
+  const years = teacher.experienceYears != null ? ` Стаж ${experienceText(teacher)}.` : ''
   return buildMetadata({
     seo: { ...teacher.seo, ogImage: teacher.seo?.ogImage || teacher.photo },
     path: `/uchitelya/${teacher.slug}`,
@@ -109,8 +109,8 @@ export default async function TeacherPage({ params }: { params: Promise<Params> 
         <div className={u.container}>
           <Breadcrumbs items={crumbs} />
           <div className={t.profile}>
-            <div className={t.photo}>
-              <Photo media={teacher.photo} label="Фото учителя" ratio="4/5" sizes="(min-width:1024px) 360px, 80vw" priority />
+            <div className={`${t.photo} ${u.zoom}`} tabIndex={teacher.photo ? 0 : -1} aria-label={teacher.photo ? `Фото: ${teacher.fullName}, нажмите, чтобы увеличить` : undefined}>
+              <Photo media={teacher.photo} label="Фото учителя" ratio="4/5" sizes="360px" priority />
             </div>
             <div>
               <h1 id="h1">
@@ -137,7 +137,7 @@ export default async function TeacherPage({ params }: { params: Promise<Params> 
                     {teacher.experienceYears == null ? (
                       <span className="todo">6</span>
                     ) : (
-                      `${teacher.experienceYears} ${yearsWord(teacher.experienceYears)}`
+                      experienceText(teacher)
                     )}
                   </dd>
                 </div>

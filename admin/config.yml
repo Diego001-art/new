@@ -9,8 +9,8 @@ backend:
     delete: Delete {{collection}} «{{slug}}» via CMS
     uploadMedia: Upload «{{path}}» via CMS
     deleteMedia: Delete «{{path}}» via CMS
-site_url: https://diego001-art.github.io/new/
-display_url: https://diego001-art.github.io/new/
+site_url: https://kairoom.ru/
+display_url: https://kairoom.ru/
 media_folder: content/media
 public_folder: /content/media
 collections:
@@ -35,8 +35,8 @@ collections:
           - label: Юридическое лицо
             name: legalName
             widget: string
-            hint: Полное название организации или ИП из документов. Нужно для политики конфиденциальности.
-            required: true
+            hint: Полное название организации или ИП из документов. Если пусто, в политике указывается школа «КайрУМ».
+            required: false
           - label: Реквизиты
             name: legal
             widget: object
@@ -112,6 +112,14 @@ collections:
             widget: string
             hint: "Как показывать на сайте, например 8 (986) 734-62-59. Ссылка «позвонить» строится из цифр автоматически."
             required: true
+          - label: Дата редакции политики
+            name: consentDocDate
+            widget: datetime
+            time_format: false
+            date_format: DD.MM.YYYY
+            format: YYYY-MM-DD
+            hint: С какой даты действуют политика конфиденциальности и согласие.
+            required: false
           - label: Форма заявки на сайте
             name: leadFormEnabled
             widget: boolean
@@ -136,8 +144,8 @@ collections:
           - label: Email
             name: email
             widget: string
-            hint: "Почта для связи и политики конфиденциальности. Пока нет: [Email]."
-            required: true
+            hint: "Почта для связи. Если пусто, на сайте email не показывается."
+            required: false
           - label: Координаты на карте
             name: geo
             widget: object
@@ -901,6 +909,12 @@ collections:
         hint: Целое число от 0 до 60.
         required: false
         value_type: int
+      - label: Писать «более N лет»
+        name: experienceOver
+        widget: boolean
+        hint: Включите, если стаж указан как «более N лет».
+        required: false
+        default: false
         min: 0
         max: 60
       - label: Образование
@@ -1247,8 +1261,8 @@ collections:
       - label: Автор
         name: author
         widget: relation
-        hint: Учитель, от лица которого публикуется статья.
-        required: true
+        hint: Учитель, от лица которого публикуется статья. Можно не указывать.
+        required: false
         collection: teachers
         value_field: "{{slug}}"
         search_fields:

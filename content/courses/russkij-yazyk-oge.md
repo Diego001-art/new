@@ -9,7 +9,7 @@ h1: Подготовка к ОГЭ по русскому языку в Крас�
 shortDescription: Изложение, сочинение и тестовая часть экзамена.
 image: /content/media/course-russian-oge.webp
 teachers:
-  - uchitel-3
+  - vasilisa-sergeevna
 price: 900
 priceUnit: lesson
 trialAvailable: true

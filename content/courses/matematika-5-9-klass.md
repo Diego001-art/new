@@ -9,8 +9,7 @@ h1: "Математика 5–9 класс: занятия в Краснодар
 shortDescription: Пробелы в дробях, алгебре и геометрии, подготовка к контрольным.
 image: /content/media/course-math-5-9.webp
 teachers:
-  - uchitel-1
-  - uchitel-2
+  - aleksej-nikolaevich
 price: 1000
 priceUnit: lesson
 trialAvailable: true
