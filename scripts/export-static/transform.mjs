@@ -49,6 +49,22 @@ function removeBalanced(html, marker, tag) {
   return html
 }
 
+const YM_ID = /^\d+$/.test(String(process.env.NEXT_PUBLIC_YM_ID || '').trim()) ? String(process.env.NEXT_PUBLIC_YM_ID).trim() : ''
+
+/** Стандартный сниппет Метрики + один делегированный обработчик целей (click_phone, click_whatsapp, click_telegram, click_max). */
+export function metrikaSnippet(id) {
+  return (
+    '<script data-keep="">' +
+    '(function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();' +
+    'k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})' +
+    '(window,document,"script","https://mc.yandex.ru/metrika/tag.js","ym");' +
+    `ym(${id},"init",{clickmap:true,trackLinks:true,accurateTrackBounce:true,webvisor:false});` +
+    'document.addEventListener("click",function(e){var el=e.target&&e.target.closest&&e.target.closest("[data-goal]");' +
+    `if(el)ym(${id},"reachGoal",el.getAttribute("data-goal"),{page:location.pathname})});` +
+    '</script>'
+  )
+}
+
 const BANNER =
   '<div style="background:#0F2A5C;color:#fff;font-size:13px;padding:6px;text-align:center;line-height:1.4">КайрУМ — подготовка к ОГЭ и ЕГЭ в Краснодаре · <a href="tel:+79867346259" style="color:#fff;text-decoration:underline">8 (986) 734-62-59</a></div>'
 const FORM_NOTE = '<p style="font-size:12px;opacity:.75;margin:0 0 8px">Превью: отправка заявок отключена</p>'
@@ -108,6 +124,8 @@ export function transformHtml(html, o) {
     if (/\bas="(script|fetch)"/.test(m) || /rel="modulepreload"/.test(m) || /href="[^"]*\.js(\?[^"]*)?"/.test(m)) return ''
     return m
   })
+  // 1a. Яндекс Метрика (NEXT_PUBLIC_YM_ID): тег и цели по data-goal; в статике нет React-компонента YandexMetrika
+  if (YM_ID) html = html.replace(/<\/head>/, metrikaSnippet(YM_ID) + '</head>')
   // 2. cookie-баннер
   html = removeBalanced(html, 'aria-label="Использование cookie"', 'div')
   // 3. OG/Twitter-картинки: динамические маршруты сохраняются как статичные файлы nx/og/*, в тегах абсолютные URL
