@@ -38,6 +38,8 @@ jobs:
           NEXT_PUBLIC_YM_ID: ${{ vars.YM_ID || '115109748' }}
           # мета-тег подтверждения прав в Яндекс Вебмастере (аккаунт d1jei); переопределяется переменной YANDEX_VERIFICATION
           NEXT_PUBLIC_YANDEX_VERIFICATION: ${{ vars.YANDEX_VERIFICATION || '76b20167e98fcc15' }}
+          # мета-тег подтверждения прав в Google Search Console (аккаунт pdiegosha28); переопределяется переменной GOOGLE_VERIFICATION
+          NEXT_PUBLIC_GOOGLE_VERIFICATION: ${{ vars.GOOGLE_VERIFICATION || 'mSR9p_CGyNuc0DlBpMuB-3ITgBLlCQ-YaHdRkNMbMVw' }}
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
