@@ -11,6 +11,8 @@ image: /content/media/subject-istoriya.webp
 price: 1100
 lessonMinutes: 90
 priceUnit: lesson
+teachers:
+  - lindblad-anna-vladimirovna
 trialAvailable: true
 formats:
   - group
