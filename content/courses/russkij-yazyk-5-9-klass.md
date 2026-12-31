@@ -12,6 +12,7 @@ teachers:
   - vasilisa-sergeevna
 price: 900
 priceUnit: lesson
+lessonMinutes: 60
 trialAvailable: true
 formats:
   - group

@@ -12,6 +12,7 @@ teachers:
   - aleksej-nikolaevich
 price: 1000
 priceUnit: lesson
+lessonMinutes: 60
 trialAvailable: true
 formats:
   - group

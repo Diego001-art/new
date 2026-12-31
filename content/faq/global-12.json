@@ -6,5 +6,6 @@
   "courses": [],
   "category": "payment",
   "showOnFaqPage": true,
-  "order": 12
+  "order": 12,
+  "published": false
 }
